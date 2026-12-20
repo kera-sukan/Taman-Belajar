@@ -1,54 +1,112 @@
-﻿<!DOCTYPE html>
-<html lang="id" data-mode="light" data-accent="blue" data-glass="frosted" data-icon-style="color">
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Taman Belajar</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- 1. PECAHAN CSS -->
-  <link rel="stylesheet" href="./css/01-base-glass.css" />
-  <link rel="stylesheet" href="./css/02-components.css" />
-  <link rel="stylesheet" href="./css/03-themes.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b45">
+<title>CashFlow — Keuangan Pribadi</title>
+<style>
+:root{--green:#176b45;--green2:#218657;--pale:#eaf5ee;--bg:#f4f6f4;--ink:#17231c;--muted:#718078;--line:#e5ebe6;--red:#c94b4b;--blue:#3478a8;--card:#fff;--shadow:0 8px 24px #183b2810}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh}.top{background:var(--green);color:#fff;padding:20px 18px 22px;border-radius:0 0 24px 24px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:19px;letter-spacing:.2px}.tag{font-size:12px;opacity:.8}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:12px;padding:9px 11px}.balance-label{font-size:12px;opacity:.82;margin-top:22px}.balance{font-size:clamp(27px,6vw,38px);font-weight:800;letter-spacing:-1px;margin:3px 0 16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff18;border:1px solid #ffffff22;border-radius:15px;padding:12px}.stat small{display:block;font-size:11px;opacity:.8}.stat strong{display:block;font-size:16px;margin-top:4px}.main{padding:16px 14px 94px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}.tabs button{white-space:nowrap;border:0;background:#e8eee9;color:#536259;padding:10px 15px;border-radius:999px;font-weight:650;font-size:13px}.tabs button.active{background:var(--green);color:#fff}.page{display:none}.page.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:13px;box-shadow:var(--shadow)}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fff;border-radius:15px;padding:14px;text-align:left;color:var(--ink);font-weight:700}.quick span{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:4px}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:white;font-weight:700}.btn.secondary{background:var(--pale);color:var(--green)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.tx{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.dot{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--pale);font-size:18px;flex-shrink:0}.txinfo{min-width:0;flex:1}.txinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.txinfo small{color:var(--muted);font-size:11px}.amount{font-weight:750;white-space:nowrap;font-size:13px}.income{color:var(--green2)}.expense{color:var(--red)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;flex:1;min-width:130px}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea,.filters input,.filters select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #21865718}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}.barwrap{height:12px;background:#edf1ee;border-radius:20px;overflow:hidden;margin:9px 0}.bar{height:100%;background:var(--green2);border-radius:20px}.budgetline{padding:12px 0;border-bottom:1px solid var(--line)}.budgetline:last-child{border:0}.modalback{position:fixed;inset:0;background:#10201780;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modalback.show{display:flex}.modal{background:#fff;width:min(100%,540px);max-height:92vh;overflow:auto;border-radius:22px;padding:18px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h3{margin:0;font-size:18px}.close{border:0;background:#f0f3f1;border-radius:50%;width:34px;height:34px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.bottominner{width:min(100%,560px);display:flex;justify-content:space-around}.bottom button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:5px 12px}.bottom button strong{display:block;font-size:19px;font-weight:500;margin-bottom:2px}.bottom button.active{color:var(--green);font-weight:800}.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#17231c;color:#fff;padding:11px 16px;border-radius:12px;font-size:13px;display:none;z-index:30;max-width:90%;text-align:center}.toast.show{display:block}.hint{font-size:12px;color:var(--muted);line-height:1.5}.reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reportbox{background:#f7faf8;border-radius:13px;padding:12px}.reportbox small{display:block;color:var(--muted)}.reportbox b{display:block;margin-top:5px}.linkbtn{background:none;border:0;color:var(--green);font-weight:700;padding:5px}
+@media(min-width:760px){.top{margin:16px 16px 0;border-radius:22px;padding:24px 28px}.main{padding:18px 18px 40px}.bottom{display:none}.tabs{padding-bottom:18px}.modalback{align-items:center}.card{padding:18px}.quick{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.balance{font-size:29px}}
+@media print{body{background:#fff}.top{background:#fff;color:#000;border:1px solid #ddd}.top-actions,.tabs,.bottom,.no-print{display:none!important}.main{padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
 </head>
-<body class="liquid-mesh-bg text-slate-800 antialiased">
-
-  <!-- WADAH SUNTIKAN UI -->
-  <div id="slot-icons"></div>
-  <div id="slot-toast-confirm"></div>
-
-  <div id="app-root" class="h-full max-w-md mx-auto flex flex-col relative overflow-hidden">
-    <div id="slot-login"></div>
-    <div id="slot-header"></div>
-    <main id="main-scroll-area" onscroll="onMainScrollRefract(this)" class="flex-1 overflow-y-auto px-4 pt-1 pb-28 space-y-3.5"></main>
-    <div id="slot-dock"></div>
-  </div>
-
-  <div id="slot-modals"></div>
-
-  <!-- 2. VERSI & CORE -->
-  <script src="./js/core/version.js"></script>
-  <script src="./js/core/firebase-sync.js"></script>
-  <script src="./js/core/auth.js"></script>
-
-  <!-- 3. PECAHAN TAMPILAN (UI) -->
-  <script src="./js/ui/ui-icons.js"></script>
-  <script src="./js/ui/ui-login.js"></script>
-  <script src="./js/ui/ui-header-dock.js"></script>
-  <script src="./js/ui/ui-views.js"></script>
-  <script src="./js/ui/ui-modals.js"></script>
-
-  <!-- 4. MODUL LOGIKA FITUR -->
-  <script src="./js/modules/murid.js"></script>
-  <script src="./js/modules/absensi.js"></script>
-  <script src="./js/modules/nilai.js"></script>
-  <script src="./js/modules/dokumentasi.js"></script>
-  <script src="./js/modules/laporan-pdf.js"></script>
-  <script src="./js/modules/tema.js"></script>
-  <script src="./js/modules/app-shell.js"></script>
+<body>
+<div class="app">
+<header class="top">
+ <div class="topline"><div><div class="brand">◈ CashFlow</div><div class="tag">Catatan keuangan pribadi</div></div><div class="top-actions"><button class="iconbtn" onclick="exportBackup()" title="Backup">⇩</button><button class="iconbtn" onclick="document.getElementById('importFile').click()" title="Pulihkan">⇧</button><input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)"></div></div>
+ <div class="balance-label">TOTAL SALDO</div><div class="balance" id="totalBalance">Rp0</div>
+ <div class="stats"><div class="stat"><small>↗ Pemasukan bulan ini</small><strong id="monthIncome">Rp0</strong></div><div class="stat"><small>↘ Pengeluaran bulan ini</small><strong id="monthExpense">Rp0</strong></div></div>
+</header>
+<main class="main">
+ <nav class="tabs no-print" id="tabs">
+  <button class="active" data-page="home" onclick="go('home')">Ringkasan</button><button data-page="transactions" onclick="go('transactions')">Transaksi</button><button data-page="budgets" onclick="go('budgets')">Anggaran</button><button data-page="reports" onclick="go('reports')">Laporan</button><button data-page="settings" onclick="go('settings')">Pengaturan</button>
+ </nav>
+ <section class="page active" id="page-home">
+  <div class="sectionhead"><h2>Ringkasan</h2><span class="muted" id="todayLabel"></span></div>
+  <div class="quick no-print"><button onclick="openTx('income')">＋ Pemasukan<span>Catat uang masuk</span></button><button onclick="openTx('expense')">－ Pengeluaran<span>Catat uang keluar</span></button></div>
+  <div class="sectionhead"><h2>Transaksi terbaru</h2><button class="linkbtn" onclick="go('transactions')">Lihat semua →</button></div>
+  <div class="card" id="recentList"></div>
+  <div class="sectionhead"><h2>Anggaran bulan ini</h2><button class="linkbtn" onclick="go('budgets')">Kelola →</button></div>
+  <div class="card" id="homeBudgets"></div>
+ </section>
+ <section class="page" id="page-transactions">
+  <div class="sectionhead"><h2>Semua transaksi</h2><button class="btn" onclick="openTx()">＋ Tambah</button></div>
+  <div class="filters"><input id="searchTx" placeholder="Cari transaksi..." oninput="renderTransactions()"><select id="filterType" onchange="renderTransactions()"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select><input id="filterMonth" type="month" onchange="renderTransactions()"></div>
+  <div class="card" id="transactionList"></div>
+ </section>
+ <section class="page" id="page-budgets">
+  <div class="sectionhead"><h2>Anggaran bulanan</h2><button class="btn" onclick="openBudget()">＋ Anggaran</button></div>
+  <p class="hint">Tetapkan batas pengeluaran untuk kategori. Pemakaian dihitung otomatis dari transaksi bulan berjalan.</p>
+  <div class="card" id="budgetList"></div>
+ </section>
+ <section class="page" id="page-reports">
+  <div class="sectionhead"><h2>Laporan keuangan</h2><button class="btn secondary" onclick="window.print()">Cetak / PDF</button></div>
+  <div class="card"><div class="field"><label>Pilih bulan laporan</label><input id="reportMonth" type="month" onchange="renderReports()"></div><div class="reportgrid"><div class="reportbox"><small>Total pemasukan</small><b class="income" id="reportIncome">Rp0</b></div><div class="reportbox"><small>Total pengeluaran</small><b class="expense" id="reportExpense">Rp0</b></div><div class="reportbox"><small>Selisih</small><b id="reportNet">Rp0</b></div><div class="reportbox"><small>Jumlah transaksi</small><b id="reportCount">0</b></div></div></div>
+  <div class="sectionhead"><h2>Pengeluaran per kategori</h2></div><div class="card" id="categoryReport"></div>
+  <div class="sectionhead"><h2>Rincian transaksi</h2></div><div class="card" id="reportTransactions"></div>
+ </section>
+ <section class="page" id="page-settings">
+  <div class="sectionhead"><h2>Pengaturan & data</h2></div>
+  <div class="card"><h3 style="margin:0 0 6px">Penyimpanan lokal</h3><p class="hint">Data disimpan di Local Storage browser pada perangkat ini. Data tidak otomatis tersinkron ke perangkat lain atau GitHub.</p><div class="row"><span class="muted" id="dataCount">0 transaksi tersimpan</span><button class="btn secondary" onclick="exportBackup()">Backup JSON</button></div></div>
+  <div class="card"><h3 style="margin:0 0 6px">Ekspor transaksi</h3><p class="hint">Unduh data transaksi dalam format CSV untuk dibuka di Excel atau Google Sheets.</p><button class="btn secondary" onclick="exportCSV()">Ekspor CSV</button></div>
+  <div class="card"><h3 style="margin:0 0 6px">Kategori</h3><p class="hint">Kategori bawaan bisa dipilih saat menambahkan transaksi. Kamu juga dapat menambahkan kategori sendiri.</p><button class="btn secondary" onclick="openCategory()">＋ Tambah kategori</button><div id="categoryList" style="margin-top:12px"></div></div>
+  <div class="card"><h3 style="margin:0 0 6px;color:var(--red)">Hapus seluruh data</h3><p class="hint">Tindakan ini tidak dapat dibatalkan. Buat backup terlebih dahulu jika diperlukan.</p><button class="btn danger" onclick="clearAll()">Hapus semua data</button></div>
+ </section>
+</main>
+</div>
+<div class="bottom no-print"><div class="bottominner"><button class="active" data-page="home" onclick="go('home')"><strong>⌂</strong>Ringkasan</button><button data-page="transactions" onclick="go('transactions')"><strong>▤</strong>Transaksi</button><button onclick="openTx()"><strong style="background:var(--green);color:white;border-radius:50%;width:42px;height:42px;line-height:42px;margin:auto">＋</strong>Tambah</button><button data-page="budgets" onclick="go('budgets')"><strong>◫</strong>Anggaran</button><button data-page="settings" onclick="go('settings')"><strong>⚙</strong>Pengaturan</button></div></div>
+<div class="modalback" id="txModal" onclick="if(event.target===this)closeModal('txModal')"><div class="modal"><div class="modalhead"><h3 id="txModalTitle">Tambah transaksi</h3><button class="close" onclick="closeModal('txModal')">✕</button></div><form id="txForm" onsubmit="saveTx(event)"><input type="hidden" id="txId"><div class="formgrid">
+<div class="field"><label>Jenis</label><select id="txType" onchange="updateCategoryOptions()"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div>
+<div class="field"><label>Tanggal</label><input type="date" id="txDate" required></div>
+<div class="field full"><label>Deskripsi</label><input id="txDesc" maxlength="90" placeholder="Contoh: Belanja kebutuhan" required></div>
+<div class="field"><label>Jumlah (Rp)</label><input id="txAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="50000" required></div>
+<div class="field"><label>Kategori</label><select id="txCategory"></select></div>
+<div class="field full"><label>Catatan (opsional)</label><textarea id="txNote" rows="2" placeholder="Catatan tambahan"></textarea></div>
+</div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal('txModal')">Batal</button><button class="btn" type="submit">Simpan transaksi</button></div></form></div></div>
+<div class="modalback" id="budgetModal" onclick="if(event.target===this)closeModal('budgetModal')"><div class="modal"><div class="modalhead"><h3>Atur anggaran</h3><button class="close" onclick="closeModal('budgetModal')">✕</button></div><form onsubmit="saveBudget(event)"><div class="field"><label>Kategori pengeluaran</label><select id="budgetCategory"></select></div><div class="field"><label>Batas anggaran (Rp)</label><input id="budgetAmount" type="number" min="1" required></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal('budgetModal')">Batal</button><button class="btn">Simpan</button></div></form></div></div>
+<div class="modalback" id="categoryModal" onclick="if(event.target===this)closeModal('categoryModal')"><div class="modal"><div class="modalhead"><h3>Tambah kategori</h3><button class="close" onclick="closeModal('categoryModal')">✕</button></div><form onsubmit="saveCategory(event)"><div class="field"><label>Nama kategori</label><input id="newCategory" maxlength="30" required placeholder="Contoh: Pendidikan"></div><div class="field"><label>Jenis kategori</label><select id="newCategoryType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div><div class="actions"><button type="button" class="btn secondary" onclick="closeModal('categoryModal')">Batal</button><button class="btn">Simpan</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const KEY='cashflow_simple_v1';
+const defaultData={transactions:[],budgets:[],categories:{expense:['Makanan','Transportasi','Belanja','Tagihan','Kesehatan','Pendidikan','Hiburan','Lainnya'],income:['Gaji','Usaha','Bonus','Hadiah','Lainnya']}};
+let db=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.transactions))return {...defaultData,...x,categories:x.categories||defaultData.categories};}catch(e){}return structuredClone(defaultData)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+const rupiah=n=>'Rp'+new Intl.NumberFormat('id-ID',{maximumFractionDigits:0}).format(Number(n)||0);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const monthNow=()=>today().slice(0,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(arr,type)=>arr.filter(t=>t.type===type).reduce((a,t)=>a+Number(t.amount),0);
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2400)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='transactions')renderTransactions();if(p==='budgets')renderBudgets();if(p==='reports')renderReports();if(p==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'})}
+function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
+function updateCategoryOptions(){const type=document.getElementById('txType').value;document.getElementById('txCategory').innerHTML=(db.categories[type]||[]).map(c=>`<option>${esc(c)}</option>`).join('')}
+function openTx(type='expense',id=''){document.getElementById('txForm').reset();document.getElementById('txId').value=id;document.getElementById('txDate').value=today();document.getElementById('txType').value=type;updateCategoryOptions();if(id){const t=db.transactions.find(x=>x.id===id);if(!t)return;document.getElementById('txModalTitle').textContent='Edit transaksi';document.getElementById('txType').value=t.type;updateCategoryOptions();document.getElementById('txDate').value=t.date;document.getElementById('txDesc').value=t.desc;document.getElementById('txAmount').value=t.amount;document.getElementById('txCategory').value=t.category;document.getElementById('txNote').value=t.note||''}else document.getElementById('txModalTitle').textContent='Tambah transaksi';openModal('txModal')}
+function saveTx(e){e.preventDefault();const id=document.getElementById('txId').value;const t={id:id||crypto.randomUUID(),type:document.getElementById('txType').value,date:document.getElementById('txDate').value,desc:document.getElementById('txDesc').value.trim(),amount:Number(document.getElementById('txAmount').value),category:document.getElementById('txCategory').value,note:document.getElementById('txNote').value.trim()};if(!t.amount||t.amount<1)return toast('Jumlah harus lebih dari nol');if(id){const i=db.transactions.findIndex(x=>x.id===id);if(i>=0)db.transactions[i]=t}else db.transactions.push(t);closeModal('txModal');persist();toast(id?'Transaksi diperbarui':'Transaksi disimpan')}
+function deleteTx(id){if(!confirm('Hapus transaksi ini?'))return;db.transactions=db.transactions.filter(x=>x.id!==id);persist();toast('Transaksi dihapus')}
+function txHtml(t){return `<div class="tx"><div class="dot">${t.type==='income'?'↗':'↘'}</div><div class="txinfo"><b>${esc(t.desc)}</b><small>${esc(t.category)} · ${new Date(t.date+'T00:00:00').toLocaleDateString('id-ID')}${t.note?' · '+esc(t.note):''}</small></div><div style="text-align:right"><div class="amount ${t.type}">${t.type==='income'?'+':'−'}${rupiah(t.amount)}</div><div class="no-print" style="white-space:nowrap"><button class="linkbtn" onclick="openTx('${t.type}','${t.id}')">Edit</button><button class="linkbtn" style="color:var(--red)" onclick="deleteTx('${t.id}')">Hapus</button></div></div></div>`}
+function renderHome(){const m=db.transactions.filter(t=>t.date.startsWith(monthNow()));const inc=sum(m,'income'),exp=sum(m,'expense');document.getElementById('totalBalance').textContent=rupiah(sum(db.transactions,'income')-sum(db.transactions,'expense'));document.getElementById('monthIncome').textContent=rupiah(inc);document.getElementById('monthExpense').textContent=rupiah(exp);document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});const recent=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);document.getElementById('recentList').innerHTML=recent.length?recent.map(txHtml).join(''):'<div class="empty">Belum ada transaksi. Mulai dengan mencatat pemasukan atau pengeluaran.</div>';const spent={};m.filter(t=>t.type==='expense').forEach(t=>spent[t.category]=(spent[t.category]||0)+Number(t.amount));const budgets=db.budgets.map(b=>({...b,used:spent[b.category]||0}));document.getElementById('homeBudgets').innerHTML=budgets.length?budgets.slice(0,3).map(b=>budgetHtml(b)).join(''):'<div class="empty">Belum ada anggaran yang dibuat.</div>'}
+function renderTransactions(){const q=(document.getElementById('searchTx')?.value||'').toLowerCase(),type=document.getElementById('filterType')?.value||'all',month=document.getElementById('filterMonth')?.value||'';const arr=[...db.transactions].filter(t=>(type==='all'||t.type===type)&&(!month||t.date.startsWith(month))&&(`${t.desc} ${t.category} ${t.note||''}`.toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));document.getElementById('transactionList').innerHTML=arr.length?arr.map(txHtml).join(''):'<div class="empty">Transaksi tidak ditemukan.</div>'}
+function openBudget(){document.getElementById('budgetCategory').innerHTML=db.categories.expense.map(c=>`<option>${esc(c)}</option>`).join('');document.getElementById('budgetAmount').value='';openModal('budgetModal')}
+function saveBudget(e){e.preventDefault();const category=document.getElementById('budgetCategory').value,amount=Number(document.getElementById('budgetAmount').value);const old=db.budgets.find(b=>b.category===category);if(old)old.amount=amount;else db.budgets.push({category,amount});closeModal('budgetModal');persist();toast('Anggaran disimpan')}
+function budgetHtml(b){const pct=Math.min(100,b.amount?b.used/b.amount*100:0);return `<div class="budgetline"><div class="row"><b>${esc(b.category)}</b><b class="${b.used>b.amount?'expense':''}">${rupiah(b.used)} <span class="muted">/ ${rupiah(b.amount)}</span></b></div><div class="barwrap"><div class="bar" style="width:${pct}%;background:${b.used>b.amount?'var(--red)':'var(--green2)'}"></div></div><div class="row"><small class="muted">${Math.round(pct)}% terpakai</small><button class="linkbtn" onclick="removeBudget('${esc(b.category)}')">Hapus</button></div></div>`}
+function renderBudgets(){const m=db.transactions.filter(t=>t.date.startsWith(monthNow())&&t.type==='expense'),spent={};m.forEach(t=>spent[t.category]=(spent[t.category]||0)+Number(t.amount));document.getElementById('budgetList').innerHTML=db.budgets.length?db.budgets.map(b=>budgetHtml({...b,used:spent[b.category]||0})).join(''):'<div class="empty">Belum ada anggaran. Tekan “Anggaran” untuk membuat batas pengeluaran.</div>'}
+function removeBudget(c){if(confirm('Hapus anggaran '+c+'?')){db.budgets=db.budgets.filter(b=>b.category!==c);persist()}}
+function renderReports(){const month=document.getElementById('reportMonth').value||monthNow();document.getElementById('reportMonth').value=month;const arr=db.transactions.filter(t=>t.date.startsWith(month)),inc=sum(arr,'income'),exp=sum(arr,'expense');document.getElementById('reportIncome').textContent=rupiah(inc);document.getElementById('reportExpense').textContent=rupiah(exp);document.getElementById('reportNet').textContent=rupiah(inc-exp);document.getElementById('reportCount').textContent=arr.length;const cats={};arr.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount));const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);document.getElementById('categoryReport').innerHTML=entries.length?entries.map(([c,v])=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(c)}</span><b>${rupiah(v)}</b></div>`).join(''):'<div class="empty">Belum ada pengeluaran pada bulan ini.</div>';document.getElementById('reportTransactions').innerHTML=arr.length?[...arr].sort((a,b)=>b.date.localeCompare(a.date)).map(txHtml).join(''):'<div class="empty">Belum ada transaksi.</div>'}
+function openCategory(){document.getElementById('newCategory').value='';openModal('categoryModal')}
+function saveCategory(e){e.preventDefault();const name=document.getElementById('newCategory').value.trim(),type=document.getElementById('newCategoryType').value;if(!name)return;if(db.categories[type].some(x=>x.toLowerCase()===name.toLowerCase()))return toast('Kategori sudah ada');db.categories[type].push(name);closeModal('categoryModal');persist();toast('Kategori ditambahkan')}
+function renderSettings(){document.getElementById('dataCount').textContent=db.transactions.length+' transaksi tersimpan';document.getElementById('categoryList').innerHTML=[...db.categories.expense.map(x=>'Pengeluaran: '+x),...db.categories.income.map(x=>'Pemasukan: '+x)].map(x=>`<div class="muted" style="padding:5px 0">${esc(x)}</div>`).join('')}
+function exportCSV(){const rows=[['Tanggal','Jenis','Deskripsi','Kategori','Jumlah','Catatan'],...db.transactions.map(t=>[t.date,t.type==='income'?'Pemasukan':'Pengeluaran',t.desc,t.category,t.amount,t.note||''])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'cashflow-transaksi.csv');toast('CSV berhasil dibuat')}
+function exportBackup(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'cashflow-backup.json');toast('Backup berhasil dibuat')}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.transactions)||!x.categories)throw Error();if(confirm('Impor akan mengganti data saat ini. Lanjutkan?')){db={...defaultData,...x};persist();toast('Backup berhasil dipulihkan')}}catch(err){toast('File backup tidak valid')}e.target.value=''};r.readAsText(f)}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function clearAll(){if(!confirm('Yakin menghapus SEMUA transaksi, anggaran, dan kategori?'))return;if(!confirm('Konfirmasi terakhir: data yang dihapus tidak bisa dipulihkan tanpa backup.'))return;db=structuredClone(defaultData);persist();toast('Semua data dihapus')}
+function renderAll(){renderHome();renderTransactions();renderBudgets();renderReports();renderSettings()}
+document.getElementById('reportMonth').value=monthNow();document.getElementById('filterMonth').value=monthNow();renderAll();
+</script>
 </body>
 </html>
