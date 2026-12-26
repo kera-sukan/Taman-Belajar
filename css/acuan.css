@@ -1,0 +1,38 @@
+/* Penyelarasan beranda dengan gambar acuan */
+body{background:linear-gradient(180deg,#e8f0ff,#f6f8fe 320px);color:#14245c}
+.ti-dashboard-v2{padding-bottom:110px}
+.ti-brand-mark,.ti-top-icon{background:#fff;color:#0d63f3;border:0;border-radius:18px;box-shadow:0 6px 18px #3763b51f}
+.ti-top-icon{color:#14245c}
+.ti-hero-v2{position:relative;overflow:hidden;min-height:150px;border-radius:24px;background:linear-gradient(120deg,#d8e7ff,#b4d0ff);color:#14245c;box-shadow:0 8px 22px #3763b526}
+.ti-hero-v2::before{content:"";position:absolute;inset:auto 0 0 auto;width:56%;height:92%;border:0;border-radius:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110' fill='%235b8ee8'%3E%3Cpath d='M0 110V88h25V70q0-14 16-22q16 8 16 22v12h13V55q0-22 30-36q30 14 30 36v27h16V66q0-10 12-17q12 7 12 17v6h7V30l5-18l5 18v48h13V60l7-14l7 14v50z'/%3E%3C/svg%3E") right bottom/contain no-repeat}
+.ti-hero-v2::after,.ti-hero-decoration{display:none}
+.ti-hero-info{position:relative;z-index:1}
+.ti-hero-info h1,.ti-hero-meta{color:#14245c}
+.ti-hero-avatar{position:relative;z-index:1;background:#fff;border:4px solid #fff}
+.ti-hero-pill{background:#fff;color:#0d63f3}
+.ti-stat-grid-v2{grid-template-columns:1fr 1fr;gap:12px}
+.ti-stat-card-v2{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n a" "i l a";column-gap:12px;align-items:center;text-align:left;padding:14px 12px}
+.ti-stat-icon-v2{grid-area:i;width:52px;height:52px;margin:0;border-radius:15px}
+.ti-stat-card-v2 strong{grid-area:n;font-size:25px;margin:0}
+.ti-stat-card-v2 small{grid-area:l;font-size:12px;margin:0}
+.ti-stat-card-v2.ti-stat-clickable::after{content:"›";grid-area:a;width:24px;height:24px;border-radius:50%;background:#eaf2ff;color:#0d63f3;font:700 18px/22px sans-serif;text-align:center}
+.ti-stat-card-v2,.ti-section-box{border:1px solid #fff;border-radius:20px;background:#fff;box-shadow:0 6px 20px #3763b514}
+.ti-quick-grid-v2{grid-template-columns:repeat(4,1fr)}
+.ti-quick-card-v2{border:1px solid #e8eefb;border-radius:16px}
+.ti-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.ti-duo>section{min-width:0;margin:0;padding:12px;overflow-wrap:anywhere}
+.ti-duo h2,.ti-duo h3{font-size:14px!important}
+.ti-duo>section:empty{display:none}
+.ti-duo>section:first-child:last-child{grid-column:1/-1}
+.ti-duo{margin-block:14px}
+.ti-progress-body{display:flex;align-items:center;gap:14px}
+.ti-ring{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#e3ecfd}
+.ti-ring span{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.ti-progress-copy{flex:1}
+.ti-trophy{width:60px;height:60px;color:#f5b83d;fill:#ffe3a3;flex:none}
+.ti-gallery-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto}
+.ti-gallery-thumb{height:84px;border-radius:12px;overflow:hidden}
+.dock-main button{width:64px;height:64px;border-radius:50%;background:#0d63f3;color:#fff;border:5px solid #fff;box-shadow:0 8px 20px #0d63f359}
+.dock-item.active{color:#0d63f3}
+@media(max-width:360px){.ti-duo{grid-template-columns:1fr}.ti-trophy{display:none}.ti-stat-icon-v2{width:40px;height:40px}}
+#dashboard-agenda>div:first-child{margin-top:0!important}

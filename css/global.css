@@ -1,0 +1,154 @@
+/* =========================================
+   THOLABUL ILMI V2
+   GLOBAL DESIGN SYSTEM
+   FOUNDATION
+========================================= */
+
+:root {
+  /* PRIMARY COLORS */
+  --ti-blue: #1D63ED;
+  --ti-blue-mid: #287DFF;
+  --ti-blue-dark: #1451CE;
+
+  /* BACKGROUND & SURFACE */
+  --ti-bg: #F3F7FF;
+  --ti-surface: #FFFFFF;
+
+  /* TEXT */
+  --ti-ink: #172744;
+  --ti-sub: #5E6E87;
+  --ti-muted: #8290A7;
+
+  /* BORDER & SHADOW */
+  --ti-line: #E7EEF9;
+  --ti-card-shadow: 0 6px 20px rgba(32, 68, 132, 0.055);
+
+  /* RADIUS */
+  --ti-radius-card: 18px;
+  --ti-radius-button: 13px;
+  --ti-radius-input: 13px;
+
+  /* LEGACY COMPATIBILITY */
+  --primary: var(--ti-blue);
+  --primary-dark: var(--ti-blue-dark);
+  --background: var(--ti-bg);
+  --surface: var(--ti-surface);
+  --text: var(--ti-ink);
+  --muted: var(--ti-muted);
+  --border: var(--ti-line);
+  --success: #16A36A;
+  --radius: 20px;
+  --shadow: var(--ti-card-shadow);
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  background: var(--ti-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ti-ink);
+  background: var(--ti-bg);
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   BASIC ELEMENTS
+========================================= */
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(29, 99, 237, 0.22);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   APPLICATION LAYOUT
+========================================= */
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 105px;
+}
+
+#app-content {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px 18px 36px;
+}
+
+/* =========================================
+   UNIVERSAL CARD
+========================================= */
+
+.card {
+  background: var(--ti-surface);
+  border: 1px solid var(--ti-line);
+  border-radius: var(--ti-radius-card);
+  box-shadow: var(--ti-card-shadow);
+}
+
+/* =========================================
+   RESPONSIVE DESKTOP
+========================================= */
+
+@media (min-width: 900px) {
+
+  #app {
+    padding-left: 100px;
+  }
+
+  #app-content {
+    max-width: 760px;
+  }
+
+}
+
+/* =========================================
+   SMALL SCREEN
+========================================= */
+
+@media (max-width: 360px) {
+
+  #app-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+}
