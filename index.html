@@ -19,36 +19,10 @@
   <link rel="stylesheet" href="css/data-santri.css?v=2">
   <link rel="stylesheet" href="css/kelompok.css?v=1">
   <link rel="stylesheet" href="css/notifikasi.css?v=1">
-<link rel="stylesheet" href="css/tema-aplikasi.css?v=3">
-<link rel="stylesheet" href="css/acuan.css?v=3">
-<link rel="stylesheet" href="css/bottom-sheet.css?v=1">
-    window.addEventListener("error", function(e) {
-      if (
-        e.filename &&
-        (
-          e.filename.includes("jadwal.js") ||
-          e.filename.includes("absensi.js") ||
-          e.filename.includes("penilaian.js") ||
-          e.filename.includes("app.js") ||
-          e.filename.includes("data-santri") ||
-          e.filename.includes("kelompok") ||
-          e.filename.includes("notifikasi.js") ||
-          e.filename.includes("laporan.js") ||
-          e.filename.includes("kalender-akademik.js")
-        )
-      ) {
-        const box = document.getElementById("ti-debug-error");
+  <link rel="stylesheet" href="css/tema-aplikasi.css?v=3">
+  <link rel="stylesheet" href="css/acuan.css?v=3">
+  <link rel="stylesheet" href="css/bottom-sheet.css?v=1">
 
-        if (box) {
-          box.style.display = "block";
-          box.textContent =
-            "ERROR JAVASCRIPT\n" +
-            e.message + "\nFile: " +
-            e.filename + "\nBaris: " + e.lineno;
-        }
-      }
-    });
-  </script>
 </head>
 
 <body>
@@ -73,6 +47,37 @@
     overflow-wrap:anywhere;
     font-size:12px;
   "></pre>
+
+  <script>
+    window.addEventListener("error", function(e) {
+      if (
+        e.filename &&
+        (
+          e.filename.includes("jadwal.js") ||
+          e.filename.includes("absensi.js") ||
+          e.filename.includes("penilaian.js") ||
+          e.filename.includes("app.js") ||
+          e.filename.includes("data-santri") ||
+          e.filename.includes("kelompok") ||
+          e.filename.includes("notifikasi.js") ||
+          e.filename.includes("laporan.js") ||
+          e.filename.includes("kalender-akademik.js") ||
+          e.filename.includes("navigasi.js")
+        )
+      ) {
+        const box = document.getElementById("ti-debug-error");
+
+        if (box) {
+          box.style.display = "block";
+          box.textContent =
+            "ERROR JAVASCRIPT\n" +
+            e.message +
+            "\nFile: " + e.filename +
+            "\nBaris: " + e.lineno;
+        }
+      }
+    });
+  </script>
 
   <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
