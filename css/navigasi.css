@@ -1,8 +1,14 @@
-/* THOLABUL ILMI - BOTTOM DOCK (99% REFERENCE MATCH) */
+
+/* =========================================
+   THOLABUL ILMI V2
+   BOTTOM DOCK
+   MATERIAL DESIGN 3
+   RESPONSIVE MOBILE & DESKTOP
+========================================= */
 
 #bottom-dock {
   position: fixed;
-  z-index: 100;
+  z-index: 1202;
   left: 50%;
   bottom: max(14px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
@@ -105,7 +111,10 @@
   box-shadow:
     0 8px 20px rgba(29, 99, 237, 0.36),
     0 2px 6px rgba(29, 99, 237, 0.20);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .dock-main button i,
@@ -117,6 +126,10 @@
 
 .dock-main button:active {
   transform: scale(0.92);
+}
+
+.dock-main button.is-open {
+  transform: rotate(45deg);
 }
 
 /* LAYAR DESKTOP */
