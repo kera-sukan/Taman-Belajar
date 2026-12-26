@@ -1,38 +1,98 @@
 /* Penyelarasan beranda dengan gambar acuan */
 body{background:linear-gradient(180deg,#e8f0ff,#f6f8fe 320px);color:#14245c}
-.ti-dashboard-v2{padding-bottom:110px}
-.ti-brand-mark,.ti-top-icon{background:#fff;color:#0d63f3;border:0;border-radius:18px;box-shadow:0 6px 18px #3763b51f}
-.ti-top-icon{color:#14245c}
-.ti-hero-v2{position:relative;overflow:hidden;min-height:150px;border-radius:24px;background:linear-gradient(120deg,#d8e7ff,#b4d0ff);color:#14245c;box-shadow:0 8px 22px #3763b526}
-.ti-hero-v2::before{content:"";position:absolute;inset:auto 0 0 auto;width:56%;height:92%;border:0;border-radius:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110' fill='%235b8ee8'%3E%3Cpath d='M0 110V88h25V70q0-14 16-22q16 8 16 22v12h13V55q0-22 30-36q30 14 30 36v27h16V66q0-10 12-17q12 7 12 17v6h7V30l5-18l5 18v48h13V60l7-14l7 14v50z'/%3E%3C/svg%3E") right bottom/contain no-repeat}
-.ti-hero-v2::after,.ti-hero-decoration{display:none}
-.ti-hero-info{position:relative;z-index:1}
-.ti-hero-info h1,.ti-hero-meta{color:#14245c}
-.ti-hero-avatar{position:relative;z-index:1;background:#fff;border:4px solid #fff}
-.ti-hero-pill{background:#fff;color:#0d63f3}
-.ti-stat-grid-v2{grid-template-columns:1fr 1fr;gap:12px}
-.ti-stat-card-v2{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n a" "i l a";column-gap:12px;align-items:center;text-align:left;padding:14px 12px}
-.ti-stat-icon-v2{grid-area:i;width:52px;height:52px;margin:0;border-radius:15px}
-.ti-stat-card-v2 strong{grid-area:n;font-size:25px;margin:0}
-.ti-stat-card-v2 small{grid-area:l;font-size:12px;margin:0}
-.ti-stat-card-v2.ti-stat-clickable::after{content:"›";grid-area:a;width:24px;height:24px;border-radius:50%;background:#eaf2ff;color:#0d63f3;font:700 18px/22px sans-serif;text-align:center}
-.ti-stat-card-v2,.ti-section-box{border:1px solid #fff;border-radius:20px;background:#fff;box-shadow:0 6px 20px #3763b514}
-.ti-quick-grid-v2{grid-template-columns:repeat(4,1fr)}
-.ti-quick-card-v2{border:1px solid #e8eefb;border-radius:16px}
-.ti-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
-.ti-duo>section{min-width:0;margin:0;padding:12px;overflow-wrap:anywhere}
-.ti-duo h2,.ti-duo h3{font-size:14px!important}
-.ti-duo>section:empty{display:none}
-.ti-duo>section:first-child:last-child{grid-column:1/-1}
-.ti-duo{margin-block:14px}
-.ti-progress-body{display:flex;align-items:center;gap:14px}
-.ti-ring{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#e3ecfd}
-.ti-ring span{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
-.ti-progress-copy{flex:1}
-.ti-trophy{width:60px;height:60px;color:#f5b83d;fill:#ffe3a3;flex:none}
-.ti-gallery-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto}
-.ti-gallery-thumb{height:84px;border-radius:12px;overflow:hidden}
-.dock-main button{width:64px;height:64px;border-radius:50%;background:#0d63f3;color:#fff;border:5px solid #fff;box-shadow:0 8px 20px #0d63f359}
-.dock-item.active{color:#0d63f3}
-@media(max-width:360px){.ti-duo{grid-template-columns:1fr}.ti-trophy{display:none}.ti-stat-icon-v2{width:40px;height:40px}}
+#app-content .ti-dashboard-v2{padding-bottom:110px}
+#app-content .ti-brand-mark,#app-content .ti-top-icon{background:#fff;color:#0d63f3;border:0;border-radius:18px;box-shadow:0 6px 18px #3763b51f}
+#app-content .ti-top-icon{color:#14245c}
+#app-content .ti-hero-v2{position:relative;overflow:hidden;min-height:150px;border-radius:24px;background:linear-gradient(120deg,#d8e7ff,#b4d0ff);color:#14245c;box-shadow:0 8px 22px #3763b526}
+#app-content .ti-hero-v2::before{content:"";position:absolute;inset:auto 0 0 auto;width:56%;height:92%;border:0;border-radius:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 110' fill='%235b8ee8'%3E%3Cpath d='M0 110V88h25V70q0-14 16-22q16 8 16 22v12h13V55q0-22 30-36q30 14 30 36v27h16V66q0-10 12-17q12 7 12 17v6h7V30l5-18l5 18v48h13V60l7-14l7 14v50z'/%3E%3C/svg%3E") right bottom/contain no-repeat}
+#app-content .ti-hero-v2::after,#app-content .ti-hero-decoration{display:none}
+#app-content .ti-hero-info{position:relative;z-index:1}
+#app-content .ti-hero-info h1,#app-content .ti-hero-meta{color:#14245c}
+#app-content .ti-hero-avatar{position:relative;z-index:1;background:#fff;border:4px solid #fff}
+#app-content .ti-hero-pill{background:#fff;color:#0d63f3}
+#app-content .ti-stat-grid-v2{grid-template-columns:1fr 1fr;gap:12px}
+#app-content .ti-stat-card-v2{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n a" "i l a";column-gap:12px;align-items:center;text-align:left;padding:14px 12px}
+#app-content .ti-stat-icon-v2{grid-area:i;width:52px;height:52px;margin:0;border-radius:15px}
+#app-content .ti-stat-card-v2 strong{grid-area:n;font-size:25px;margin:0}
+#app-content .ti-stat-card-v2 small{grid-area:l;font-size:12px;margin:0}
+#app-content .ti-stat-card-v2.ti-stat-clickable::after{content:"›";grid-area:a;width:24px;height:24px;border-radius:50%;background:#eaf2ff;color:#0d63f3;font:700 18px/22px sans-serif;text-align:center}
+#app-content .ti-stat-card-v2,#app-content .ti-section-box{border:1px solid #fff;border-radius:20px;background:#fff;box-shadow:0 6px 20px #3763b514}
+#app-content .ti-quick-grid-v2{grid-template-columns:repeat(4,1fr)}
+#app-content .ti-quick-card-v2{border:1px solid #e8eefb;border-radius:16px}
+#app-content .ti-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+#app-content .ti-duo>section{min-width:0;margin:0;padding:12px;overflow-wrap:anywhere}
+#app-content .ti-duo h2,#app-content .ti-duo h3{font-size:14px!important}
+#app-content .ti-duo>section:empty{display:none}
+#app-content .ti-duo>section:first-child:last-child{grid-column:1/-1}
+#app-content .ti-duo{margin-block:14px}
+#app-content .ti-progress-body{display:flex;align-items:center;gap:14px}
+#app-content .ti-ring{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:#e3ecfd}
+#app-content .ti-ring span{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+#app-content .ti-progress-copy{flex:1}
+#app-content .ti-trophy{width:60px;height:60px;color:#f5b83d;fill:#ffe3a3;flex:none}
+#app-content .ti-gallery-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto}
+#app-content .ti-gallery-thumb{height:84px;border-radius:12px;overflow:hidden}
+#bottom-dock .dock-main button{width:64px;height:64px;border-radius:50%;background:#0d63f3;color:#fff;border:5px solid #fff;box-shadow:0 8px 20px #0d63f359}
+#bottom-dock .dock-item.active{color:#0d63f3}
+@media(max-width:360px){
+#app-content .ti-duo{grid-template-columns:1fr}
+#app-content .ti-trophy{display:none}
+#app-content .ti-stat-icon-v2{width:40px;height:40px}
+}
 #dashboard-agenda>div:first-child{margin-top:0!important}
+
+#app-content .ti-duo .ti-section-head{flex-direction:column;align-items:flex-start;gap:8px}
+#app-content .ti-duo .ti-section-head h2{white-space:nowrap}
+#app-content .ti-duo>section{padding:12px 10px}
+#app-content .ti-gallery-strip>.ti-empty-state{grid-column:1/-1;width:300%}
+#app-content .ti-gallery-strip:has(>.ti-empty-state){display:block}
+#app-content .ti-gallery-strip>.ti-empty-state{width:auto}
+#app-content .ti-stat-grid-v2 .ti-stat-card-v2{column-gap:8px;padding:12px 8px;min-height:0}
+#app-content .ti-stat-grid-v2 .ti-stat-card-v2 small{white-space:nowrap;font-size:11.5px}
+#app-content .ti-stat-grid-v2 .ti-stat-icon-v2{width:46px;height:46px}
+
+/* ukuran dan jarak mengikuti acuan (lebar 393px) */
+#app-content .ti-dashboard-v2{display:flex;flex-direction:column;gap:8px;padding:0 0 100px}
+#app-content .ti-dashboard-v2>*,#app-content .ti-duo>section{margin:0}
+#app-content .ti-dashboard-v2 .ti-hero-v2{min-height:100px;padding:10px 14px;border-radius:14px;gap:12px}
+#app-content .ti-dashboard-v2 .ti-hero-avatar{width:76px;height:76px;flex:none}
+#app-content .ti-dashboard-v2 .ti-hero-info h1{font-size:17px}
+#app-content .ti-dashboard-v2 .ti-stat-grid-v2{gap:7px}
+#app-content .ti-dashboard-v2 .ti-stat-grid-v2 .ti-stat-card-v2{height:56px;padding:6px 8px;border-radius:13px;align-content:center}
+#app-content .ti-dashboard-v2 .ti-stat-grid-v2 .ti-stat-icon-v2{width:40px;height:40px;border-radius:11px}
+#app-content .ti-dashboard-v2 .ti-stat-grid-v2 strong{font-size:20px;line-height:1.1}
+#app-content .ti-dashboard-v2 .ti-section-box{padding:10px 12px;border-radius:14px;min-height:0}
+#app-content .ti-dashboard-v2 .ti-section-head{margin:0 0 8px;gap:6px}
+#app-content .ti-dashboard-v2 .ti-sec-badge{width:24px;height:24px}
+#app-content .ti-dashboard-v2 .ti-section-head h2{font-size:13px;margin:0}
+#app-content .ti-dashboard-v2 .ti-quick-grid-v2{gap:10px}
+#app-content .ti-dashboard-v2 .ti-quick-card-v2{min-height:54px;padding:5px 2px;gap:3px;border-radius:11px}
+#app-content .ti-dashboard-v2 .ti-quick-icon-circle{width:26px;height:26px;margin:0}
+#app-content .ti-dashboard-v2 .ti-duo{gap:8px}
+#app-content .ti-dashboard-v2 .ti-duo>section{padding:10px 8px}
+#app-content .ti-dashboard-v2 .ti-duo .ti-section-head{flex-direction:row;flex-wrap:wrap;align-items:center}
+#app-content .ti-duo .ti-date-pill{font-size:9px;padding:2px 6px}
+#dashboard-agenda>div:first-child{margin:0 0 8px!important;gap:6px!important}
+#dashboard-agenda>div:first-child>span{width:24px!important;height:24px!important;min-width:24px!important}
+#dashboard-agenda>div:first-child *{font-size:12.5px!important;line-height:1.2!important}
+#app-content .ti-dashboard-v2 .ti-ring{width:60px;height:60px}
+#app-content .ti-dashboard-v2 .ti-ring span{width:48px;height:48px;font-size:15px}
+#app-content .ti-dashboard-v2 .ti-trophy{width:46px;height:46px}
+#app-content .ti-dashboard-v2 .ti-empty-state{padding:10px;margin:0}
+#app-content .ti-dashboard-v2 .ti-gallery-thumb{height:56px}
+#app-content .ti-gallery-card>b,#app-content .ti-gallery-card>small,#app-content .ti-gallery-card>p{display:none}
+#app-content .ti-dashboard-footer{display:none}
+
+/* halaman menu (+) */
+#app-content .ti-menu-page{display:flex;flex-direction:column;gap:8px;padding:4px 0 100px}
+#app-content .ti-menu-page .ti-page-heading{margin:0 2px 4px}
+#app-content .ti-menu-group{background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 20px #3763b514}
+#app-content .ti-menu-group h3{margin:0 0 10px;font-size:13px;color:#14245c}
+#app-content .ti-menu-group:not(:has(.ti-menu-card)){display:none}
+#app-content .ti-menu-group .ti-menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+#app-content .ti-menu-group .ti-menu-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;min-height:76px;height:auto;padding:8px 2px;border:1px solid #e8eefb;border-radius:12px;background:#fff;box-shadow:none;text-align:center}
+#app-content .ti-menu-group .ti-menu-card strong{font-size:10.5px;line-height:1.25;color:#14245c;margin:0}
+#app-content .ti-menu-group .ti-menu-icon{width:36px;height:36px;margin:0;display:grid;place-items:center;border-radius:11px;background:#e6efff;color:#0d63f3}
+#app-content .ti-menu-group.green .ti-menu-icon{background:#e0f8ec;color:#06a66a}
+#app-content .ti-menu-group.purple .ti-menu-icon{background:#f0e8ff;color:#8b3df0}
+#app-content .ti-menu-group.orange .ti-menu-icon{background:#ffede0;color:#f26a16}
