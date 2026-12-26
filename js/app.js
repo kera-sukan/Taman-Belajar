@@ -4,7 +4,7 @@
    APPLICATION CONTROLLER
    MODERN MINIMALIST PROFILE
    + KELOLA KELOMPOK
-   + TES NOTIFIKASI
+   + TES NOTIFIKASI DI PENGATURAN
    + TIUI NOTIFICATION
    + POSISI AWAL IQRO
    + POSISI AWAL TILAWATI
@@ -54,9 +54,12 @@ window.App = {
   onLogin(profile) {
     this.currentUser = profile;
     this.profileEditMode = false;
+
     const dock = document.getElementById("bottom-dock");
     if (dock) dock.style.display = "";
+
     if (window.Navigasi) Navigasi.init();
+
     this.navigate("beranda");
   },
 
@@ -64,11 +67,14 @@ window.App = {
     this.currentUser = null;
     this.currentPage = "beranda";
     this.profileEditMode = false;
+
     const dock = document.getElementById("bottom-dock");
+
     if (dock) {
       dock.style.display = "none";
       dock.innerHTML = "";
     }
+
     if (window.Auth) Auth.renderLogin();
   },
 
@@ -95,56 +101,87 @@ window.App = {
         if (window.Absensi) {
           window.Absensi.render();
         } else {
-          this.showPlaceholder("Absensi", "calendar-check",
-            "Modul Absensi belum berhasil dimuat.");
+          this.showPlaceholder(
+            "Absensi",
+            "calendar-check",
+            "Modul Absensi belum berhasil dimuat."
+          );
         }
         break;
 
       case "laporan":
-        if (window.Laporan && typeof window.Laporan.render === "function") {
+        if (
+          window.Laporan &&
+          typeof window.Laporan.render === "function"
+        ) {
           window.Laporan.render();
         } else {
-          this.showPlaceholder("Laporan", "file-chart-column",
-            "Modul Laporan belum berhasil dimuat. Pastikan laporan.js dipanggil sebelum app.js di index.html.");
+          this.showPlaceholder(
+            "Laporan",
+            "file-chart-column",
+            "Modul Laporan belum berhasil dimuat. Pastikan laporan.js dipanggil sebelum app.js di index.html."
+          );
         }
         break;
 
       case "data":
       case "santri":
         if (!["admin", "guru", "wali"].includes(this.currentUser?.role)) {
-          this.showPlaceholder("Data", "users-round",
-            "Anda tidak memiliki akses ke halaman ini.");
+          this.showPlaceholder(
+            "Data",
+            "users-round",
+            "Anda tidak memiliki akses ke halaman ini."
+          );
         } else if (window.DataSantri) {
           DataSantri.render();
         } else {
-          this.showPlaceholder("Data Santri", "users-round",
-            "Modul Data Santri belum berhasil dimuat.");
+          this.showPlaceholder(
+            "Data Santri",
+            "users-round",
+            "Modul Data Santri belum berhasil dimuat."
+          );
         }
         break;
 
       case "kelompok":
         if (this.currentUser.role !== "admin") {
-          this.showPlaceholder("Kelola Kelompok", "users-round",
-            "Fitur ini hanya dapat diakses oleh Admin.");
+          this.showPlaceholder(
+            "Kelola Kelompok",
+            "users-round",
+            "Fitur ini hanya dapat diakses oleh Admin."
+          );
         } else if (window.Kelompok) {
           Kelompok.render();
         } else {
-          this.showPlaceholder("Kelola Kelompok", "users-round",
-            "Modul Kelola Kelompok belum berhasil dimuat.");
+          this.showPlaceholder(
+            "Kelola Kelompok",
+            "users-round",
+            "Modul Kelola Kelompok belum berhasil dimuat."
+          );
         }
         break;
 
       case "jadwal":
-        if (this.currentUser.role !== "admin" && this.currentUser.role !== "guru") {
-          this.showPlaceholder("Jadwal", "calendar-days",
-            "Fitur ini hanya dapat diakses oleh Admin dan Guru.");
+        if (
+          this.currentUser.role !== "admin" &&
+          this.currentUser.role !== "guru"
+        ) {
+          this.showPlaceholder(
+            "Jadwal",
+            "calendar-days",
+            "Fitur ini hanya dapat diakses oleh Admin dan Guru."
+          );
         } else if (window.Jadwal) {
           console.log("JADWAL TERDETEKSI:", window.Jadwal);
           window.Jadwal.render();
         } else {
           console.error("JADWAL TIDAK TERDETEKSI");
-          this.showPlaceholder("Jadwal", "calendar-days",
-            "Modul Jadwal belum berhasil dimuat.");
+
+          this.showPlaceholder(
+            "Jadwal",
+            "calendar-days",
+            "Modul Jadwal belum berhasil dimuat."
+          );
         }
         break;
 
@@ -155,14 +192,23 @@ window.App = {
         const isGuru = this.currentUser.role === "guru";
 
         if (!isAdmin && !isGuru) {
-          this.showPlaceholder("Posisi Awal Mengaji", "shield-alert",
-            "Fitur ini hanya dapat diakses oleh Admin dan Guru.");
+          this.showPlaceholder(
+            "Posisi Awal Mengaji",
+            "shield-alert",
+            "Fitur ini hanya dapat diakses oleh Admin dan Guru."
+          );
           break;
         }
 
-        if (!window.PosisiMengaji || typeof window.PosisiMengaji.render !== "function") {
-          this.showPlaceholder("Posisi Awal Mengaji", "book-open",
-            "Modul Posisi Mengaji belum berhasil dimuat. Pastikan posisi-mengaji.js dipanggil sebelum app.js.");
+        if (
+          !window.PosisiMengaji ||
+          typeof window.PosisiMengaji.render !== "function"
+        ) {
+          this.showPlaceholder(
+            "Posisi Awal Mengaji",
+            "book-open",
+            "Modul Posisi Mengaji belum berhasil dimuat. Pastikan posisi-mengaji.js dipanggil sebelum app.js."
+          );
           break;
         }
 
@@ -178,14 +224,23 @@ window.App = {
         const isGuru = this.currentUser.role === "guru";
 
         if (!isAdmin && !isGuru) {
-          this.showPlaceholder("Penilaian", "shield-alert",
-            "Fitur penilaian hanya dapat diakses oleh Admin dan Guru.");
+          this.showPlaceholder(
+            "Penilaian",
+            "shield-alert",
+            "Fitur penilaian hanya dapat diakses oleh Admin dan Guru."
+          );
           break;
         }
 
-        if (!window.Penilaian || typeof window.Penilaian.render !== "function") {
-          this.showPlaceholder("Penilaian", "book-open",
-            "Modul Penilaian belum berhasil dimuat. Pastikan penilaian.js dipanggil sebelum app.js.");
+        if (
+          !window.Penilaian ||
+          typeof window.Penilaian.render !== "function"
+        ) {
+          this.showPlaceholder(
+            "Penilaian",
+            "book-open",
+            "Modul Penilaian belum berhasil dimuat. Pastikan penilaian.js dipanggil sebelum app.js."
+          );
           break;
         }
 
@@ -199,16 +254,25 @@ window.App = {
         const role = this.currentUser?.role;
 
         if (role !== "admin" && role !== "guru") {
-          this.showPlaceholder("Penilaian Al-Qur'an", "shield-alert",
-            "Fitur ini hanya dapat diakses oleh Admin dan Guru.");
+          this.showPlaceholder(
+            "Penilaian Al-Qur'an",
+            "shield-alert",
+            "Fitur ini hanya dapat diakses oleh Admin dan Guru."
+          );
           break;
         }
 
-        if (window.PenilaianQuran && typeof window.PenilaianQuran.render === "function") {
+        if (
+          window.PenilaianQuran &&
+          typeof window.PenilaianQuran.render === "function"
+        ) {
           window.PenilaianQuran.render();
         } else {
-          this.showPlaceholder("Penilaian Al-Qur'an", "book-open",
-            "Modul penilaian-quran.js belum berhasil dimuat. Pastikan file tersebut dipanggil sebelum app.js di index.html.");
+          this.showPlaceholder(
+            "Penilaian Al-Qur'an",
+            "book-open",
+            "Modul penilaian-quran.js belum berhasil dimuat. Pastikan file tersebut dipanggil sebelum app.js di index.html."
+          );
         }
         break;
       }
@@ -218,16 +282,25 @@ window.App = {
         const role = this.currentUser?.role;
 
         if (role !== "admin" && role !== "guru") {
-          this.showPlaceholder("Penilaian Membaca", "shield-alert",
-            "Fitur ini hanya dapat diakses oleh Admin dan Guru.");
+          this.showPlaceholder(
+            "Penilaian Membaca",
+            "shield-alert",
+            "Fitur ini hanya dapat diakses oleh Admin dan Guru."
+          );
           break;
         }
 
-        if (window.PenilaianMembaca && typeof window.PenilaianMembaca.render === "function") {
+        if (
+          window.PenilaianMembaca &&
+          typeof window.PenilaianMembaca.render === "function"
+        ) {
           window.PenilaianMembaca.render();
         } else {
-          this.showPlaceholder("Penilaian Membaca", "book-open",
-            "Modul penilaian-membaca.js belum berhasil dimuat. Pastikan file tersebut dipanggil sebelum app.js di index.html.");
+          this.showPlaceholder(
+            "Penilaian Membaca",
+            "book-open",
+            "Modul penilaian-membaca.js belum berhasil dimuat. Pastikan file tersebut dipanggil sebelum app.js di index.html."
+          );
         }
         break;
       }
@@ -302,8 +375,14 @@ window.App = {
         <div style="width:60px;height:60px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:#eaf1ff;color:#246bfd;">
           <i data-lucide="${icon}"></i>
         </div>
-        <h2 style="font-size:20px;margin-bottom:10px;">${this.escapeHTML(title)}</h2>
-        <p style="color:#8491a7;font-size:13px;line-height:1.7;">${this.escapeHTML(description)}</p>
+
+        <h2 style="font-size:20px;margin-bottom:10px;">
+          ${this.escapeHTML(title)}
+        </h2>
+
+        <p style="color:#8491a7;font-size:13px;line-height:1.7;">
+          ${this.escapeHTML(description)}
+        </p>
       </div>
     `;
 
@@ -319,47 +398,85 @@ window.App = {
 
     container.innerHTML = `
       <div class="ti-menu-page">
+
         <header class="ti-page-heading">
           <h2>Menu Utama</h2>
           <p>Pilih fitur sesuai hak akses akun.</p>
         </header>
 
-                <section class="ti-menu-group blue">
+        <section class="ti-menu-group blue">
           <h3>Harian</h3>
+
           <div class="ti-menu-grid">
-          ${this.menuCard("Absensi", "calendar-check", "absensi")}
-          ${isAdmin || isGuru ? this.menuCard("Jadwal", "calendar-days", "jadwal") : ""}
-          ${this.menuCard("Kalender", "calendar-range", "kalender-akademik")}
-          ${this.menuCard("Laporan", "file-chart-column", "laporan")}
+            ${this.menuCard("Absensi", "calendar-check", "absensi")}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Jadwal", "calendar-days", "jadwal")
+              : ""}
+
+            ${this.menuCard("Kalender", "calendar-range", "kalender-akademik")}
+            ${this.menuCard("Laporan", "file-chart-column", "laporan")}
           </div>
         </section>
+
         <section class="ti-menu-group green">
           <h3>Penilaian</h3>
+
           <div class="ti-menu-grid">
-          ${isAdmin || isGuru ? this.menuCard("Iqro", "book-open", "penilaian-iqro") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Tilawati", "book-open-text", "penilaian-tilawati") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Al-Qur'an", "book-marked", "penilaian-quran") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Membaca", "glasses", "penilaian-membaca") : ""}
+            ${isAdmin || isGuru
+              ? this.menuCard("Iqro", "book-open", "penilaian-iqro")
+              : ""}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Tilawati", "book-open-text", "penilaian-tilawati")
+              : ""}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Al-Qur'an", "book-marked", "penilaian-quran")
+              : ""}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Membaca", "glasses", "penilaian-membaca")
+              : ""}
           </div>
         </section>
+
         <section class="ti-menu-group purple">
           <h3>Posisi Awal</h3>
+
           <div class="ti-menu-grid">
-          ${isAdmin || isGuru ? this.menuCard("Iqro", "bookmark", "posisi-iqro") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Tilawati", "bookmark", "posisi-tilawati") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Al-Qur'an", "bookmark", "posisi-quran") : ""}
+            ${isAdmin || isGuru
+              ? this.menuCard("Iqro", "bookmark", "posisi-iqro")
+              : ""}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Tilawati", "bookmark", "posisi-tilawati")
+              : ""}
+
+            ${isAdmin || isGuru
+              ? this.menuCard("Al-Qur'an", "bookmark", "posisi-quran")
+              : ""}
           </div>
         </section>
+
         <section class="ti-menu-group orange">
           <h3>Kelola</h3>
+
           <div class="ti-menu-grid">
-          ${isAdmin ? this.menuCard("Data Santri", "users-round", "santri") : ""}
-          ${isAdmin ? this.menuCard("Kelompok", "users", "kelompok") : ""}
-          ${isAdmin ? this.menuCard("Konten", "megaphone", "kelola-konten") : ""}
-          ${isAdmin ? this.menuCard("Pengaturan", "settings", "pengaturan") : ""}
-          ${isAdmin ? this.menuCard("Tes Notifikasi", "bell", "tes-notifikasi") : ""}
+            ${isAdmin
+              ? this.menuCard("Data Santri", "users-round", "santri")
+              : ""}
+
+            ${isAdmin
+              ? this.menuCard("Kelompok", "users", "kelompok")
+              : ""}
+
+            ${isAdmin
+              ? this.menuCard("Konten", "megaphone", "kelola-konten")
+              : ""}
           </div>
         </section>
+
       </div>
     `;
 
@@ -368,10 +485,16 @@ window.App = {
 
   menuCard(title, icon, page) {
     return `
-      <button type="button" class="ti-menu-card" onclick="App.openMenu('${page}')">
-        <span class="ti-menu-icon"><i data-lucide="${icon}"></i></span>
+      <button
+        type="button"
+        class="ti-menu-card"
+        onclick="App.openMenu('${page}')">
+
+        <span class="ti-menu-icon">
+          <i data-lucide="${icon}"></i>
+        </span>
+
         <strong>${this.escapeHTML(title)}</strong>
-        
       </button>
     `;
   },
@@ -426,7 +549,7 @@ window.App = {
       return;
     }
 
-    /* TES NOTIFIKASI */
+    /* TES NOTIFIKASI - KHUSUS ADMIN */
     if (page === "tes-notifikasi") {
       if (this.currentUser?.role !== "admin") {
         this.showPlaceholder(
@@ -437,7 +560,12 @@ window.App = {
         return;
       }
 
-      if (window.TesNotifikasi) {
+      this.currentPage = "tes-notifikasi";
+
+      if (
+        window.TesNotifikasi &&
+        typeof window.TesNotifikasi.render === "function"
+      ) {
         window.TesNotifikasi.render();
       } else {
         this.showPlaceholder(
@@ -447,6 +575,7 @@ window.App = {
         );
       }
 
+      this.refreshIcons();
       return;
     }
 
@@ -475,7 +604,10 @@ window.App = {
       return;
     }
 
-    if (page === "posisi-iqro" || page === "posisi-tilawati") {
+    if (
+      page === "posisi-iqro" ||
+      page === "posisi-tilawati"
+    ) {
       this.navigate(page);
       return;
     }
@@ -560,37 +692,103 @@ window.App = {
     const container = document.getElementById("app-content");
     if (!container) return;
 
+    const isAdmin = this.currentUser?.role === "admin";
+
     container.innerHTML = `
       <div style="padding-top:8px;">
-        <button type="button" onclick="App.openMenu('menu')" style="display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#64738a;font-family:inherit;font-size:12px;font-weight:700;padding:4px 0;margin-bottom:18px;cursor:pointer;">
-          <i data-lucide="arrow-left"></i>Kembali ke Menu
+
+        <button
+          type="button"
+          onclick="App.navigate('beranda')"
+          style="display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#64738a;font-family:inherit;font-size:12px;font-weight:700;padding:4px 0;margin-bottom:18px;cursor:pointer;">
+
+          <i data-lucide="arrow-left"></i>
+          Kembali ke Beranda
         </button>
 
-        <h2 style="font-size:23px;font-weight:800;margin:0;">Pengaturan</h2>
-        <p style="color:#8491a7;font-size:12px;margin-top:6px;margin-bottom:22px;">Pengaturan aplikasi dan akses akun.</p>
+        <h2 style="font-size:23px;font-weight:800;margin:0;">
+          Pengaturan
+        </h2>
 
-        ${this.currentUser?.role === "admin" ? `
-          <button type="button" onclick="App.openMenu('kelola-akun')" style="width:100%;display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #e8edf5;border-radius:15px;background:#fff;color:#17233c;text-align:left;cursor:pointer;">
-            <span style="width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#edf3ff;color:#246bfd;"><i data-lucide="users"></i></span>
-            <span style="flex:1;min-width:0;">
-              <strong style="display:block;font-size:13px;">Kelola Akun</strong>
-              <small style="display:block;margin-top:5px;color:#8491a7;font-size:11px;line-height:1.5;">Buat akun Guru dan Wali serta atur ulang PIN.</small>
+        <p style="color:#8491a7;font-size:12px;margin-top:6px;margin-bottom:22px;">
+          Pengaturan aplikasi dan akses akun.
+        </p>
+
+        ${isAdmin ? `
+          <button
+            type="button"
+            onclick="App.openMenu('kelola-akun')"
+            style="width:100%;display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #e8edf5;border-radius:15px;background:#fff;color:#17233c;text-align:left;cursor:pointer;margin-bottom:10px;">
+
+            <span style="width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#edf3ff;color:#246bfd;">
+              <i data-lucide="users"></i>
             </span>
+
+            <span style="flex:1;min-width:0;">
+              <strong style="display:block;font-size:13px;">
+                Kelola Akun
+              </strong>
+
+              <small style="display:block;margin-top:5px;color:#8491a7;font-size:11px;line-height:1.5;">
+                Buat akun Guru dan Wali serta atur ulang PIN.
+              </small>
+            </span>
+
             <i data-lucide="chevron-right" style="color:#9aa7ba;"></i>
+          </button>
+
+          <button
+            type="button"
+            class="ti-settings-row"
+            onclick="App.openMenu('tes-notifikasi')">
+
+            <span class="ti-settings-icon">
+              <i data-lucide="bell"></i>
+            </span>
+
+            <span>
+              <strong>Tes Notifikasi</strong>
+              <small>Periksa fungsi notifikasi aplikasi</small>
+            </span>
+
+            <i data-lucide="chevron-right"></i>
           </button>
         ` : ""}
 
-        <button type="button" class="ti-settings-row" onclick="App.navigate('profil')">
-          <span class="ti-settings-icon"><i data-lucide="user-round"></i></span>
-          <span><strong>Profil Saya</strong><small>Informasi dan pengaturan profil</small></span>
+        <button
+          type="button"
+          class="ti-settings-row"
+          onclick="App.navigate('profil')">
+
+          <span class="ti-settings-icon">
+            <i data-lucide="user-round"></i>
+          </span>
+
+          <span>
+            <strong>Profil Saya</strong>
+            <small>Informasi dan pengaturan profil</small>
+          </span>
+
           <i data-lucide="chevron-right"></i>
         </button>
 
-        <button type="button" class="ti-settings-row" onclick="Auth.logout()">
-          <span class="ti-settings-icon ti-settings-logout"><i data-lucide="log-out"></i></span>
-          <span><strong>Keluar</strong><small>Keluar dari akun aplikasi</small></span>
+        <button
+          type="button"
+          class="ti-settings-row"
+          onclick="Auth.logout()">
+
+          <span class="ti-settings-icon ti-settings-logout">
+            <i data-lucide="log-out"></i>
+          </span>
+
+          <span>
+            <strong>Keluar</strong>
+            <small>Keluar dari akun aplikasi</small>
+          </span>
+
           <i data-lucide="chevron-right"></i>
         </button>
+
       </div>
     `;
 
@@ -663,16 +861,21 @@ window.App = {
 
     container.innerHTML = `
       <div class="ti-profile">
+
         <div class="ti-profile-heading">
           <h2>Profil Saya</h2>
           <p>Informasi pribadi dan pengaturan akun.</p>
         </div>
 
         <section class="ti-profile-user">
-          <div class="ti-profile-avatar">${this.escapeHTML(this.getInitials(nama || username))}</div>
+          <div class="ti-profile-avatar">
+            ${this.escapeHTML(this.getInitials(nama || username))}
+          </div>
+
           <div class="ti-profile-user-info">
             <h3>${this.escapeHTML(nama || "Nama belum diisi")}</h3>
             <p>@${this.escapeHTML(username)}</p>
+
             <div class="ti-profile-role">
               <i data-lucide="shield-check" size="12"></i>
               ${this.escapeHTML(role)}
@@ -685,40 +888,61 @@ window.App = {
 
           <div class="ti-profile-info-row">
             <div class="ti-profile-info-label">
-              <i data-lucide="user-round" size="16"></i>Nama Lengkap
+              <i data-lucide="user-round" size="16"></i>
+              Nama Lengkap
             </div>
-            <div class="ti-profile-info-value">${this.escapeHTML(nama || "Belum diisi")}</div>
+
+            <div class="ti-profile-info-value">
+              ${this.escapeHTML(nama || "Belum diisi")}
+            </div>
           </div>
 
           <div class="ti-profile-info-row">
             <div class="ti-profile-info-label">
-              <i data-lucide="at-sign" size="16"></i>Username
+              <i data-lucide="at-sign" size="16"></i>
+              Username
             </div>
-            <div class="ti-profile-info-value">${this.escapeHTML(username)}</div>
+
+            <div class="ti-profile-info-value">
+              ${this.escapeHTML(username)}
+            </div>
           </div>
 
           <div class="ti-profile-info-row">
             <div class="ti-profile-info-label">
-              <i data-lucide="shield-check" size="16"></i>Jenis Akun
+              <i data-lucide="shield-check" size="16"></i>
+              Jenis Akun
             </div>
-            <div class="ti-profile-info-value">${this.escapeHTML(role)}</div>
+
+            <div class="ti-profile-info-value">
+              ${this.escapeHTML(role)}
+            </div>
           </div>
         </section>
 
         <section class="ti-profile-section">
           <h3 class="ti-profile-section-title">Pengaturan</h3>
 
-          <button type="button" class="ti-profile-action ti-profile-secondary" onclick="App.editProfile()">
+          <button
+            type="button"
+            class="ti-profile-action ti-profile-secondary"
+            onclick="App.editProfile()">
+
             <i data-lucide="pencil" size="16"></i>
             Edit Informasi Profil
             <i data-lucide="arrow-right" size="15"></i>
           </button>
         </section>
 
-        <button type="button" class="ti-profile-action ti-profile-danger" onclick="Auth.logout()">
+        <button
+          type="button"
+          class="ti-profile-action ti-profile-danger"
+          onclick="Auth.logout()">
+
           <i data-lucide="log-out" size="16"></i>
           Keluar dari Akun
         </button>
+
       </div>
     `;
 
@@ -736,7 +960,12 @@ window.App = {
 
     container.innerHTML = `
       <div class="ti-profile">
-        <button type="button" class="ti-profile-back" onclick="App.cancelProfileEdit()">
+
+        <button
+          type="button"
+          class="ti-profile-back"
+          onclick="App.cancelProfileEdit()">
+
           <i data-lucide="arrow-left" size="16"></i>
           Kembali ke Profil
         </button>
@@ -750,29 +979,57 @@ window.App = {
           <h3 class="ti-profile-section-title">Informasi Pribadi</h3>
 
           <form id="profile-edit-form" class="ti-profile-form" novalidate>
+
             <div class="ti-profile-form-group">
               <label for="profile-name-input">Nama Lengkap</label>
-              <input id="profile-name-input" class="ti-profile-input" type="text" maxlength="100" value="${this.escapeHTML(nama)}" placeholder="Masukkan nama lengkap" autocomplete="name" required>
-              <p class="ti-profile-help">Nama ini akan ditampilkan pada dashboard dan profil akun Anda.</p>
+
+              <input
+                id="profile-name-input"
+                class="ti-profile-input"
+                type="text"
+                maxlength="100"
+                value="${this.escapeHTML(nama)}"
+                placeholder="Masukkan nama lengkap"
+                autocomplete="name"
+                required>
+
+              <p class="ti-profile-help">
+                Nama ini akan ditampilkan pada dashboard dan profil akun Anda.
+              </p>
             </div>
 
             <div class="ti-profile-notice">
               <i data-lucide="info" size="15"></i>
-              <span>Username dan PIN tidak diubah melalui formulir ini. Perubahan hanya berlaku untuk nama tampilan akun.</span>
+
+              <span>
+                Username dan PIN tidak diubah melalui formulir ini.
+                Perubahan hanya berlaku untuk nama tampilan akun.
+              </span>
             </div>
 
             <div class="ti-profile-form-actions">
-              <button id="profile-save-button" type="submit" class="ti-profile-action ti-profile-primary">
+
+              <button
+                id="profile-save-button"
+                type="submit"
+                class="ti-profile-action ti-profile-primary">
+
                 <i data-lucide="save" size="16"></i>
                 Simpan Perubahan
               </button>
 
-              <button type="button" class="ti-profile-action ti-profile-secondary" onclick="App.cancelProfileEdit()">
+              <button
+                type="button"
+                class="ti-profile-action ti-profile-secondary"
+                onclick="App.cancelProfileEdit()">
+
                 Batal
               </button>
+
             </div>
           </form>
         </section>
+
       </div>
     `;
 
@@ -811,6 +1068,7 @@ window.App = {
         title: "Periksa Nama",
         type: "warning"
       });
+
       input.focus();
       return;
     }
@@ -820,15 +1078,19 @@ window.App = {
         title: "Nama Terlalu Panjang",
         type: "warning"
       });
+
       input.focus();
       return;
     }
 
     if (!this.currentUser?.id || !window.db) {
-      this.showNotice("Informasi akun atau koneksi Supabase tidak tersedia.", {
-        title: "Koneksi Tidak Tersedia",
-        type: "error"
-      });
+      this.showNotice(
+        "Informasi akun atau koneksi Supabase tidak tersedia.",
+        {
+          title: "Koneksi Tidak Tersedia",
+          type: "error"
+        }
+      );
       return;
     }
 
@@ -836,7 +1098,9 @@ window.App = {
 
     if (button) {
       button.disabled = true;
-      button.innerHTML = `<i data-lucide="loader-circle" size="16"></i> Menyimpan...`;
+      button.innerHTML =
+        `<i data-lucide="loader-circle" size="16"></i> Menyimpan...`;
+
       this.refreshIcons();
     }
 
@@ -849,7 +1113,12 @@ window.App = {
         .single();
 
       if (error) throw error;
-      if (!data) throw new Error("Data profil tidak ditemukan setelah disimpan.");
+
+      if (!data) {
+        throw new Error(
+          "Data profil tidak ditemukan setelah disimpan."
+        );
+      }
 
       this.currentUser.full_name = data.full_name;
 
@@ -868,14 +1137,20 @@ window.App = {
     } catch (error) {
       console.error("Gagal menyimpan profil:", error);
 
-      this.showNotice("Nama belum berhasil disimpan.\n\n" + (error.message || "Terjadi kesalahan."), {
-        title: "Gagal Menyimpan",
-        type: "error"
-      });
+      this.showNotice(
+        "Nama belum berhasil disimpan.\n\n" +
+        (error.message || "Terjadi kesalahan."),
+        {
+          title: "Gagal Menyimpan",
+          type: "error"
+        }
+      );
 
       if (button) {
         button.disabled = false;
-        button.innerHTML = `<i data-lucide="save" size="16"></i>Simpan Perubahan`;
+        button.innerHTML =
+          `<i data-lucide="save" size="16"></i>Simpan Perubahan`;
+
         this.refreshIcons();
       }
 
@@ -885,8 +1160,12 @@ window.App = {
   },
 
   getInitials(name) {
-    return String(name || "A").trim().split(/\s+/).slice(0, 2)
-      .map(word => word.charAt(0).toUpperCase()).join("");
+    return String(name || "A")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map(word => word.charAt(0).toUpperCase())
+      .join("");
   },
 
   escapeHTML(value) {
@@ -900,7 +1179,9 @@ window.App = {
   },
 
   refreshIcons() {
-    if (window.lucide) window.lucide.createIcons();
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
   }
 };
 
