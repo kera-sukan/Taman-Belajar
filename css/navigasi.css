@@ -130,6 +130,7 @@
 
 .dock-main button.is-open {
   transform: rotate(45deg);
+  background: linear-gradient(155deg, #64748b 0%, #334155 100%);
 }
 
 /* LAYAR DESKTOP */
