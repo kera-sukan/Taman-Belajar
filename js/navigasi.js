@@ -66,7 +66,7 @@ window.Navigasi = {
               aria-controls="ti-sheet"
               title="Aksi cepat"
             >
-              <i data-lucide="${this.sheetOpen ? "x" : "plus"}"></i>
+             <i data-lucide="plus"></i>
             </button>
           </div>
         `;
