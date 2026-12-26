@@ -1,7 +1,8 @@
+
 /* =====================================
    THOLABUL ILMI V2
    MODUL NAVIGASI UTAMA
-   BOTTOM SHEET AKSI CEPAT
+   FLOATING POPUP AKSI CEPAT
    NAVIGASI BERDASARKAN PERAN
 ===================================== */
 
@@ -90,117 +91,48 @@ window.Navigasi = {
   ensureSheet() {
     let root = document.getElementById("ti-sheet");
 
-    if (root) return;
+    if (root) {
+      root.innerHTML = this.getSheetHTML();
+      return;
+    }
 
     root = document.createElement("div");
     root.className = "ti-sheet-root";
     root.id = "ti-sheet";
     root.hidden = true;
+    root.innerHTML = this.getSheetHTML();
 
-    root.innerHTML = `
+    document.body.appendChild(root);
+    this.refreshIcons();
+  },
+
+  getSheetHTML() {
+    return `
       <button
         type="button"
         class="ti-sheet-overlay"
         data-sheet-close
         tabindex="-1"
-        aria-label="Tutup panel"
+        aria-label="Tutup menu"
       ></button>
 
       <section
         class="ti-sheet"
         role="dialog"
-        aria-modal="true"
+        aria-modal="false"
         aria-labelledby="ti-sheet-title"
       >
         <header class="ti-sheet-head">
-          <h2 id="ti-sheet-title">Aksi cepat</h2>
-
-          <button
-            type="button"
-            class="ti-sheet-close"
-            data-sheet-close
-            aria-label="Tutup panel"
-          >
-            <i data-lucide="x"></i>
-          </button>
+          <div>
+            <h2 id="ti-sheet-title">Menu</h2>
+            <p>Akses cepat Tholabul Ilmi</p>
+          </div>
         </header>
 
-        <div class="ti-sheet-grid ti-sheet-primary">
-          <button
-            type="button"
-            class="ti-sheet-item"
-            data-page="absensi"
-            data-roles="admin guru"
-          >
-            <i data-lucide="calendar-check"></i>
-            <span>Absen</span>
-          </button>
+        <!-- MENU LAIN DI BAGIAN ATAS -->
+        <h3>Menu lainnya</h3>
 
-          <button
-            type="button"
-            class="ti-sheet-item"
-            data-toggle="ti-sub-nilai"
-            aria-expanded="false"
-            data-roles="admin guru"
-          >
-            <i data-lucide="star"></i>
-            <span>Nilai</span>
-          </button>
-
-          <button
-            type="button"
-            class="ti-sheet-item"
-            data-toggle="ti-sub-posisi"
-            aria-expanded="false"
-            data-roles="admin guru"
-          >
-            <i data-lucide="bookmark"></i>
-            <span>Posisi Awal</span>
-          </button>
-        </div>
-
-        <div class="ti-sheet-grid ti-sheet-sub" id="ti-sub-nilai" hidden>
-          <button type="button" class="ti-sheet-item" data-page="penilaian-iqro" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Iqro</span>
-          </button>
-
-          <button type="button" class="ti-sheet-item" data-page="penilaian-tilawati" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Tilawati</span>
-          </button>
-
-          <button type="button" class="ti-sheet-item" data-page="penilaian-quran" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Al-Qur'an</span>
-          </button>
-
-          <button type="button" class="ti-sheet-item" data-page="penilaian-membaca" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Membaca</span>
-          </button>
-        </div>
-
-        <div class="ti-sheet-grid ti-sheet-sub" id="ti-sub-posisi" hidden>
-          <button type="button" class="ti-sheet-item" data-page="posisi-iqro" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Iqro</span>
-          </button>
-
-          <button type="button" class="ti-sheet-item" data-page="posisi-tilawati" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Tilawati</span>
-          </button>
-
-          <button type="button" class="ti-sheet-item" data-page="posisi-quran" data-roles="admin guru">
-            <i data-lucide="book-open"></i>
-            <span>Al-Qur'an</span>
-          </button>
-        </div>
-
-        <h3>Menu lain</h3>
-
-        <div class="ti-sheet-grid">
+        <div class="ti-sheet-grid ti-sheet-other">
           <button type="button" class="ti-sheet-item" data-page="jadwal" data-roles="admin guru">
             <i data-lucide="calendar-days"></i>
             <span>Jadwal</span>
@@ -226,11 +158,86 @@ window.Navigasi = {
             <span>Konten</span>
           </button>
         </div>
+
+        <!-- AKSI UTAMA DI BAGIAN BAWAH -->
+        <h3 class="ti-sheet-primary-title">Aksi utama</h3>
+
+        <div class="ti-sheet-grid ti-sheet-primary">
+          <button
+            type="button"
+            class="ti-sheet-item"
+            data-page="absensi"
+            data-roles="admin guru"
+          >
+            <i data-lucide="calendar-check"></i>
+            <span>Absensi</span>
+          </button>
+
+          <button
+            type="button"
+            class="ti-sheet-item"
+            data-toggle="ti-sub-nilai"
+            aria-expanded="false"
+            data-roles="admin guru"
+          >
+            <i data-lucide="star"></i>
+            <span>Nilai</span>
+          </button>
+
+          <button
+            type="button"
+            class="ti-sheet-item"
+            data-toggle="ti-sub-posisi"
+            aria-expanded="false"
+            data-roles="admin guru"
+          >
+            <i data-lucide="bookmark"></i>
+            <span>Posisi Awal</span>
+          </button>
+        </div>
+
+        <!-- SUBMENU PENILAIAN -->
+        <div class="ti-sheet-grid ti-sheet-sub" id="ti-sub-nilai" hidden>
+          <button type="button" class="ti-sheet-item" data-page="penilaian-iqro" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Iqro</span>
+          </button>
+
+          <button type="button" class="ti-sheet-item" data-page="penilaian-tilawati" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Tilawati</span>
+          </button>
+
+          <button type="button" class="ti-sheet-item" data-page="penilaian-quran" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Al-Qur'an</span>
+          </button>
+
+          <button type="button" class="ti-sheet-item" data-page="penilaian-membaca" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Membaca</span>
+          </button>
+        </div>
+
+        <!-- SUBMENU POSISI AWAL -->
+        <div class="ti-sheet-grid ti-sheet-sub" id="ti-sub-posisi" hidden>
+          <button type="button" class="ti-sheet-item" data-page="posisi-iqro" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Iqro</span>
+          </button>
+
+          <button type="button" class="ti-sheet-item" data-page="posisi-tilawati" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Tilawati</span>
+          </button>
+
+          <button type="button" class="ti-sheet-item" data-page="posisi-quran" data-roles="admin guru">
+            <i data-lucide="book-open"></i>
+            <span>Al-Qur'an</span>
+          </button>
+        </div>
       </section>
     `;
-
-    document.body.appendChild(root);
-    this.refreshIcons();
   },
 
   bindEvents() {
@@ -333,16 +340,11 @@ window.Navigasi = {
 
     root.hidden = false;
 
-    document.body.classList.add("ti-sheet-lock");
-
     this.sheetOpen = true;
     this.render();
 
     requestAnimationFrame(() => {
       root.classList.add("is-open");
-
-      const closeButton = root.querySelector(".ti-sheet-close");
-      if (closeButton) closeButton.focus();
     });
 
     this.refreshIcons();
@@ -353,7 +355,6 @@ window.Navigasi = {
     if (!root || !this.sheetOpen) return;
 
     root.classList.remove("is-open");
-    document.body.classList.remove("ti-sheet-lock");
 
     this.sheetOpen = false;
     this.render();
