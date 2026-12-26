@@ -1,296 +1,378 @@
 
 /* =========================================
    THOLABUL ILMI V2
-   BOTTOM SHEET AKSI CEPAT
+   FLOATING POPUP AKSI CEPAT
    MATERIAL DESIGN 3
+   RESPONSIVE MOBILE & DESKTOP
 ========================================= */
 
-/* PANEL UTAMA */
+:root {
+  --ti-popup-blue: #2563eb;
+  --ti-popup-navy: #172b55;
+  --ti-popup-muted: #71809a;
+  --ti-popup-bg: #ffffff;
+  --ti-popup-border: #e8eef8;
+  --ti-popup-soft: #f1f6ff;
+  --ti-popup-shadow: 0 18px 55px rgba(24, 48, 91, .18);
+}
+
+/* =========================================
+   ROOT POPUP
+========================================= */
+
 .ti-sheet-root {
   position: fixed;
   inset: 0;
   z-index: 1200;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  display: block;
   visibility: hidden;
-  transition: visibility 0s linear .28s;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity .22s ease,
+    visibility .22s ease;
 }
 
-/* PASTIKAN ATRIBUT HIDDEN BERFUNGSI */
 .ti-sheet-root[hidden] {
   display: none !important;
 }
 
 .ti-sheet-root.is-open {
   visibility: visible;
-  transition: none;
+  opacity: 1;
+  pointer-events: auto;
 }
 
-/* OVERLAY */
+/* =========================================
+   OVERLAY
+========================================= */
+
 .ti-sheet-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
   padding: 0;
-  background: #0b1740;
+  border: 0;
+  background: rgba(15, 32, 65, .16);
   opacity: 0;
   cursor: pointer;
-  transition: opacity .25s ease;
+  transition: opacity .22s ease;
 }
 
 .ti-sheet-root.is-open .ti-sheet-overlay {
-  opacity: .42;
+  opacity: 1;
 }
 
-/* PANEL */
+/* =========================================
+   FLOATING PANEL
+========================================= */
+
 .ti-sheet {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+
+  width: min(440px, calc(100% - 28px));
+  max-height: min(76vh, 680px);
+  max-height: min(76dvh, 680px);
+
   box-sizing: border-box;
-  width: 100%;
-  max-width: 480px;
-  max-height: 82vh;
-  max-height: 82dvh;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  background: #fff;
-  color: #14245c;
+  padding: 20px 18px 20px;
 
-  border-radius: 28px 28px 0 0;
+  background: var(--ti-popup-bg);
+  color: var(--ti-popup-navy);
 
-  padding:
-    0
-    16px
-    calc(24px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--ti-popup-border);
+  border-radius: 28px;
 
-  box-shadow: 0 -12px 32px #14245c26;
+  box-shadow: var(--ti-popup-shadow);
 
-  transform: translateY(100%);
-  transition: transform .28s cubic-bezier(.2, 0, 0, 1);
+  transform: translate(-50%, 28px) scale(.94);
+  transform-origin: center bottom;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    transform .28s cubic-bezier(.2, .8, .2, 1),
+    opacity .22s ease,
+    visibility .22s ease;
 }
 
 .ti-sheet-root.is-open .ti-sheet {
-  transform: translateY(0);
+  transform: translate(-50%, 0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-/* HEADER */
-.ti-sheet-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+/* =========================================
+   HEADER
+========================================= */
 
+.ti-sheet-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  padding: 20px 0 10px;
-
-  background: #fff;
-}
-
-.ti-sheet-head::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 50%;
-
-  width: 36px;
-  height: 4px;
-  margin-left: -18px;
-
-  border-radius: 4px;
-  background: #cbd6ef;
+  margin-bottom: 22px;
 }
 
 .ti-sheet-head h2 {
   margin: 0;
-  color: #14245c;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -.3px;
+  color: var(--ti-popup-navy);
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -.35px;
 }
 
-/* TOMBOL TUTUP */
-.ti-sheet-close {
-  width: 42px;
-  height: 42px;
-
-  display: grid;
-  place-items: center;
-
-  border: 0;
-  border-radius: 50%;
-
-  background: #eef3ff;
-  color: #14245c;
-
-  cursor: pointer;
-}
-
-.ti-sheet-close svg {
-  width: 20px;
-  height: 20px;
-}
-
-/* JUDUL MENU LAIN */
-.ti-sheet h3 {
-  margin: 16px 0 10px;
-
-  color: #64718f;
+.ti-sheet-head p {
+  margin: 5px 0 0;
+  color: var(--ti-popup-muted);
   font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .2px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-/* GRID MENU */
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.ti-sheet > h3 {
+  margin: 0 0 12px;
+  color: var(--ti-popup-navy);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.ti-sheet-primary-title {
+  margin-top: 22px !important;
+}
+
+/* =========================================
+   SEMUA GRID MENU
+========================================= */
+
 .ti-sheet-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
+  gap: 10px;
+  width: 100%;
 }
 
-/* SEMBUNYIKAN SUBMENU */
-.ti-sheet-grid[hidden],
-.ti-sheet [hidden] {
-  display: none !important;
+/* =========================================
+   MENU LAINNYA
+========================================= */
+
+.ti-sheet-other {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ITEM MENU */
+/* =========================================
+   AKSI UTAMA
+========================================= */
+
+.ti-sheet-primary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* =========================================
+   ITEM MENU
+========================================= */
+
 .ti-sheet-item {
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 84px;
+  position: relative;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
 
-  padding: 12px 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
 
-  border: 1px solid #e3eafb;
-  border-radius: 16px;
+  box-sizing: border-box;
+  padding: 13px 5px;
 
-  background: #fff;
-  color: #14245c;
+  border: 1px solid #e9eff9;
+  border-radius: 19px;
+
+  background: #f7f9fe;
+  color: var(--ti-popup-navy);
 
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 650;
   line-height: 1.3;
   text-align: center;
 
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
   transition:
-    transform .15s ease,
-    background .15s ease,
-    border-color .15s ease;
+    background .18s ease,
+    border-color .18s ease,
+    transform .18s ease,
+    box-shadow .18s ease;
 }
 
-.ti-sheet-item > i,
-.ti-sheet-item > svg {
-  box-sizing: content-box;
-
-  width: 20px;
-  height: 20px;
-
-  padding: 9px;
-
-  border-radius: 12px;
-
-  background: #e6efff;
-  color: #0d63f3;
+.ti-sheet-item i,
+.ti-sheet-item svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  color: var(--ti-popup-blue);
+  stroke-width: 2;
+  flex-shrink: 0;
 }
 
-/* AKSI UTAMA */
-.ti-sheet-primary {
-  margin-top: 5px;
+.ti-sheet-item span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
+
+.ti-sheet-item:active {
+  transform: scale(.96);
+  background: #eaf1ff;
+  border-color: #cbdcff;
+}
+
+/* =========================================
+   AKSI UTAMA - LEBIH MENONJOL
+========================================= */
 
 .ti-sheet-primary .ti-sheet-item {
-  background: #eef4ff;
-  border-color: #d6e4ff;
+  min-height: 94px;
+  background: #edf4ff;
+  border-color: #dce8ff;
+  color: #1d4ed8;
 }
 
-.ti-sheet-primary .ti-sheet-item > i,
-.ti-sheet-primary .ti-sheet-item > svg {
-  background: #0d63f3;
-  color: #fff;
+.ti-sheet-primary .ti-sheet-item i,
+.ti-sheet-primary .ti-sheet-item svg {
+  width: 27px;
+  height: 27px;
+  color: #2563eb;
 }
 
-/* SUBMENU */
+/* =========================================
+   SUBMENU
+========================================= */
+
 .ti-sheet-sub {
-  margin-top: 9px;
-  padding: 9px;
+  margin-top: 12px;
+  padding: 12px;
 
-  border-radius: 18px;
-  background: #f4f7ff;
+  background: #f5f8ff;
+  border: 1px solid #e5edfb;
+  border-radius: 19px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* SUBMENU TERPILIH */
-.ti-sheet-item[aria-expanded="true"] {
-  border: 2px solid #0d63f3;
-  background: #e8f0ff;
+.ti-sheet-sub .ti-sheet-item {
+  min-height: 65px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
+  text-align: left;
 }
 
-/* INTERAKSI */
-.ti-sheet-item:active {
-  transform: scale(.97);
+.ti-sheet-sub .ti-sheet-item i,
+.ti-sheet-sub .ti-sheet-item svg {
+  width: 20px;
+  height: 20px;
 }
 
-.ti-sheet button:focus-visible {
-  outline: 3px solid #0d63f3;
-  outline-offset: 2px;
+/* =========================================
+   ATRIBUT HIDDEN
+   WAJIB AGAR SUBMENU TIDAK SELALU MUNCUL
+========================================= */
+
+.ti-sheet-root [hidden] {
+  display: none !important;
 }
 
-/* KUNCI SCROLL HALAMAN SAAT PANEL TERBUKA */
-body.ti-sheet-lock {
-  overflow: hidden;
+/* =========================================
+   DOCK TETAP DI ATAS OVERLAY
+========================================= */
+
+#bottom-dock {
+  position: fixed;
+  z-index: 1202;
 }
 
-/* RUANG UNTUK NAVIGASI BAWAH */
-#app-content {
-  padding-bottom:
-    calc(112px + env(safe-area-inset-bottom, 0px));
-}
+/* =========================================
+   RESPONSIVE HP KECIL
+========================================= */
 
-/* TOMBOL AKSI UTAMA LEBIH KECIL */
-#bottom-dock .dock-main button {
-  width: 54px;
-  height: 54px;
-  border-width: 4px;
-  transition: transform .2s ease;
-}
-
-/* ANIMASI PLUS MENJADI SILANG */
-#bottom-dock .dock-main button.is-open {
-  transform: rotate(45deg);
-}
-
-/* RESPONSIVE */
-@media (max-width: 340px) {
-  .ti-sheet-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+@media (max-width: 360px) {
   .ti-sheet {
-    padding-left: 12px;
-    padding-right: 12px;
+    width: calc(100% - 20px);
+    padding: 17px 13px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    border-radius: 24px;
+  }
+
+  .ti-sheet-grid {
+    gap: 7px;
+  }
+
+  .ti-sheet-item {
+    min-height: 80px;
+    padding: 10px 3px;
+    font-size: 10px;
+    border-radius: 16px;
+  }
+
+  .ti-sheet-primary .ti-sheet-item {
+    min-height: 86px;
+  }
+
+  .ti-sheet-item i,
+  .ti-sheet-item svg {
+    width: 21px;
+    height: 21px;
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 768px) {
+  .ti-sheet {
+    width: 440px;
+    bottom: 100px;
+  }
+
+  .ti-sheet-item {
+    min-height: 92px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   AKSESIBILITAS
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+  .ti-sheet-root,
   .ti-sheet,
   .ti-sheet-overlay,
-  .ti-sheet-root,
-  .ti-sheet-item,
-  #bottom-dock .dock-main button {
+  .ti-sheet-item {
     transition: none !important;
   }
 }
