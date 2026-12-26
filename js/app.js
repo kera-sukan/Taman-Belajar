@@ -324,27 +324,42 @@ window.App = {
           <p>Pilih fitur sesuai hak akses akun.</p>
         </header>
 
-        <div class="ti-menu-grid">
-          ${isAdmin ? this.menuCard("Data Santri", "users-round", "santri") : ""}
-          ${isAdmin ? this.menuCard("Kelola Kelompok", "users-round", "kelompok") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Jadwal", "calendar-days", "jadwal") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Posisi Awal Iqro", "book-open", "posisi-iqro") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Posisi Awal Tilawati", "book-open", "posisi-tilawati") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Posisi Awal Al-Qur'an", "book-open", "posisi-quran") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Penilaian Iqro", "book-open", "penilaian-iqro") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Penilaian Tilawati", "book-open", "penilaian-tilawati") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Penilaian Al-Qur'an", "book-open", "penilaian-quran") : ""}
-          ${isAdmin || isGuru ? this.menuCard("Penilaian Membaca", "book-open", "penilaian-membaca") : ""}
-
-          ${this.menuCard("Kalender Akademik", "calendar-days", "kalender-akademik")}
-
+                <section class="ti-menu-group blue">
+          <h3>Harian</h3>
+          <div class="ti-menu-grid">
           ${this.menuCard("Absensi", "calendar-check", "absensi")}
+          ${isAdmin || isGuru ? this.menuCard("Jadwal", "calendar-days", "jadwal") : ""}
+          ${this.menuCard("Kalender", "calendar-range", "kalender-akademik")}
           ${this.menuCard("Laporan", "file-chart-column", "laporan")}
-
+          </div>
+        </section>
+        <section class="ti-menu-group green">
+          <h3>Penilaian</h3>
+          <div class="ti-menu-grid">
+          ${isAdmin || isGuru ? this.menuCard("Iqro", "book-open", "penilaian-iqro") : ""}
+          ${isAdmin || isGuru ? this.menuCard("Tilawati", "book-open-text", "penilaian-tilawati") : ""}
+          ${isAdmin || isGuru ? this.menuCard("Al-Qur'an", "book-marked", "penilaian-quran") : ""}
+          ${isAdmin || isGuru ? this.menuCard("Membaca", "glasses", "penilaian-membaca") : ""}
+          </div>
+        </section>
+        <section class="ti-menu-group purple">
+          <h3>Posisi Awal</h3>
+          <div class="ti-menu-grid">
+          ${isAdmin || isGuru ? this.menuCard("Iqro", "bookmark", "posisi-iqro") : ""}
+          ${isAdmin || isGuru ? this.menuCard("Tilawati", "bookmark", "posisi-tilawati") : ""}
+          ${isAdmin || isGuru ? this.menuCard("Al-Qur'an", "bookmark", "posisi-quran") : ""}
+          </div>
+        </section>
+        <section class="ti-menu-group orange">
+          <h3>Kelola</h3>
+          <div class="ti-menu-grid">
+          ${isAdmin ? this.menuCard("Data Santri", "users-round", "santri") : ""}
+          ${isAdmin ? this.menuCard("Kelompok", "users", "kelompok") : ""}
+          ${isAdmin ? this.menuCard("Konten", "megaphone", "kelola-konten") : ""}
           ${isAdmin ? this.menuCard("Pengaturan", "settings", "pengaturan") : ""}
-          ${isAdmin ? this.menuCard("Kelola Pengumuman & Dokumentasi", "megaphone", "kelola-konten") : ""}
           ${isAdmin ? this.menuCard("Tes Notifikasi", "bell", "tes-notifikasi") : ""}
-        </div>
+          </div>
+        </section>
       </div>
     `;
 
@@ -356,7 +371,7 @@ window.App = {
       <button type="button" class="ti-menu-card" onclick="App.openMenu('${page}')">
         <span class="ti-menu-icon"><i data-lucide="${icon}"></i></span>
         <strong>${this.escapeHTML(title)}</strong>
-        <i class="ti-menu-arrow" data-lucide="chevron-right"></i>
+        
       </button>
     `;
   },
