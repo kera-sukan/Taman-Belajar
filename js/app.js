@@ -31,6 +31,78 @@ window.App = {
     console.warn("TIUI belum tersedia:", message);
   },
 
+  resetPageScroll() {
+    const app = document.getElementById("app");
+    const content = document.getElementById("app-content");
+    const root = document.scrollingElement;
+
+    if (app) app.scrollTop = 0;
+    if (content) content.scrollTop = 0;
+    if (root) {
+      const previousBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = "auto";
+      root.scrollTop = 0;
+      document.documentElement.style.scrollBehavior = previousBehavior;
+    }
+  },
+
+  schedulePageScrollReset() {
+    requestAnimationFrame(() => this.resetPageScroll());
+  },
+
+  finishPageRender(renderPage) {
+    let result;
+    try {
+      result = renderPage();
+    } catch (error) {
+      this.schedulePageScrollReset();
+      throw error;
+    }
+
+    if (result && typeof result.then === "function") {
+      result.then(
+        () => this.schedulePageScrollReset(),
+        () => this.schedulePageScrollReset()
+      );
+    } else {
+      this.schedulePageScrollReset();
+    }
+
+    return result;
+  },
+
+  scrollToTabStart(target) {
+    const element = typeof target === "string"
+      ? document.querySelector(target)
+      : target;
+    if (!element) return;
+
+    requestAnimationFrame(() => {
+      let scroller = element.parentElement;
+      while (scroller && scroller !== document.body) {
+        const overflowY = window.getComputedStyle(scroller).overflowY;
+        if (
+          (overflowY === "auto" || overflowY === "scroll") &&
+          scroller.scrollHeight > scroller.clientHeight
+        ) break;
+        scroller = scroller.parentElement;
+      }
+
+      const root = document.scrollingElement;
+      if (!scroller || scroller === document.body) scroller = root;
+      if (!scroller) return;
+
+      const targetTop = scroller === root
+        ? root.scrollTop + element.getBoundingClientRect().top
+        : scroller.scrollTop + element.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+      const styleTarget = scroller === root ? document.documentElement : scroller;
+      const previousBehavior = styleTarget.style.scrollBehavior;
+      styleTarget.style.scrollBehavior = "auto";
+      scroller.scrollTop = Math.max(0, targetTop);
+      styleTarget.style.scrollBehavior = previousBehavior;
+    });
+  },
+
   async init() {
     const dock = document.getElementById("bottom-dock");
     if (dock) dock.style.display = "none";
@@ -84,6 +156,7 @@ window.App = {
       return;
     }
 
+    this.resetPageScroll();
     this.currentPage = page;
     this.profileEditMode = false;
 
@@ -94,12 +167,12 @@ window.App = {
 
     switch (page) {
       case "beranda":
-        this.showDashboard();
+        this.finishPageRender(() => this.showDashboard());
         break;
 
       case "absensi":
         if (window.Absensi) {
-          window.Absensi.render();
+          this.finishPageRender(() => window.Absensi.render());
         } else {
           this.showPlaceholder(
             "Absensi",
@@ -114,7 +187,7 @@ window.App = {
           window.Laporan &&
           typeof window.Laporan.render === "function"
         ) {
-          window.Laporan.render();
+          this.finishPageRender(() => window.Laporan.render());
         } else {
           this.showPlaceholder(
             "Laporan",
@@ -133,7 +206,7 @@ window.App = {
             "Anda tidak memiliki akses ke halaman ini."
           );
         } else if (window.DataSantri) {
-          DataSantri.render();
+          this.finishPageRender(() => DataSantri.render());
         } else {
           this.showPlaceholder(
             "Data Santri",
@@ -151,7 +224,7 @@ window.App = {
             "Fitur ini hanya dapat diakses oleh Admin."
           );
         } else if (window.Kelompok) {
-          Kelompok.render();
+          this.finishPageRender(() => Kelompok.render());
         } else {
           this.showPlaceholder(
             "Kelola Kelompok",
@@ -164,16 +237,17 @@ window.App = {
       case "jadwal":
         if (
           this.currentUser.role !== "admin" &&
-          this.currentUser.role !== "guru"
+          this.currentUser.role !== "guru" &&
+          this.currentUser.role !== "wali"
         ) {
           this.showPlaceholder(
             "Jadwal",
             "calendar-days",
-            "Fitur ini hanya dapat diakses oleh Admin dan Guru."
+            "Fitur ini tidak tersedia untuk akun Anda."
           );
         } else if (window.Jadwal) {
           console.log("JADWAL TERDETEKSI:", window.Jadwal);
-          window.Jadwal.render();
+          this.finishPageRender(() => window.Jadwal.render());
         } else {
           console.error("JADWAL TIDAK TERDETEKSI");
 
@@ -213,7 +287,7 @@ window.App = {
         }
 
         const materialId = page === "posisi-iqro" ? 1 : 2;
-        window.PosisiMengaji.render(materialId);
+        this.finishPageRender(() => window.PosisiMengaji.render(materialId));
         break;
       }
 
@@ -245,7 +319,7 @@ window.App = {
         }
 
         const materialId = page === "penilaian-iqro" ? 1 : 2;
-        window.Penilaian.render(materialId);
+        this.finishPageRender(() => window.Penilaian.render(materialId));
         break;
       }
 
@@ -266,7 +340,7 @@ window.App = {
           window.PenilaianQuran &&
           typeof window.PenilaianQuran.render === "function"
         ) {
-          window.PenilaianQuran.render();
+          this.finishPageRender(() => window.PenilaianQuran.render());
         } else {
           this.showPlaceholder(
             "Penilaian Al-Qur'an",
@@ -294,7 +368,7 @@ window.App = {
           window.PenilaianMembaca &&
           typeof window.PenilaianMembaca.render === "function"
         ) {
-          window.PenilaianMembaca.render();
+          this.finishPageRender(() => window.PenilaianMembaca.render());
         } else {
           this.showPlaceholder(
             "Penilaian Membaca",
@@ -323,7 +397,7 @@ window.App = {
           window.PosisiQuran &&
           typeof window.PosisiQuran.render === "function"
         ) {
-          window.PosisiQuran.render();
+          this.finishPageRender(() => window.PosisiQuran.render());
         } else {
           this.showPlaceholder(
             "Posisi Awal Al-Qur'an",
@@ -351,6 +425,7 @@ window.App = {
     }
 
     this.refreshIcons();
+    this.schedulePageScrollReset();
   },
 
   showDashboard() {
@@ -500,6 +575,7 @@ window.App = {
   },
 
   openMenu(page) {
+    this.resetPageScroll();
 
     /* KALENDER AKADEMIK */
     if (page === "kalender-akademik") {
@@ -509,7 +585,7 @@ window.App = {
         window.KalenderAkademik &&
         typeof window.KalenderAkademik.open === "function"
       ) {
-        window.KalenderAkademik.open();
+        this.finishPageRender(() => window.KalenderAkademik.open());
       } else {
         this.showPlaceholder(
           "Kalender Akademik",
@@ -536,7 +612,7 @@ window.App = {
       this.currentPage = "kelola-konten";
 
       if (window.KelolaKonten) {
-        window.KelolaKonten.render();
+        this.finishPageRender(() => window.KelolaKonten.render());
       } else {
         this.showPlaceholder(
           "Kelola Konten",
@@ -566,7 +642,7 @@ window.App = {
         window.TesNotifikasi &&
         typeof window.TesNotifikasi.render === "function"
       ) {
-        window.TesNotifikasi.render();
+        this.finishPageRender(() => window.TesNotifikasi.render());
       } else {
         this.showPlaceholder(
           "Tes Notifikasi",
@@ -656,9 +732,9 @@ window.App = {
       this.currentPage = "kelola-akun";
 
       if (window.KelolaAkun) {
-        window.KelolaAkun.render(
+        this.finishPageRender(() => window.KelolaAkun.render(
           document.getElementById("app-content")
-        );
+        ));
       } else {
         this.showPlaceholder(
           "Kelola Akun",

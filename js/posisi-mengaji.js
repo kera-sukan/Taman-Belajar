@@ -297,11 +297,15 @@ window.PosisiMengaji = {
     });
 
     document.getElementById("pm-iqro")?.addEventListener("click", () => {
-      this.render(1);
+      this.render(1).then(() => {
+        window.App?.scrollToTabStart("#app-content > section");
+      });
     });
 
     document.getElementById("pm-tilawati")?.addEventListener("click", () => {
-      this.render(2);
+      this.render(2).then(() => {
+        window.App?.scrollToTabStart("#app-content > section");
+      });
     });
 
     document.getElementById("pm-student")?.addEventListener("change", event => {

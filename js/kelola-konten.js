@@ -167,6 +167,7 @@ window.KelolaKonten = {
       ?.classList.toggle("active", tab === "dokumentasi");
 
     this.renderTab();
+    window.App?.scrollToTabStart("#konten-content");
   },
 
   renderTab() {

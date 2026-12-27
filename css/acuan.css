@@ -19,7 +19,7 @@ body{background:var(--ti-bg-gradient);color:var(--ti-ink)}
 #app-content .ti-stat-card-v2,#app-content .ti-section-box{border:1px solid var(--ti-line);border-radius:var(--ti-radius-card);background:var(--ti-surface);box-shadow:var(--ti-card-shadow)}
 #app-content .ti-quick-grid-v2{grid-template-columns:repeat(4,1fr)}
 #app-content .ti-quick-card-v2{border:1px solid var(--ti-line);border-radius:14px}
-#app-content .ti-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+#app-content .ti-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 #app-content .ti-duo>section{min-width:0;margin:0;padding:12px;overflow-wrap:anywhere}
 #app-content .ti-duo h2,#app-content .ti-duo h3{font-size:14px!important}
 #app-content .ti-duo>section:empty{display:none}
@@ -33,14 +33,13 @@ body{background:var(--ti-bg-gradient);color:var(--ti-ink)}
 #app-content .ti-gallery-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px)/3);gap:8px;overflow-x:auto}
 #app-content .ti-gallery-thumb{height:84px;border-radius:12px;overflow:hidden}
 @media(max-width:360px){
-#app-content .ti-duo{grid-template-columns:1fr}
 #app-content .ti-trophy{display:none}
 #app-content .ti-stat-icon-v2{width:40px;height:40px}
 }
 #dashboard-agenda>div:first-child{margin-top:0!important}
 
 #app-content .ti-duo .ti-section-head{flex-direction:column;align-items:flex-start;gap:8px}
-#app-content .ti-duo .ti-section-head h2{white-space:nowrap}
+#app-content .ti-duo .ti-section-head h2{white-space:normal;overflow-wrap:anywhere}
 #app-content .ti-duo>section{padding:12px 10px}
 #app-content .ti-gallery-strip:has(>.ti-empty-state){display:block}
 #app-content .ti-gallery-strip>.ti-empty-state{grid-column:1/-1;width:auto}
@@ -79,6 +78,25 @@ body{background:var(--ti-bg-gradient);color:var(--ti-ink)}
 #app-content .ti-dashboard-v2 .ti-gallery-thumb{height:56px}
 #app-content .ti-gallery-card>b,#app-content .ti-gallery-card>small,#app-content .ti-gallery-card>p{display:none}
 #app-content .ti-dashboard-footer{display:none}
+
+/* Dashboard ponsel: panel dibaca penuh dan teks boleh membungkus. */
+@media(max-width:600px){
+#app-content .ti-dashboard-v2 .ti-duo{grid-template-columns:minmax(0,1fr);gap:12px}
+#app-content .ti-dashboard-v2 .ti-duo>section{min-width:0;padding:14px}
+#app-content .ti-dashboard-v2 .ti-duo .ti-section-head{align-items:flex-start}
+#app-content .ti-duo .ti-section-head h2{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#app-content .ti-duo .ti-section-head-left{min-width:0;flex:1 1 auto}
+#app-content .ti-duo .ti-date-pill{max-width:100%;white-space:normal;line-height:1.3;text-align:right}
+#app-content .ti-duo .ti-announce-text{min-width:0;overflow-wrap:anywhere}
+#dashboard-agenda{min-width:0}
+#dashboard-agenda>div:first-child>strong{min-width:0;flex:1 1 150px;white-space:normal;overflow-wrap:anywhere}
+#dashboard-agenda>div:nth-child(2)>div{min-width:0;padding:12px!important;overflow-wrap:anywhere}
+#dashboard-agenda>div:nth-child(2)>div>div:first-child{align-items:flex-start}
+#dashboard-agenda>div:nth-child(2)>div>div:first-child>span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#dashboard-agenda>div:nth-child(2)>div>strong{overflow-wrap:anywhere}
+#dashboard-agenda>div:nth-child(2)>div>div:not(:first-child),
+#dashboard-agenda>div:nth-child(2)>div>p{min-width:0;overflow-wrap:anywhere}
+}
 
 /* halaman menu (+) */
 #app-content .ti-menu-page{display:flex;flex-direction:column;gap:10px;padding:4px 0 100px}

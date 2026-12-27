@@ -411,11 +411,13 @@ async render() {
     document.getElementById("pq-mushaf")?.addEventListener("click", () => {
       this.readingSource = "mushaf";
       this.renderPage();
+      window.App?.scrollToTabStart("#app-content > section");
     });
 
     document.getElementById("pq-juz")?.addEventListener("click", () => {
       this.readingSource = "juz_amma";
       this.renderPage();
+      window.App?.scrollToTabStart("#app-content > section");
     });
 
     document.getElementById("pq-student")?.addEventListener("change", event => {

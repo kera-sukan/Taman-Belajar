@@ -1448,7 +1448,7 @@ window.Absensi = {
     el.innerHTML = `
       <div class="ti-attendance-tabs">
         <button type="button" class="ti-attendance-tab active"
-          onclick="Absensi.renderMain()">Absensi</button>
+          onclick="Absensi.renderMainFromTab()">Absensi</button>
         <button type="button" class="ti-attendance-tab"
           onclick="Absensi.openSummary()">Ringkasan</button>
       </div>
@@ -1491,6 +1491,12 @@ window.Absensi = {
   async openSummary() {
     this.summaryGroupId = this.summaryGroupId || "all";
     await this.renderSummary();
+    window.App?.scrollToTabStart("#ti-attendance-content .ti-attendance-tabs");
+  },
+
+  renderMainFromTab() {
+    this.renderMain();
+    window.App?.scrollToTabStart("#ti-attendance-content .ti-attendance-tabs");
   },
 
   async renderSummary() {
@@ -1728,9 +1734,11 @@ window.Absensi = {
   async backFromSummary() {
     if (this.isParent()) {
       await this.loadParentHistory();
+      window.App?.scrollToTabStart("#ti-attendance-content .ti-attendance-tabs");
       return;
     }
     this.renderMain();
+    window.App?.scrollToTabStart("#ti-attendance-content .ti-attendance-tabs");
   },
 
   renderAdminSetting() {

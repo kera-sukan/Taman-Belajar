@@ -68,9 +68,18 @@ window.Jadwal = {
     return window.App?.currentUser?.role === "admin";
   },
 
-  canAccess() {
+  canManage() {
     const role = window.App?.currentUser?.role;
     return role === "admin" || role === "guru";
+  },
+
+  isWali() {
+    return window.App?.currentUser?.role === "wali";
+  },
+
+  canAccess() {
+    const role = window.App?.currentUser?.role;
+    return role === "admin" || role === "guru" || role === "wali";
   },
 
   makeUUID() {
@@ -123,7 +132,7 @@ window.Jadwal = {
       container.innerHTML = `
         <div class="ti-schedule-empty">
           <strong>Akses Ditolak</strong>
-          <span>Jadwal hanya dapat dikelola Admin dan Guru.</span>
+          <span>Jadwal tidak tersedia untuk akun ini.</span>
         </div>
       `;
       return;
@@ -141,26 +150,93 @@ window.Jadwal = {
     `;
 
     try {
-      const [groupResult, scheduleResult, holidayResult] =
-        await Promise.all([
+      let groupIds = null;
 
+      if (this.isWali()) {
+        const userId = window.App?.currentUser?.id;
+        if (!userId) throw new Error("Akun Wali tidak valid.");
+
+        const { data: links, error: linkError } = await window.db
+          .from("student_guardians")
+          .select("student_id")
+          .eq("guardian_profile_id", userId);
+
+        if (linkError) throw linkError;
+
+        const studentIds = [...new Set((links || [])
+          .map(row => row.student_id)
+          .filter(Boolean))];
+
+        if (studentIds.length) {
+          const { data: memberships, error: membershipError } = await window.db
+            .from("student_group_history")
+            .select("group_id")
+            .in("student_id", studentIds)
+            .is("ended_at", null);
+
+          if (membershipError) throw membershipError;
+
+          groupIds = [...new Set((memberships || [])
+            .map(row => row.group_id)
+            .filter(Boolean))];
+        } else {
+          groupIds = [];
+        }
+
+        if (!groupIds.length) {
+          this.groups = [];
+          this.schedules = [];
+          this.holidays = [];
+          this.selectedGroupId = "";
+          this.renderContent();
+          return;
+        }
+      }
+
+      let groupResult;
+      let scheduleResult;
+      let holidayResult;
+
+      if (this.isWali()) {
+        [groupResult, scheduleResult] = await Promise.all([
+          window.db
+            .from("learning_groups")
+            .select("id,group_name,is_active")
+            .in("id", groupIds)
+            .order("group_name"),
+          window.db
+            .from("learning_schedules")
+            .select("*")
+            .in("group_id", groupIds)
+            .order("created_at", { ascending: false })
+        ]);
+
+        if (scheduleResult.error) throw scheduleResult.error;
+        const scheduleIds = (scheduleResult.data || []).map(row => row.id).filter(Boolean);
+        holidayResult = scheduleIds.length
+          ? await window.db
+              .from("schedule_holidays")
+              .select("*")
+              .in("schedule_id", scheduleIds)
+              .order("holiday_date", { ascending: true })
+          : { data: [], error: null };
+      } else {
+        [groupResult, scheduleResult, holidayResult] = await Promise.all([
           window.db
             .from("learning_groups")
             .select("id,group_name,is_active")
             .eq("is_active", true)
             .order("group_name"),
-
           window.db
             .from("learning_schedules")
             .select("*")
             .order("created_at", { ascending: false }),
-
           window.db
             .from("schedule_holidays")
             .select("*")
             .order("holiday_date", { ascending: true })
-
         ]);
+      }
 
       if (groupResult.error) throw groupResult.error;
       if (scheduleResult.error) throw scheduleResult.error;
@@ -244,7 +320,9 @@ window.Jadwal = {
         <div class="ti-schedule-heading">
           <div>
             <h2>Jadwal Kegiatan</h2>
-            <p>Atur kegiatan belajar setiap kelompok.</p>
+            <p>${this.isWali()
+              ? "Jadwal belajar kelompok anak Anda."
+              : "Atur kegiatan belajar setiap kelompok."}</p>
           </div>
 
           <span class="ti-schedule-total">
@@ -252,7 +330,7 @@ window.Jadwal = {
           </span>
         </div>
 
-        <div class="ti-schedule-filter">
+        ${!this.isWali() || this.groups.length > 1 ? `<div class="ti-schedule-filter">
           <label for="schedule-group-filter">
             Pilih Kelompok
           </label>
@@ -268,13 +346,13 @@ window.Jadwal = {
             `).join("")}
 
           </select>
-        </div>
+        </div>` : ""}
 
-        <button class="ti-schedule-create"
+        ${this.canManage() ? `<button class="ti-schedule-create"
           onclick="Jadwal.openForm()">
           <i data-lucide="plus-circle"></i>
           Buat Jadwal Baru
-        </button>
+        </button>` : ""}
 
         <div class="ti-schedule-section-title">
           Daftar Jadwal
@@ -288,13 +366,13 @@ window.Jadwal = {
             <div class="ti-schedule-empty">
               <i data-lucide="calendar-days"></i>
               <strong>Belum ada jadwal</strong>
-              <span>Buat jadwal kegiatan untuk kelompok ini.</span>
+              <span>${this.isWali() ? "Jadwal belajar belum tersedia untuk kelompok anak Anda." : "Buat jadwal kegiatan untuk kelompok ini."}</span>
             </div>
           `
         }
 
-        <div class="ti-schedule-form-area"
-          id="ti-schedule-form-area"></div>
+        ${this.canManage() ? `<div class="ti-schedule-form-area"
+          id="ti-schedule-form-area"></div>` : ""}
 
       </div>
     `;
@@ -438,7 +516,7 @@ window.Jadwal = {
           </div>
         ` : ""}
 
-        <div class="ti-schedule-actions">
+        ${this.canManage() ? `<div class="ti-schedule-actions">
 
           <button onclick="Jadwal.openForm('${key}')">
             <i data-lucide="pencil"></i> Edit
@@ -458,7 +536,7 @@ window.Jadwal = {
             <i data-lucide="trash-2"></i> Hapus
           </button>
 
-        </div>
+        </div>` : ""}
 
         ${holidayList.length ? `
           <div class="ti-schedule-holidays">
@@ -472,10 +550,10 @@ window.Jadwal = {
                   ${h.reason ? " — " + this.escape(h.reason) : ""}
                 </span>
 
-                <button onclick="Jadwal.deleteHoliday('${h.id}')"
+                ${this.canManage() ? `<button onclick="Jadwal.deleteHoliday('${h.id}')"
                   title="Hapus catatan libur">
                   <i data-lucide="x"></i>
-                </button>
+                </button>` : ""}
               </div>
             `).join("")}
 
@@ -491,6 +569,7 @@ window.Jadwal = {
   // ===================================
 
   openForm(key = null) {
+    if (!this.canManage()) return;
     if (!this.groups.length) {
       window.App.showNotice("Belum ada kelompok aktif.");
       return;
@@ -705,6 +784,7 @@ window.Jadwal = {
   // ===================================
 
   async saveSchedule() {
+    if (!this.canManage()) return;
     if (this.saving) return;
 
     const form = document.getElementById("ti-schedule-form");
@@ -943,6 +1023,7 @@ window.Jadwal = {
   // ===================================
 
   async toggleActive(key) {
+    if (!this.canManage()) return;
     const rows = this.getSeriesRows(key);
     if (!rows.length) return;
 
@@ -975,6 +1056,7 @@ window.Jadwal = {
   // ===================================
 
   async deleteSchedule(key) {
+    if (!this.canManage()) return;
     const rows = this.getSeriesRows(key);
     if (!rows.length) return;
 
@@ -1042,6 +1124,7 @@ window.Jadwal = {
   // ===================================
 
   openHoliday(key) {
+    if (!this.canManage()) return;
     const rows = this.getSeriesRows(key);
     if (!rows.length) return;
 
@@ -1109,6 +1192,7 @@ window.Jadwal = {
   },
 
   async saveHoliday(key) {
+    if (!this.canManage()) return;
     const form = document.getElementById("ti-holiday-form");
     if (!form) return;
 
@@ -1181,6 +1265,7 @@ window.Jadwal = {
   },
 
   async deleteHoliday(id) {
+    if (!this.canManage()) return;
     if (!(await window.TIUI.confirm("Hapus catatan libur ini?", { danger: true, confirmText: "Ya, hapus" }))) return;
 
     try {

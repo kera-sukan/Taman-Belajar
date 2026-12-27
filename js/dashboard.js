@@ -23,19 +23,32 @@ window.Dashboard = {
 
   waliData: {
     studentIds: [],
+    linkedCount: 0,
     students: [],
     attendance: [],
     activities: [],
     loading: false,
-    errors: []
+    status: {
+      children: "loading",
+      activeStudents: "loading",
+      attendance: "loading",
+      activities: "loading"
+    },
+    errors: {}
   },
 
   guruData: {
-    groups: 0,
-    attendance: 0,
-    students: 0,
+    groups: null,
+    attendance: null,
+    students: null,
     accountStatus: "—",
-    loading: false
+    loading: false,
+    status: {
+      groups: "loading",
+      attendance: "loading",
+      students: "loading"
+    },
+    errors: {}
   },
 
   statisticOptions: {
@@ -783,6 +796,21 @@ window.Dashboard = {
         font-size:11px;
         line-height:1.5;
         overflow-wrap:anywhere;
+      }
+
+      .ti-dashboard-v2 .ti-stat-retry {
+        display:inline-flex;
+        align-items:center;
+        margin-top:7px;
+        padding:5px 9px;
+        border:1px solid var(--ti-danger-border);
+        border-radius:9px;
+        background:#fff;
+        color:var(--ti-blue-dark);
+        font-family:inherit;
+        font-size:11px;
+        font-weight:700;
+        cursor:pointer;
       }
 
       @media (min-width:600px) {
@@ -1617,6 +1645,37 @@ window.Dashboard = {
     element.style.display = "block";
   },
 
+  formatRoleStat(value, status) {
+    if (status === "loading") return "Memuat…";
+    if (status === "error") return "Gagal memuat";
+    return value ?? 0;
+  },
+
+  updateRoleStatFeedback(errors) {
+    const element = document.getElementById("dashboard-role-stat-error");
+    if (!element) return;
+
+    const messages = Object.values(errors || {}).filter(Boolean);
+    if (!messages.length) {
+      element.style.display = "none";
+      element.innerHTML = "";
+      return;
+    }
+
+    element.style.display = "block";
+    element.innerHTML = `
+      Statistik gagal dimuat. Periksa koneksi lalu coba lagi.
+      <button type="button" class="ti-stat-retry"
+        onclick="Dashboard.retryRoleDashboardStats()">Coba Lagi</button>
+    `;
+  },
+
+  retryRoleDashboardStats() {
+    const role = this.getUser().role;
+    if (role === "guru") return this.loadGuruDashboard();
+    if (role === "wali") return this.loadWaliDashboard();
+  },
+
   // ===================================
   // DASHBOARD GURU
   // ===================================
@@ -1625,66 +1684,145 @@ window.Dashboard = {
     const db = window.db;
     const user = this.getUser();
 
-    if (!db || this.guruData.loading) return;
+    if (this.guruData.loading) return;
 
     this.guruData.loading = true;
+    this.guruData.status = {
+      groups: "loading",
+      attendance: "loading",
+      students: "loading"
+    };
+    this.guruData.errors = {};
+    this.guruData.groups = null;
+    this.guruData.attendance = null;
+    this.guruData.students = null;
+    this.guruData.accountStatus =
+      user.account_status === "active" ? "Aktif" : "—";
+    this.updateGuruDashboardUI();
 
-    const today = this.getTodayDate();
+    if (!db) {
+      for (const key of Object.keys(this.guruData.status)) {
+        this.guruData.status[key] = "error";
+        this.guruData.errors[key] = "Koneksi database tidak tersedia.";
+      }
+      this.guruData.loading = false;
+      this.updateGuruDashboardUI();
+      return;
+    }
 
     try {
-      // KELOMPOK AKTIF
-      try {
-        const { count, error } = await db
-          .from("learning_groups")
-          .select("id", { count: "exact", head: true })
-          .eq("is_active", true);
+      const { data: assignments, error: assignmentError } = await db
+        .from("teacher_group_assignments")
+        .select("group_id")
+        .eq("teacher_id", user.id)
+        .is("ended_at", null);
 
-        if (error) throw error;
+      if (assignmentError) throw assignmentError;
 
-        this.guruData.groups = count ?? 0;
+      const assignedGroupIds = [...new Set((assignments || [])
+        .map(row => row.group_id)
+        .filter(Boolean))];
 
-      } catch (error) {
-        console.error("Gagal mengambil kelompok Guru:", error);
+      if (!assignedGroupIds.length) {
+        this.guruData.groups = 0;
+        this.guruData.attendance = 0;
+        this.guruData.students = 0;
+        this.guruData.status = {
+          groups: "success",
+          attendance: "success",
+          students: "success"
+        };
+        return;
       }
 
-      // ABSENSI HARI INI
+      const { data: groups, error: groupError } = await db
+        .from("learning_groups")
+        .select("id")
+        .in("id", assignedGroupIds)
+        .eq("is_active", true);
+
+      if (groupError) throw groupError;
+
+      const activeGroupIds = [...new Set((groups || [])
+        .map(row => row.id)
+        .filter(Boolean))];
+
+      this.guruData.groups = activeGroupIds.length;
+      this.guruData.status.groups = "success";
+
+      if (!activeGroupIds.length) {
+        this.guruData.attendance = 0;
+        this.guruData.students = 0;
+        this.guruData.status.attendance = "success";
+        this.guruData.status.students = "success";
+        return;
+      }
+
+      // Santri hadir hari ini pada kelompok aktif yang ditugaskan ke Guru.
       try {
         const { data, error } = await db
           .from("attendance_records")
-          .select("student_id,status")
-          .eq("attendance_date", today)
+          .select("student_id")
+          .in("group_id", activeGroupIds)
+          .eq("attendance_date", this.getTodayDate())
           .eq("status", "hadir");
 
         if (error) throw error;
 
         this.guruData.attendance = this.getUniqueStudentCount(data || []);
-
+        this.guruData.status.attendance = "success";
       } catch (error) {
         console.error("Gagal mengambil absensi Guru:", error);
+        this.guruData.status.attendance = "error";
+        this.guruData.errors.attendance = error.message || "Absensi gagal dimuat.";
       }
 
-      // SANTRI AKTIF
+      // Santri aktif yang saat ini menjadi anggota kelompok Guru.
       try {
-        const { count, error } = await db
-          .from("students")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "aktif");
+        const { data: memberships, error: membershipError } = await db
+          .from("student_group_history")
+          .select("student_id")
+          .in("group_id", activeGroupIds)
+          .is("ended_at", null);
 
-        if (error) throw error;
+        if (membershipError) throw membershipError;
 
-        this.guruData.students = count ?? 0;
+        const studentIds = [...new Set((memberships || [])
+          .map(row => row.student_id)
+          .filter(Boolean))];
 
+        if (!studentIds.length) {
+          this.guruData.students = 0;
+        } else {
+          const { count, error } = await db
+            .from("students")
+            .select("id", { count: "exact", head: true })
+            .in("id", studentIds)
+            .eq("status", "aktif");
+
+          if (error) throw error;
+          this.guruData.students = count ?? 0;
+        }
+
+        this.guruData.status.students = "success";
       } catch (error) {
         console.error("Gagal mengambil santri Guru:", error);
+        this.guruData.status.students = "error";
+        this.guruData.errors.students = error.message || "Data santri gagal dimuat.";
       }
 
-      this.guruData.accountStatus =
-        user.account_status === "active" ? "Aktif" : "—";
-
-      this.updateGuruDashboardUI();
+    } catch (error) {
+      console.error("Gagal menentukan cakupan kelompok Guru:", error);
+      for (const key of Object.keys(this.guruData.status)) {
+        if (this.guruData.status[key] === "loading") {
+          this.guruData.status[key] = "error";
+          this.guruData.errors[key] = error.message || "Data gagal dimuat.";
+        }
+      }
 
     } finally {
       this.guruData.loading = false;
+      this.updateGuruDashboardUI();
     }
   },
 
@@ -1694,10 +1832,20 @@ window.Dashboard = {
       if (element) element.textContent = value;
     };
 
-    setText("stat-guru-group", this.guruData.groups);
-    setText("stat-guru-att", this.guruData.attendance);
-    setText("stat-guru-avg", this.guruData.students);
+    setText("stat-guru-group", this.formatRoleStat(
+      this.guruData.groups,
+      this.guruData.status.groups
+    ));
+    setText("stat-guru-att", this.formatRoleStat(
+      this.guruData.attendance,
+      this.guruData.status.attendance
+    ));
+    setText("stat-guru-avg", this.formatRoleStat(
+      this.guruData.students,
+      this.guruData.status.students
+    ));
     setText("stat-guru-rank", this.guruData.accountStatus);
+    this.updateRoleStatFeedback(this.guruData.errors);
   },
 
   // ===================================
@@ -1709,10 +1857,43 @@ window.Dashboard = {
     const user = this.getUser();
     const userId = user.id;
 
-    if (!db || !userId || this.waliData.loading) return;
+    if (this.waliData.loading) return;
 
     this.waliData.loading = true;
-    this.waliData.errors = [];
+    this.waliData.status = {
+      children: "loading",
+      activeStudents: "loading",
+      attendance: "loading",
+      activities: "loading"
+    };
+    this.waliData.errors = {};
+    this.waliData.studentIds = [];
+    this.waliData.linkedCount = 0;
+    this.waliData.students = [];
+    this.waliData.attendance = [];
+    this.waliData.activities = [];
+    this.updateWaliDashboardUI();
+
+    if (!db || !userId) {
+      const message = !db
+        ? "Koneksi database tidak tersedia."
+        : "Akun Wali tidak valid.";
+      this.waliData.status = {
+        children: "error",
+        activeStudents: "error",
+        attendance: "error",
+        activities: "error"
+      };
+      this.waliData.errors = {
+        children: message,
+        activeStudents: message,
+        attendance: message,
+        activities: message
+      };
+      this.waliData.loading = false;
+      this.updateWaliDashboardUI();
+      return;
+    }
 
     try {
       // ANAK YANG TERHUBUNG DENGAN WALI
@@ -1732,25 +1913,36 @@ window.Dashboard = {
       ];
 
       this.waliData.studentIds = studentIds;
+      this.waliData.linkedCount = studentIds.length;
+      this.waliData.status.children = "success";
 
       if (!studentIds.length) {
-        this.waliData.students = [];
-        this.waliData.attendance = [];
-        this.waliData.activities = [];
-
+        this.waliData.status = {
+          children: "success",
+          activeStudents: "success",
+          attendance: "success",
+          activities: "success"
+        };
         this.updateWaliDashboardUI();
         return;
       }
 
       // DATA SANTRI
-      const { data: students, error: studentError } = await db
-        .from("students")
-        .select("id,full_name,status")
-        .in("id", studentIds);
+      try {
+        const { data: students, error: studentError } = await db
+          .from("students")
+          .select("id,full_name,status")
+          .in("id", studentIds);
 
-      if (studentError) throw studentError;
+        if (studentError) throw studentError;
 
-      this.waliData.students = students || [];
+        this.waliData.students = students || [];
+        this.waliData.status.activeStudents = "success";
+      } catch (error) {
+        console.error("Gagal mengambil data santri Wali:", error);
+        this.waliData.status.activeStudents = "error";
+        this.waliData.errors.activeStudents = error.message || "Data santri gagal dimuat.";
+      }
 
       // ABSENSI HARI INI
       try {
@@ -1763,12 +1955,14 @@ window.Dashboard = {
         if (error) throw error;
 
         this.waliData.attendance = data || [];
+        this.waliData.status.attendance = "success";
 
       } catch (error) {
         console.error("Gagal mengambil absensi Wali:", error);
 
         this.waliData.attendance = [];
-        this.waliData.errors.push("Absensi belum dapat dimuat.");
+        this.waliData.status.attendance = "error";
+        this.waliData.errors.attendance = error.message || "Absensi gagal dimuat.";
       }
 
       // NAMA SANTRI
@@ -1779,6 +1973,7 @@ window.Dashboard = {
       });
 
       const activities = [];
+      let activityError = "";
 
       // PENGAMBILAN RIWAYAT SECARA TERPISAH
       const loadActivity = async (table, title, noteColumn) => {
@@ -1786,33 +1981,40 @@ window.Dashboard = {
           const columns = noteColumn
             ? `student_id,session_date,created_at,${noteColumn}`
             : "student_id,session_date,created_at";
+          const pageSize = 500;
+          let offset = 0;
+          let hasMore = true;
 
-          const { data, error } = await db
-            .from(table)
-            .select(columns)
-            .in("student_id", studentIds)
-            .order("session_date", { ascending: false })
-            .limit(10);
+          while (hasMore) {
+            const { data, error } = await db
+              .from(table)
+              .select(columns)
+              .in("student_id", studentIds)
+              .order("session_date", { ascending: false })
+              .order("created_at", { ascending: false })
+              .range(offset, offset + pageSize - 1);
 
-          if (error) throw error;
+            if (error) throw error;
 
-          (data || []).forEach(row => {
-            activities.push({
-              student_id: row.student_id,
-              date: row.session_date || row.created_at || "",
-              title,
-              sub: studentNames[row.student_id] || "Anak",
-              note: noteColumn ? row[noteColumn] || "" : "",
-              type: title
+            const rows = data || [];
+            rows.forEach(row => {
+              activities.push({
+                student_id: row.student_id,
+                date: row.session_date || row.created_at || "",
+                title,
+                sub: studentNames[row.student_id] || "Anak",
+                note: noteColumn ? row[noteColumn] || "" : "",
+                type: title
+              });
             });
-          });
+
+            hasMore = rows.length === pageSize;
+            offset += pageSize;
+          }
 
         } catch (error) {
           console.error(`Gagal mengambil ${title}:`, error);
-
-          this.waliData.errors.push(
-            `${title} belum dapat dimuat.`
-          );
+          activityError = activityError || error.message || `${title} gagal dimuat.`;
         }
       };
 
@@ -1840,20 +2042,22 @@ window.Dashboard = {
       this.waliData.activities = activities
         .sort((a, b) =>
           String(b.date).localeCompare(String(a.date))
-        )
-        .slice(0, 5);
+        );
+
+      this.waliData.status.activities = activityError ? "error" : "success";
+      if (activityError) this.waliData.errors.activities = activityError;
 
       this.updateWaliDashboardUI();
 
     } catch (error) {
       console.error("Gagal memuat dashboard Wali:", error);
-
-      const timeline = document.getElementById("wali-timeline");
-
-      if (timeline) {
-        timeline.innerHTML =
-          '<p class="ti-empty-state">Data belum dapat dimuat. Silakan coba lagi.</p>';
+      for (const key of Object.keys(this.waliData.status)) {
+        if (this.waliData.status[key] === "loading") {
+          this.waliData.status[key] = "error";
+          this.waliData.errors[key] = error.message || "Data gagal dimuat.";
+        }
       }
+      this.updateWaliDashboardUI();
 
     } finally {
       this.waliData.loading = false;
@@ -1880,18 +2084,33 @@ window.Dashboard = {
         .filter(Boolean)
     );
 
-    setText("stat-wali-mapel", students.length);
-    setText("stat-wali-aktif", activeStudents.length);
-    setText("stat-wali-avg", studentsWithAttendance.size);
-    setText("stat-wali-rank", activities.length);
+    setText("stat-wali-mapel", this.formatRoleStat(
+      this.waliData.linkedCount,
+      this.waliData.status.children
+    ));
+    setText("stat-wali-aktif", this.formatRoleStat(
+      activeStudents.length,
+      this.waliData.status.activeStudents
+    ));
+    setText("stat-wali-avg", this.formatRoleStat(
+      studentsWithAttendance.size,
+      this.waliData.status.attendance
+    ));
+    setText("stat-wali-rank", this.formatRoleStat(
+      activities.length,
+      this.waliData.status.activities
+    ));
+    this.updateRoleStatFeedback(this.waliData.errors);
 
     const timeline = document.getElementById("wali-timeline");
 
     if (timeline) {
       if (!activities.length) {
-        const message = this.waliData.errors.length
-          ? "Riwayat belajar belum dapat dimuat sepenuhnya."
-          : "Belum ada riwayat belajar.";
+        const message = this.waliData.status.activities === "loading"
+          ? "Memuat riwayat belajar..."
+          : this.waliData.status.activities === "error"
+            ? "Riwayat belajar belum dapat dimuat sepenuhnya."
+            : "Belum ada riwayat belajar.";
 
         timeline.innerHTML = `
           <p class="ti-empty-state">
@@ -1993,7 +2212,7 @@ window.Dashboard = {
     ] : [
       ["users-round", "blue", "stat-wali-mapel", "—", "Anak Terhubung"],
       ["user-check", "green", "stat-wali-aktif", "—", "Santri Aktif"],
-      ["calendar-check", "orange", "stat-wali-avg", "—", "Absensi Hari Ini"],
+      ["calendar-check", "orange", "stat-wali-avg", "—", "Santri Tercatat Hari Ini"],
       ["book-open", "purple", "stat-wali-rank", "—", "Riwayat Belajar"]
     ];
 
@@ -2124,7 +2343,7 @@ window.Dashboard = {
         ${
           role === "admin"
             ? '<div id="stat-error" class="ti-stat-error" style="display:none"></div>'
-            : ""
+            : '<div id="dashboard-role-stat-error" class="ti-stat-error" style="display:none"></div>'
         }
 
         <section class="ti-section-box">
