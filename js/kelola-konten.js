@@ -88,37 +88,37 @@ window.KelolaKonten = {
     const style = document.createElement("style");
     style.id = "ti-konten-styles";
     style.textContent = `
-      .ti-konten{max-width:720px;margin:auto;padding:8px 0 35px;color:#1c2b43}
-      .ti-konten-back{display:flex;align-items:center;gap:7px;border:0;background:none;color:#64738a;font:700 12px inherit;padding:5px 0;margin-bottom:20px;cursor:pointer}
+      .ti-konten{max-width:720px;margin:auto;padding:8px 0 35px;color:var(--ti-ink)}
+      .ti-konten-back{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--ti-sub);font:700 12px inherit;padding:5px 0;margin-bottom:20px;cursor:pointer}
       .ti-konten-heading h2{margin:0;font-size:23px;font-weight:800}
-      .ti-konten-heading p{margin:6px 0 20px;color:#8793a5;font-size:12px}
+      .ti-konten-heading p{margin:6px 0 20px;color:var(--ti-muted);font-size:12px}
       .ti-konten-tabs{display:flex;gap:8px;margin-bottom:18px}
-      .ti-konten-tab{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;padding:12px 8px;border:1px solid #e5eaf2;border-radius:12px;background:#fff;color:#718096;font:700 12px inherit;cursor:pointer}
-      .ti-konten-tab.active{background:#edf3ff;border-color:#cbdcff;color:#246bfd}
+      .ti-konten-tab{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;padding:12px 8px;border:1px solid var(--ti-line);border-radius:12px;background:#fff;color:var(--ti-muted);font:700 12px inherit;cursor:pointer}
+      .ti-konten-tab.active{background:var(--ti-blue-soft);border-color:var(--ti-blue-border);color:var(--ti-blue)}
       .ti-konten-panel{padding:16px;margin-bottom:15px;border:1px solid #e8edf4;border-radius:16px;background:#fff}
       .ti-konten-panel h3{margin:0 0 14px;font-size:15px}
       .ti-konten-field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}
-      .ti-konten-field label{font-size:11px;font-weight:750;color:#53627a}
-      .ti-konten-field input,.ti-konten-field textarea,.ti-konten-field select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #dfe5ed;border-radius:10px;background:#fff;color:#1c2b43;font:12px inherit;outline:none}
+      .ti-konten-field label{font-size:11px;font-weight:750;color:var(--ti-sub)}
+      .ti-konten-field input,.ti-konten-field textarea,.ti-konten-field select{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--ti-line);border-radius:10px;background:#fff;color:var(--ti-ink);font:12px inherit;outline:none}
       .ti-konten-field textarea{min-height:90px;resize:vertical}
-      .ti-konten-field input:focus,.ti-konten-field textarea:focus{border-color:#246bfd}
+      .ti-konten-field input:focus,.ti-konten-field textarea:focus{border-color:var(--ti-blue)}
       .ti-konten-targets{display:flex;flex-wrap:wrap;gap:12px;margin:5px 0 15px}
-      .ti-konten-targets label{display:flex;align-items:center;gap:5px;font-size:11px;color:#53627a}
+      .ti-konten-targets label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ti-sub)}
       .ti-konten-primary,.ti-konten-secondary,.ti-konten-danger{border:0;border-radius:10px;padding:11px 14px;font:700 11px inherit;cursor:pointer}
-      .ti-konten-primary{background:#246bfd;color:#fff}
-      .ti-konten-secondary{background:#f0f3f8;color:#53627a}
-      .ti-konten-danger{background:#fff0f0;color:#d64a50}
+      .ti-konten-primary{background:var(--ti-blue);color:#fff}
+      .ti-konten-secondary{background:#f0f3f8;color:var(--ti-sub)}
+      .ti-konten-danger{background:var(--ti-danger-soft);color:var(--ti-danger)}
       .ti-konten-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-      .ti-konten-item{padding:15px 0;border-bottom:1px solid #edf0f4}
+      .ti-konten-item{padding:15px 0;border-bottom:1px solid var(--ti-line-soft)}
       .ti-konten-item:last-child{border-bottom:0}
       .ti-konten-item h4{margin:0 0 6px;font-size:13px}
       .ti-konten-item p{margin:5px 0;color:#7f8ca0;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
       .ti-konten-meta{font-size:10px;color:#8b97a9}
       .ti-konten-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf8f0;color:#27834b;font-size:10px;font-weight:700}
-      .ti-konten-status.off{background:#f1f3f6;color:#8793a5}
-      .ti-konten-empty,.ti-konten-loading{padding:25px 12px;text-align:center;color:#8793a5;font-size:12px}
+      .ti-konten-status.off{background:#f1f3f6;color:var(--ti-muted)}
+      .ti-konten-empty,.ti-konten-loading{padding:25px 12px;text-align:center;color:var(--ti-muted);font-size:12px}
       .ti-konten-image{width:100%;max-height:190px;object-fit:cover;border-radius:11px;margin-top:8px}
-      .ti-konten-hint{font-size:10px;color:#8793a5;line-height:1.6;margin:8px 0}
+      .ti-konten-hint{font-size:10px;color:var(--ti-muted);line-height:1.6;margin:8px 0}
     `;
     document.head.appendChild(style);
   },
@@ -555,7 +555,7 @@ window.KelolaKonten = {
     if (content) {
       content.innerHTML = `
         <div class="ti-konten-panel">
-          <p style="color:#d64a50;font-size:12px;line-height:1.7">
+          <p style="color:var(--ti-danger);font-size:12px;line-height:1.7">
             ${this.escape(message)}
           </p>
           <button class="ti-konten-secondary" onclick="KelolaKonten.load()">Coba Lagi</button>

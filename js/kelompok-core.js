@@ -33,7 +33,7 @@ window.Kelompok = {
 
     this.loading = true;
     container.innerHTML = `
-      <div style="padding:25px;text-align:center;color:#8491a7;">
+      <div style="padding:25px;text-align:center;color:var(--ti-muted);">
         Memuat data kelompok...
       </div>`;
 
@@ -47,7 +47,7 @@ window.Kelompok = {
       container.innerHTML = `
         <div style="padding:25px;">
           <h3>Gagal memuat kelompok</h3>
-          <p style="color:#8491a7;font-size:13px;">${this.escape(error.message)}</p>
+          <p style="color:var(--ti-muted);font-size:13px;">${this.escape(error.message)}</p>
           <button onclick="Kelompok.render()">Coba Lagi</button>
         </div>`;
     }

@@ -1222,7 +1222,7 @@ window.Jadwal = {
 
       .ti-schedule-page {
         padding:5px 0 25px;
-        color:#1c2b43;
+        color:var(--ti-ink);
       }
 
       .ti-schedule-heading {
@@ -1241,15 +1241,15 @@ window.Jadwal = {
 
       .ti-schedule-heading p {
         margin:4px 0 0;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:11px;
       }
 
       .ti-schedule-total {
         padding:6px 9px;
         border-radius:8px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
         font-size:10px;
         font-weight:800;
         white-space:nowrap;
@@ -1266,7 +1266,7 @@ window.Jadwal = {
       .ti-schedule-form label {
         display:block;
         margin:10px 0 5px;
-        color:#53627a;
+        color:var(--ti-sub);
         font-size:11px;
         font-weight:750;
       }
@@ -1279,11 +1279,11 @@ window.Jadwal = {
         min-height:40px;
         box-sizing:border-box;
         padding:9px 11px;
-        border:1px solid #dfe5ed;
+        border:1px solid var(--ti-line);
         border-radius:9px;
         outline:none;
         background:#fff;
-        color:#263650;
+        color:var(--ti-ink);
         font-family:inherit;
         font-size:12px;
       }
@@ -1296,7 +1296,7 @@ window.Jadwal = {
       .ti-schedule-form input:focus,
       .ti-schedule-form select:focus,
       .ti-schedule-form textarea:focus {
-        border-color:#246bfd;
+        border-color:var(--ti-blue);
       }
 
       .ti-schedule-create {
@@ -1309,7 +1309,7 @@ window.Jadwal = {
         margin:9px 0 17px;
         border:0;
         border-radius:10px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:white;
         font-family:inherit;
         font-size:12px;
@@ -1328,7 +1328,7 @@ window.Jadwal = {
       .ti-schedule-card {
         padding:12px;
         margin-bottom:10px;
-        border:1px solid #e8edf5;
+        border:1px solid var(--ti-line);
         border-radius:14px;
         background:#fff;
         box-shadow:0 2px 9px rgba(30,55,90,.035);
@@ -1346,7 +1346,7 @@ window.Jadwal = {
       }
 
       .ti-schedule-type {
-        color:#246bfd;
+        color:var(--ti-blue);
         font-size:8px;
         font-weight:800;
         letter-spacing:.6px;
@@ -1354,7 +1354,7 @@ window.Jadwal = {
 
       .ti-schedule-card h3 {
         margin:4px 0 5px;
-        color:#1c2b43;
+        color:var(--ti-ink);
         font-size:15px;
         font-weight:800;
         line-height:1.3;
@@ -1366,7 +1366,7 @@ window.Jadwal = {
         padding:4px 7px;
         border-radius:6px;
         background:#eff4ff;
-        color:#246bfd;
+        color:var(--ti-blue);
         font-size:9px;
         font-weight:750;
       }
@@ -1397,8 +1397,8 @@ window.Jadwal = {
         gap:8px;
         margin-top:10px;
         padding:10px 0;
-        border-top:1px solid #edf0f4;
-        border-bottom:1px solid #edf0f4;
+        border-top:1px solid var(--ti-line-soft);
+        border-bottom:1px solid var(--ti-line-soft);
       }
 
       .ti-schedule-details .ti-schedule-detail-block {
@@ -1426,8 +1426,8 @@ window.Jadwal = {
         min-width:32px;
         padding:5px 8px;
         border-radius:7px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
         text-align:center;
         font-size:9px;
         font-weight:800;
@@ -1436,8 +1436,8 @@ window.Jadwal = {
       .ti-schedule-date-badge {
         padding:5px 8px;
         border-radius:7px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
         font-size:10px;
         font-weight:750;
       }
@@ -1452,13 +1452,13 @@ window.Jadwal = {
         flex-direction:row;
         align-items:center;
         gap:8px;
-        color:#64738a;
+        color:var(--ti-sub);
         font-size:10px;
         line-height:1.35;
       }
 
       .ti-schedule-detail-item strong {
-        color:#263650;
+        color:var(--ti-ink);
         font-size:12px;
         font-weight:800;
       }
@@ -1483,14 +1483,14 @@ window.Jadwal = {
         margin-top:9px;
         padding:9px 10px;
         border-radius:9px;
-        background:#f7f9fc;
+        background:var(--ti-surface-soft);
         color:#738198;
         font-size:10px;
         line-height:1.5;
       }
 
       .ti-schedule-notes strong {
-        color:#53627a;
+        color:var(--ti-sub);
         font-size:10px;
       }
 
@@ -1516,10 +1516,10 @@ window.Jadwal = {
         justify-content:center !important;
         gap:5px !important;
         padding:5px 6px !important;
-        border:1px solid #e8edf5 !important;
+        border:1px solid var(--ti-line) !important;
         border-radius:8px !important;
         background:#f9fafc !important;
-        color:#53627a !important;
+        color:var(--ti-sub) !important;
         font-family:inherit !important;
         font-size:10px !important;
         font-weight:700 !important;
@@ -1529,7 +1529,7 @@ window.Jadwal = {
       }
 
       .ti-schedule-actions button.danger {
-        color:#d94b52 !important;
+        color:var(--ti-danger) !important;
         background:#fff6f6 !important;
         border-color:#f8e3e3 !important;
       }
@@ -1545,7 +1545,7 @@ window.Jadwal = {
       .ti-schedule-holidays {
         margin-top:10px;
         padding-top:9px;
-        border-top:1px solid #edf0f4;
+        border-top:1px solid var(--ti-line-soft);
       }
 
       .ti-schedule-holidays > strong {
@@ -1572,7 +1572,7 @@ window.Jadwal = {
         border:0;
         border-radius:6px;
         background:#fff5f5;
-        color:#d94b52;
+        color:var(--ti-danger);
       }
 
       .ti-schedule-holiday-row button i {
@@ -1606,7 +1606,7 @@ window.Jadwal = {
       .ti-schedule-form-heading button {
         border:0;
         background:transparent;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:23px;
       }
 
@@ -1625,17 +1625,17 @@ window.Jadwal = {
         box-sizing:border-box;
         margin:0 !important;
         padding:8px 10px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:9px;
         background:#fff;
-        color:#53627a;
+        color:var(--ti-sub);
         cursor:pointer;
       }
 
       .ti-schedule-day-option:has(input:checked) {
-        border-color:#246bfd;
+        border-color:var(--ti-blue);
         background:#f0f5ff;
-        color:#246bfd;
+        color:var(--ti-blue);
       }
 
       .ti-schedule-day-option input {
@@ -1644,7 +1644,7 @@ window.Jadwal = {
         height:16px;
         margin:0;
         padding:0;
-        accent-color:#246bfd;
+        accent-color:var(--ti-blue);
       }
 
       .ti-schedule-day-option span {
@@ -1658,10 +1658,10 @@ window.Jadwal = {
         gap:9px;
         margin-top:15px;
         padding:11px;
-        border:1px solid #dce8ff;
+        border:1px solid var(--ti-blue-border);
         border-radius:10px;
-        background:#f4f7ff;
-        color:#246bfd;
+        background:var(--ti-surface-soft);
+        color:var(--ti-blue);
       }
 
       .ti-schedule-group-info > i {
@@ -1693,7 +1693,7 @@ window.Jadwal = {
         margin-top:8px;
         padding:9px 10px;
         border-radius:8px;
-        background:#f3f7ff;
+        background:var(--ti-bg);
         color:#6c7c96;
         font-size:9px;
         line-height:1.5;
@@ -1703,7 +1703,7 @@ window.Jadwal = {
         width:14px;
         height:14px;
         flex-shrink:0;
-        color:#246bfd;
+        color:var(--ti-blue);
       }
 
       .ti-schedule-form form > button[type="submit"] {
@@ -1716,7 +1716,7 @@ window.Jadwal = {
         margin-top:16px;
         border:0;
         border-radius:9px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:white;
         font-family:inherit;
         font-size:11px;
@@ -1730,7 +1730,7 @@ window.Jadwal = {
         border:0;
         border-radius:9px;
         background:#f1f4f8;
-        color:#64738a;
+        color:var(--ti-sub);
         font-family:inherit;
         font-size:10px;
         font-weight:700;
@@ -1739,7 +1739,7 @@ window.Jadwal = {
       .ti-schedule-form small {
         display:block;
         margin-top:7px;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:9px;
         line-height:1.5;
       }
@@ -1764,17 +1764,17 @@ window.Jadwal = {
         align-items:center;
         gap:9px;
         padding:25px 15px;
-        border:1px solid #e8edf5;
+        border:1px solid var(--ti-line);
         border-radius:14px;
         background:white;
-        color:#8995a8;
+        color:var(--ti-muted);
         text-align:center;
         font-size:10px;
       }
 
       .ti-schedule-empty strong,
       .ti-schedule-error strong {
-        color:#53627a;
+        color:var(--ti-sub);
         font-size:12px;
       }
 

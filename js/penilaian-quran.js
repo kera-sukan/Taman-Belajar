@@ -242,7 +242,7 @@
         max-width:760px;
         margin:0 auto;
         padding:16px 16px 110px;
-        color:var(--ti-text,#17243a);
+        color:var(--ti-text,var(--ti-ink));
       }
 
       #app-content .ti-quran-back {
@@ -253,10 +253,10 @@
         min-height:42px;
         padding:0 16px;
         margin:0 0 18px;
-        border:1px solid var(--ti-border,#dce4f0);
+        border:1px solid var(--ti-border,var(--ti-line));
         border-radius:14px;
         background:var(--ti-surface,#fff);
-        color:var(--ti-text,#26364d);
+        color:var(--ti-text,var(--ti-ink));
         font:700 13px/1 inherit;
         box-shadow:0 2px 7px rgba(24,48,85,.06);
         cursor:pointer;
@@ -264,8 +264,8 @@
       }
 
       #app-content .ti-quran-back:hover {
-        background:var(--ti-primary-soft,#eef4ff);
-        border-color:var(--ti-primary,#1d63ed);
+        background:var(--ti-primary-soft,var(--ti-blue-soft));
+        border-color:var(--ti-primary,var(--ti-blue));
       }
 
       #app-content .ti-quran-back:active {
@@ -287,7 +287,7 @@
 
       #app-content .ti-quran-subtitle {
         margin:0 0 20px;
-        color:var(--ti-muted,#718096);
+        color:var(--ti-muted,var(--ti-muted));
         font-size:13px;
         line-height:1.5;
       }
@@ -306,14 +306,14 @@
         margin:0 0 8px;
         font-size:12px;
         font-weight:750;
-        color:var(--ti-text,#26364d);
+        color:var(--ti-text,var(--ti-ink));
       }
 
       #app-content .ti-quran-field {
         width:100%;
         min-height:45px;
         padding:10px 12px;
-        border:1px solid var(--ti-border,#dce4ef);
+        border:1px solid var(--ti-border,var(--ti-line));
         border-radius:12px;
         background:var(--ti-field,#fff);
         color:inherit;
@@ -322,7 +322,7 @@
       }
 
       #app-content .ti-quran-field:focus {
-        border-color:var(--ti-primary,#1d63ed);
+        border-color:var(--ti-primary,var(--ti-blue));
         box-shadow:0 0 0 3px rgba(29,99,237,.10);
       }
 
@@ -335,7 +335,7 @@
       #app-content .ti-quran-position {
         padding:13px 14px;
         border-radius:14px;
-        background:var(--ti-primary-soft,#eef4ff);
+        background:var(--ti-primary-soft,var(--ti-blue-soft));
         color:var(--ti-text,#243653);
         font-size:13px;
         line-height:1.6;
@@ -345,7 +345,7 @@
         display:block;
         margin-bottom:3px;
         font-size:11px;
-        color:var(--ti-primary,#1d63ed);
+        color:var(--ti-primary,var(--ti-blue));
         text-transform:uppercase;
         letter-spacing:.4px;
       }
@@ -356,7 +356,7 @@
         justify-content:space-between;
         gap:10px;
         padding:11px 0;
-        border-bottom:1px solid var(--ti-border,#edf0f5);
+        border-bottom:1px solid var(--ti-border,var(--ti-line-soft));
       }
 
       #app-content .ti-quran-rating:last-child {
@@ -376,7 +376,7 @@
       #app-content .ti-quran-star {
         width:35px;
         height:35px;
-        border:1px solid var(--ti-border,#dce4ef);
+        border:1px solid var(--ti-border,var(--ti-line));
         border-radius:10px;
         background:var(--ti-surface,#fff);
         color:#aab4c3;
@@ -392,7 +392,7 @@
 
       #app-content .ti-quran-help {
         font-size:12px;
-        color:var(--ti-muted,#718096);
+        color:var(--ti-muted,var(--ti-muted));
         line-height:1.5;
         margin-top:8px;
       }
@@ -415,7 +415,7 @@
         min-height:48px;
         border:0;
         border-radius:14px;
-        background:var(--ti-primary,#1d63ed);
+        background:var(--ti-primary,var(--ti-blue));
         color:#fff;
         font-size:14px;
         font-weight:800;
@@ -431,7 +431,7 @@
 
       #app-content .ti-quran-history-item {
         padding:12px 0;
-        border-bottom:1px solid var(--ti-border,#edf0f5);
+        border-bottom:1px solid var(--ti-border,var(--ti-line-soft));
       }
 
       #app-content .ti-quran-history-item:last-child {
@@ -448,7 +448,7 @@
 
       #app-content .ti-quran-muted {
         font-size:12px;
-        color:var(--ti-muted,#718096);
+        color:var(--ti-muted,var(--ti-muted));
         line-height:1.5;
         margin-top:5px;
       }
@@ -456,9 +456,9 @@
       #app-content .ti-quran-empty {
         padding:16px;
         text-align:center;
-        color:var(--ti-muted,#718096);
+        color:var(--ti-muted,var(--ti-muted));
         font-size:13px;
-        background:var(--ti-surface,#f8faff);
+        background:var(--ti-surface,var(--ti-surface-soft));
         border-radius:14px;
       }
 
@@ -674,7 +674,7 @@
             <label class="ti-quran-label">Posisi sekarang</label>
             <div style="
               padding:12px 10px;
-              border:1px solid var(--ti-border,#dce4ef);
+              border:1px solid var(--ti-border,var(--ti-line));
               border-radius:12px;
               font-size:13px">
               ${p

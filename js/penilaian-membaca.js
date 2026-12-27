@@ -620,7 +620,7 @@ window.PenilaianMembaca = {
         max-width:760px;
         margin:0 auto;
         padding:8px 0 35px;
-        color:#1d2939;
+        color:var(--ti-ink);
       }
 
       .pm-heading { margin-bottom:20px; }
@@ -633,7 +633,7 @@ window.PenilaianMembaca = {
         padding:4px 0;
         margin-bottom:17px;
         background:transparent;
-        color:#64748b;
+        color:var(--ti-sub);
         font:700 12px inherit;
         cursor:pointer;
       }
@@ -647,7 +647,7 @@ window.PenilaianMembaca = {
 
       .pm-heading p {
         margin:6px 0 0;
-        color:#8793a5;
+        color:var(--ti-muted);
         font-size:12px;
       }
 
@@ -668,7 +668,7 @@ window.PenilaianMembaca = {
       }
 
       .pm-field label {
-        color:#526176;
+        color:var(--ti-sub);
         font-size:12px;
         font-weight:750;
       }
@@ -706,7 +706,7 @@ window.PenilaianMembaca = {
       .pm-divider {
         height:1px;
         margin:5px 0 20px;
-        background:#edf0f5;
+        background:var(--ti-line-soft);
       }
 
       .pm-assessment-heading, .pm-history-heading {
@@ -718,7 +718,7 @@ window.PenilaianMembaca = {
       }
 
       .pm-eyebrow {
-        color:#8b98aa;
+        color:var(--ti-muted);
         font-size:9px;
         font-weight:800;
         letter-spacing:1.2px;
@@ -731,7 +731,7 @@ window.PenilaianMembaca = {
       }
 
       .pm-rating-hint {
-        color:#8b98aa;
+        color:var(--ti-muted);
         font-size:10px;
       }
 
@@ -746,7 +746,7 @@ window.PenilaianMembaca = {
         height:49px;
         border:1px solid #e4e9f0;
         border-radius:14px;
-        background:#f8fafc;
+        background:var(--ti-surface-soft);
         color:#c5ccd6;
         font-size:29px;
         cursor:pointer;
@@ -768,7 +768,7 @@ window.PenilaianMembaca = {
         gap:9px;
         border:0;
         border-radius:12px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:#fff;
         font-size:13px;
         font-weight:800;
@@ -789,7 +789,7 @@ window.PenilaianMembaca = {
 
       .pm-history-item {
         padding:14px 0;
-        border-top:1px solid #edf0f5;
+        border-top:1px solid var(--ti-line-soft);
       }
 
       .pm-history-top {
@@ -800,7 +800,7 @@ window.PenilaianMembaca = {
       }
 
       .pm-history-top strong {
-        color:#526176;
+        color:var(--ti-sub);
         font-size:11px;
       }
 
@@ -819,7 +819,7 @@ window.PenilaianMembaca = {
 
       .pm-empty, .pm-loading {
         padding:22px 12px;
-        color:#8b98aa;
+        color:var(--ti-muted);
         text-align:center;
         font-size:12px;
         line-height:1.6;
@@ -839,7 +839,7 @@ window.PenilaianMembaca = {
         padding:9px 14px;
         border:0;
         border-radius:9px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:#fff;
         font-weight:700;
       }

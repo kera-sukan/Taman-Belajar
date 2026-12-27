@@ -327,7 +327,7 @@ ${isAdmin ? `
     };
 
     const note = value => value
-      ? `<div style="margin-top:5px;color:var(--text-secondary,#64748b);font-size:13px">${escape(value)}</div>`
+      ? `<div style="margin-top:5px;color:var(--text-secondary,var(--ti-sub));font-size:13px">${escape(value)}</div>`
       : "";
 
     const renderError = key => data.errors[key]
@@ -506,7 +506,7 @@ ${isAdmin ? `
             <button type="button" data-guardian-unlink="${this.escape(guardian.id)}"
               data-guardian-name="${this.escape(guardian.full_name || "Wali")}"
               title="Lepas hubungan"
-              style="border:0;background:transparent;color:#dc2626;padding:8px;cursor:pointer">
+              style="border:0;background:transparent;color:var(--ti-danger);padding:8px;cursor:pointer">
               <i data-lucide="unlink"></i>
             </button>
           </div>`).join("")
@@ -541,7 +541,7 @@ ${isAdmin ? `
           </select>
 
           <button type="button" id="ds-guardian-link" ${data.available.length ? "" : "disabled"}
-            style="margin-top:10px;padding:10px 16px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:600;cursor:pointer;opacity:${data.available.length ? "1" : "0.5"}">
+            style="margin-top:10px;padding:10px 16px;border:0;border-radius:10px;background:var(--ti-blue);color:white;font-weight:600;cursor:pointer;opacity:${data.available.length ? "1" : "0.5"}">
             <i data-lucide="link" style="width:16px;height:16px;vertical-align:middle"></i> Hubungkan Wali
           </button>
         </div>

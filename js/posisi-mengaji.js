@@ -124,7 +124,7 @@ window.PosisiMengaji = {
           </button>
           <div>
             <h2 style="margin:0;font-size:20px;">Posisi Awal Mengaji</h2>
-            <p style="margin:4px 0 0;color:#64748b;font-size:13px;">
+            <p style="margin:4px 0 0;color:var(--ti-sub);font-size:13px;">
               Tetapkan atau ubah posisi belajar santri.
             </p>
           </div>
@@ -141,13 +141,13 @@ window.PosisiMengaji = {
           </button>
         </div>
 
-        <div style="background:white;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:16px;">
+        <div style="background:white;border:1px solid var(--ti-line);border-radius:14px;padding:16px;margin-bottom:16px;">
           <label style="display:block;font-weight:700;margin-bottom:8px;">
             Pilih Santri
           </label>
 
           <select id="pm-student"
-            style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;">
+            style="width:100%;padding:12px;border:1px solid var(--ti-line);border-radius:9px;background:white;">
             ${
               this.students.length
                 ? this.students.map(s => `
@@ -163,7 +163,7 @@ window.PosisiMengaji = {
 
           ${
             !this.students.length
-              ? `<p style="font-size:13px;color:#64748b;margin:12px 0 0;">
+              ? `<p style="font-size:13px;color:var(--ti-sub);margin:12px 0 0;">
                   Tidak ditemukan santri aktif dalam cakupan akun ini.
                 </p>`
               : ""
@@ -194,17 +194,17 @@ window.PosisiMengaji = {
     const hasPosition = !!student.position_id;
 
     return `
-      <div style="background:white;border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin-bottom:16px;">
+      <div style="background:white;border:1px solid var(--ti-line);border-radius:14px;padding:16px;margin-bottom:16px;">
         <div style="font-weight:700;font-size:16px;">
           ${this.escapeHTML(student.full_name)}
         </div>
 
-        <div style="font-size:12px;color:#64748b;margin-top:4px;">
+        <div style="font-size:12px;color:var(--ti-sub);margin-top:4px;">
           ${this.escapeHTML(student.student_number || "Nomor santri belum tersedia")}
         </div>
 
-        <div style="margin-top:14px;padding:12px;background:#f8fafc;border-radius:10px;">
-          <div style="font-size:12px;color:#64748b;margin-bottom:5px;">
+        <div style="margin-top:14px;padding:12px;background:var(--ti-surface-soft);border-radius:10px;">
+          <div style="font-size:12px;color:var(--ti-sub);margin-bottom:5px;">
             Posisi ${this.materialName} saat ini
           </div>
 
@@ -214,10 +214,10 @@ window.PosisiMengaji = {
                 <div style="font-weight:700;">
                   ${this.escapeHTML(student.level_name || "Level belum diketahui")}
                 </div>
-                <div style="font-size:13px;color:#475569;margin-top:4px;">
+                <div style="font-size:13px;color:var(--ti-sub);margin-top:4px;">
                   Halaman ${student.current_page} dari ${student.total_pages ?? "?"}
                 </div>
-                <div style="font-size:12px;color:#64748b;margin-top:4px;">
+                <div style="font-size:12px;color:var(--ti-sub);margin-top:4px;">
                   Status: ${this.escapeHTML(student.position_status || "aktif")}
                 </div>
               `
@@ -225,7 +225,7 @@ window.PosisiMengaji = {
                 <div style="font-weight:700;color:#b45309;">
                   Belum ada posisi
                 </div>
-                <div style="font-size:12px;color:#64748b;margin-top:4px;">
+                <div style="font-size:12px;color:var(--ti-sub);margin-top:4px;">
                   Tetapkan level dan halaman awal untuk santri ini.
                 </div>
               `
@@ -244,7 +244,7 @@ window.PosisiMengaji = {
 
     return `
       <form id="pm-form"
-        style="background:white;border:1px solid #e2e8f0;border-radius:14px;padding:16px;">
+        style="background:white;border:1px solid var(--ti-line);border-radius:14px;padding:16px;">
 
         <h3 style="font-size:16px;margin:0 0 14px;">
           ${student.position_id ? "Ubah Posisi Belajar" : "Tetapkan Posisi Awal"}
@@ -255,7 +255,7 @@ window.PosisiMengaji = {
         </label>
 
         <select id="pm-level" required
-          style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;margin-bottom:14px;">
+          style="width:100%;padding:12px;border:1px solid var(--ti-line);border-radius:9px;background:white;margin-bottom:14px;">
           <option value="">Pilih jilid atau level</option>
           ${this.levels.map(level => `
             <option value="${level.id}"
@@ -273,7 +273,7 @@ window.PosisiMengaji = {
         <input id="pm-page" type="number" min="1"
           max="${student.total_pages || 999}"
           value="${currentPage}" required
-          style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:14px;">
+          style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--ti-line);border-radius:9px;margin-bottom:14px;">
 
         <label style="display:block;font-size:13px;font-weight:700;margin-bottom:7px;">
           Catatan (opsional)
@@ -281,10 +281,10 @@ window.PosisiMengaji = {
 
         <textarea id="pm-note" rows="3" maxlength="500"
           placeholder="Contoh: Penempatan awal berdasarkan hasil tes membaca."
-          style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:16px;resize:vertical;"></textarea>
+          style="width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--ti-line);border-radius:9px;margin-bottom:16px;resize:vertical;"></textarea>
 
         <button id="pm-save" type="submit"
-          style="width:100%;padding:13px;border:0;border-radius:10px;background:#2563eb;color:white;font-weight:700;cursor:pointer;">
+          style="width:100%;padding:13px;border:0;border-radius:10px;background:var(--ti-blue);color:white;font-weight:700;cursor:pointer;">
           Simpan Posisi
         </button>
       </form>
@@ -439,9 +439,9 @@ window.PosisiMengaji = {
     container.innerHTML = `
       <section style="padding:20px;">
         <h3>Gagal Memuat Posisi Mengaji</h3>
-        <p style="color:#b91c1c;">${this.escapeHTML(message)}</p>
+        <p style="color:var(--ti-danger);">${this.escapeHTML(message)}</p>
         <button id="pm-retry"
-          style="padding:10px 16px;border:0;border-radius:8px;background:#2563eb;color:white;">
+          style="padding:10px 16px;border:0;border-radius:8px;background:var(--ti-blue);color:white;">
           Coba Lagi
         </button>
       </section>
@@ -453,11 +453,11 @@ window.PosisiMengaji = {
   },
 
   activeTabStyle() {
-    return "flex:1;padding:11px;border:1px solid #2563eb;border-radius:9px;background:#2563eb;color:white;font-weight:700;";
+    return "flex:1;padding:11px;border:1px solid var(--ti-blue);border-radius:var(--ti-radius-button);background:var(--ti-blue);color:white;font-weight:700;";
   },
 
   inactiveTabStyle() {
-    return "flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:#334155;font-weight:600;";
+    return "flex:1;padding:11px;border:1px solid var(--ti-line);border-radius:var(--ti-radius-button);background:var(--ti-surface);color:var(--ti-sub);font-weight:600;";
   },
 
   escapeHTML(value) {

@@ -118,7 +118,7 @@ window.Absensi = {
         max-width:760px;
         margin:0 auto;
         padding:8px 0 35px;
-        color:#1c2b43;
+        color:var(--ti-ink);
       }
 
       .ti-attendance-heading {
@@ -137,7 +137,7 @@ window.Absensi = {
 
       .ti-attendance-heading p {
         margin:6px 0 0;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:12px;
       }
 
@@ -147,8 +147,8 @@ window.Absensi = {
         display:grid;
         place-items:center;
         border-radius:15px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-attendance-card {
@@ -167,7 +167,7 @@ window.Absensi = {
       }
 
       .ti-attendance-muted {
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:11px;
         line-height:1.7;
       }
@@ -175,7 +175,7 @@ window.Absensi = {
       .ti-attendance-label {
         display:block;
         margin:0 0 7px;
-        color:#66758c;
+        color:var(--ti-sub);
         font-size:11px;
         font-weight:700;
       }
@@ -188,14 +188,14 @@ window.Absensi = {
         border:1px solid #dfe6ef;
         border-radius:11px;
         background:#fff;
-        color:#263650;
+        color:var(--ti-ink);
         font-family:inherit;
         font-size:12px;
         outline:none;
       }
 
       .ti-attendance-input:focus {
-        border-color:#246bfd;
+        border-color:var(--ti-blue);
         box-shadow:0 0 0 3px rgba(36,107,253,.08);
       }
 
@@ -211,18 +211,18 @@ window.Absensi = {
         width:100%;
         margin-top:9px;
         padding:13px;
-        border:1px solid #e8edf5;
+        border:1px solid var(--ti-line);
         border-radius:12px;
         background:#fff;
-        color:#263650;
+        color:var(--ti-ink);
         text-align:left;
         font-family:inherit;
         cursor:pointer;
       }
 
       .ti-attendance-schedule.active {
-        border-color:#246bfd;
-        background:#f3f7ff;
+        border-color:var(--ti-blue);
+        background:var(--ti-bg);
       }
 
       .ti-attendance-schedule strong {
@@ -233,7 +233,7 @@ window.Absensi = {
       .ti-attendance-schedule small {
         display:block;
         margin-top:5px;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:10px;
       }
 
@@ -247,7 +247,7 @@ window.Absensi = {
         padding:11px 15px;
         border:0;
         border-radius:11px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:#fff;
         font-family:inherit;
         font-size:12px;
@@ -263,13 +263,13 @@ window.Absensi = {
       .ti-attendance-button.secondary {
         margin-top:10px;
         border:1px solid #e3e9f2;
-        background:#f7f9fc;
-        color:#53627a;
+        background:var(--ti-surface-soft);
+        color:var(--ti-sub);
       }
 
       .ti-attendance-student {
         padding:13px 0;
-        border-bottom:1px solid #edf0f4;
+        border-bottom:1px solid var(--ti-line-soft);
       }
 
       .ti-attendance-student:last-child {
@@ -290,8 +290,8 @@ window.Absensi = {
         display:grid;
         place-items:center;
         border-radius:11px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
         font-size:12px;
         font-weight:800;
       }
@@ -334,9 +334,9 @@ window.Absensi = {
       }
 
       .ti-attendance-status.selected {
-        border-color:#246bfd;
-        background:#edf3ff;
-        color:#246bfd;
+        border-color:var(--ti-blue);
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-attendance-note {
@@ -352,7 +352,7 @@ window.Absensi = {
       }
 
       .ti-attendance-note:focus {
-        border-color:#246bfd;
+        border-color:var(--ti-blue);
       }
 
       .ti-attendance-empty {
@@ -394,7 +394,7 @@ window.Absensi = {
       }
 
       .ti-attendance-switch.on {
-        background:#246bfd;
+        background:var(--ti-blue);
       }
 
       .ti-attendance-switch.on::after {
@@ -405,8 +405,8 @@ window.Absensi = {
         display:inline-block;
         padding:5px 8px;
         border-radius:7px;
-        background:#edf3ff;
-        color:#246bfd;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
         font-size:10px;
         font-weight:800;
       }
@@ -417,7 +417,7 @@ window.Absensi = {
         justify-content:space-between;
         gap:10px;
         padding:12px 0;
-        border-bottom:1px solid #edf0f4;
+        border-bottom:1px solid var(--ti-line-soft);
       }
 
       .ti-attendance-history-row:last-child {
@@ -446,33 +446,33 @@ window.Absensi = {
         border:1px solid #e3e9f2;
         border-radius:10px;
         background:#fff;
-        color:#66758c;
+        color:var(--ti-sub);
         font-family:inherit;
         font-size:11px;
         font-weight:800;
         cursor:pointer;
       }
       .ti-attendance-tab.active {
-        border-color:#246bfd;
-        background:#edf3ff;
-        color:#246bfd;
+        border-color:var(--ti-blue);
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
       .ti-summary-overview {
         margin-bottom:12px;
         padding:14px;
         border-radius:13px;
-        background:#f3f7ff;
+        background:var(--ti-bg);
       }
       .ti-summary-overview strong {
         display:block;
-        color:#1d4ed8;
+        color:var(--ti-blue-dark);
         font-size:20px;
         font-weight:800;
       }
       .ti-summary-overview small {
         display:block;
         margin-top:4px;
-        color:#66758c;
+        color:var(--ti-sub);
         font-size:10px;
       }
       .ti-summary-table-wrap {
@@ -489,14 +489,14 @@ window.Absensi = {
       .ti-summary-table th {
         padding:10px 6px;
         background:#f6f8fb;
-        color:#718096;
+        color:var(--ti-muted);
         font-size:10px;
         font-weight:800;
         white-space:nowrap;
       }
       .ti-summary-table td {
         padding:11px 6px;
-        border-bottom:1px solid #edf0f4;
+        border-bottom:1px solid var(--ti-line-soft);
         color:#43516a;
         white-space:nowrap;
       }
@@ -506,10 +506,10 @@ window.Absensi = {
         padding-left:9px;
       }
       .ti-summary-table td:first-child strong {
-        color:#263650;
+        color:var(--ti-ink);
       }
       .ti-summary-percent {
-        color:#1d4ed8 !important;
+        color:var(--ti-blue-dark) !important;
         font-weight:800;
       }
 

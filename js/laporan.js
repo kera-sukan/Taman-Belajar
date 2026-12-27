@@ -2144,7 +2144,7 @@ async loadData() {
       .tl-report-page {
         width:100%;
         padding:8px 0 35px;
-        color:#26344b;
+        color:var(--ti-ink);
         font-family:inherit;
       }
 
@@ -2172,7 +2172,7 @@ async loadData() {
 
       .tl-report-toolbar p {
         margin:5px 0 0;
-        color:#8995a8;
+        color:var(--ti-muted);
         font-size:12px;
       }
 
@@ -2214,7 +2214,7 @@ async loadData() {
       }
 
       .tl-report-filter-field label {
-        color:#68778d;
+        color:var(--ti-sub);
         font-size:11px;
         font-weight:700;
       }
@@ -2225,10 +2225,10 @@ async loadData() {
         min-width:0;
         box-sizing:border-box;
         padding:10px;
-        border:1px solid #dfe5ed;
+        border:1px solid var(--ti-line);
         border-radius:9px;
         background:#fff;
-        color:#26344b;
+        color:var(--ti-ink);
         font:inherit;
         font-size:11px;
       }
@@ -2333,7 +2333,7 @@ async loadData() {
       }
 
       .tl-report-table tbody tr:nth-child(even) {
-        background:#f7f9fc;
+        background:var(--ti-surface-soft);
       }
 
       .tl-report-table tbody tr {
@@ -2352,7 +2352,7 @@ async loadData() {
         padding:3px 6px;
         border-radius:5px;
         background:#edf1f7;
-        color:#53627a;
+        color:var(--ti-sub);
         font-size:9px;
         font-weight:700;
         white-space:nowrap;
@@ -2379,8 +2379,8 @@ async loadData() {
       }
 
       .tl-report-status.libur {
-        background:#edf0f5;
-        color:#68778d;
+        background:var(--ti-line-soft);
+        color:var(--ti-sub);
       }
             .tl-report-empty,
       .tl-report-note,
@@ -2388,7 +2388,7 @@ async loadData() {
         padding:11px 12px;
         border-radius:8px;
         background:#f2f6fb;
-        color:#718097;
+        color:var(--ti-muted);
         font-size:10px;
         line-height:1.7;
       }
@@ -2448,7 +2448,7 @@ async loadData() {
       .tl-report-message {
         padding:25px;
         text-align:center;
-        color:#718097;
+        color:var(--ti-muted);
       }
 
       .tl-report-spinner {
@@ -2456,7 +2456,7 @@ async loadData() {
         width:25px;
         height:25px;
         border:3px solid #dce6f7;
-        border-top-color:#246bfd;
+        border-top-color:var(--ti-blue);
         border-radius:50%;
         animation:tl-report-spin .8s linear infinite;
       }
@@ -2470,7 +2470,7 @@ async loadData() {
         padding:10px 15px;
         border:0;
         border-radius:9px;
-        background:#246bfd;
+        background:var(--ti-blue);
         color:#fff;
       }
 

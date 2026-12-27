@@ -23,23 +23,23 @@
     const style = document.createElement("style");
     style.id = "ti-group-teacher-styles";
     style.textContent = `
-      .ti-group-teacher-box{margin:18px 0 4px;padding:16px;border:1px solid #e7edf6;border-radius:14px;background:#f8faff}
+      .ti-group-teacher-box{margin:18px 0 4px;padding:16px;border:1px solid #e7edf6;border-radius:14px;background:var(--ti-surface-soft)}
       .ti-group-teacher-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-      .ti-group-teacher-head strong{color:#24344d;font-size:12px;font-weight:800}
-      .ti-group-teacher-count{padding:5px 8px;border-radius:20px;background:#e9f0ff;color:#2463d8;font-size:10px;font-weight:800}
+      .ti-group-teacher-head strong{color:var(--ti-ink);font-size:12px;font-weight:800}
+      .ti-group-teacher-count{padding:5px 8px;border-radius:20px;background:#e9f0ff;color:var(--ti-blue);font-size:10px;font-weight:800}
       .ti-group-teacher-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
-      .ti-group-teacher-select{width:100%;min-height:43px;box-sizing:border-box;padding:9px 11px;border:1px solid #dce4f0;border-radius:10px;background:#fff;color:#263650;font:inherit;font-size:12px}
-      .ti-group-teacher-add{min-height:42px;padding:0 14px;border:0;border-radius:10px;background:#246bfd;color:#fff;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+      .ti-group-teacher-select{width:100%;min-height:43px;box-sizing:border-box;padding:9px 11px;border:1px solid var(--ti-line);border-radius:10px;background:#fff;color:var(--ti-ink);font:inherit;font-size:12px}
+      .ti-group-teacher-add{min-height:42px;padding:0 14px;border:0;border-radius:10px;background:var(--ti-blue);color:#fff;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
       .ti-group-teacher-add:disabled,.ti-group-teacher-end:disabled{opacity:.55;cursor:wait}
       .ti-group-teacher-list{display:grid;gap:8px}
       .ti-group-teacher-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #edf1f7;border-radius:11px;background:#fff}
-      .ti-group-teacher-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:#edf3ff;color:#2463d8;font-size:11px;font-weight:800}
+      .ti-group-teacher-avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:11px;background:var(--ti-blue-soft);color:var(--ti-blue);font-size:11px;font-weight:800}
       .ti-group-teacher-info{min-width:0;flex:1}
-      .ti-group-teacher-info strong{display:block;overflow-wrap:anywhere;color:#263650;font-size:11px}
-      .ti-group-teacher-info span{display:block;margin-top:3px;color:#8995a8;font-size:10px}
+      .ti-group-teacher-info strong{display:block;overflow-wrap:anywhere;color:var(--ti-ink);font-size:11px}
+      .ti-group-teacher-info span{display:block;margin-top:3px;color:var(--ti-muted);font-size:10px}
       .ti-group-teacher-end{min-height:32px;padding:0 9px;border:1px solid #f2d9d9;border-radius:8px;background:#fff7f7;color:#c04444;font:inherit;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
-      .ti-group-teacher-empty,.ti-group-teacher-note{color:#8995a8;font-size:10px;line-height:1.6}
-      .ti-group-teacher-empty{padding:12px;border:1px dashed #dce4f0;border-radius:10px;text-align:center;background:#fff}
+      .ti-group-teacher-empty,.ti-group-teacher-note{color:var(--ti-muted);font-size:10px;line-height:1.6}
+      .ti-group-teacher-empty{padding:12px;border:1px dashed var(--ti-line);border-radius:10px;text-align:center;background:#fff}
       .ti-group-teacher-note{margin:8px 0 0}
       @media(min-width:520px){.ti-group-teacher-form{grid-template-columns:minmax(0,1fr) auto}}
     `;

@@ -17,7 +17,7 @@ window.TesNotifikasi = {
       ">
         <h2 style="margin-bottom:6px;">Tes Notifikasi</h2>
 
-        <p style="color:#718096;font-size:13px;margin-bottom:24px;">
+        <p style="color:var(--ti-muted);font-size:13px;margin-bottom:24px;">
           Periksa apakah semua jenis popup sudah berjalan.
         </p>
 
@@ -25,31 +25,31 @@ window.TesNotifikasi = {
 
           <button onclick="TesNotifikasi.alert()" style="
             padding:15px;border:0;border-radius:13px;
-            background:#2563eb;color:white;font-weight:700;
+            background:var(--ti-blue);color:white;font-weight:700;
           ">
             Tes Popup Sukses
           </button>
 
           <button onclick="TesNotifikasi.confirm()" style="
             padding:15px;border:0;border-radius:13px;
-            background:#fff;border:1px solid #dbe3ef;
-            color:#263449;font-weight:700;
+            background:#fff;border:1px solid var(--ti-line);
+            color:var(--ti-ink);font-weight:700;
           ">
             Tes Konfirmasi
           </button>
 
           <button onclick="TesNotifikasi.toast()" style="
             padding:15px;border:0;border-radius:13px;
-            background:#fff;border:1px solid #dbe3ef;
-            color:#263449;font-weight:700;
+            background:#fff;border:1px solid var(--ti-line);
+            color:var(--ti-ink);font-weight:700;
           ">
             Tes Toast
           </button>
 
           <button onclick="TesNotifikasi.loading()" style="
             padding:15px;border:0;border-radius:13px;
-            background:#fff;border:1px solid #dbe3ef;
-            color:#263449;font-weight:700;
+            background:#fff;border:1px solid var(--ti-line);
+            color:var(--ti-ink);font-weight:700;
           ">
             Tes Loading
           </button>

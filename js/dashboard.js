@@ -195,7 +195,7 @@ window.Dashboard = {
         max-width:100%;
         box-sizing:border-box;
         padding-bottom:24px;
-        color:#1e293b;
+        color:var(--ti-ink);
       }
 
       .ti-dashboard-v2 * {
@@ -225,8 +225,8 @@ window.Dashboard = {
         display:flex;
         align-items:center;
         justify-content:center;
-        background:#eff6ff;
-        color:#2563eb;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-dashboard-v2 .ti-brand-mark svg {
@@ -248,7 +248,7 @@ window.Dashboard = {
         display:block;
         margin-top:3px;
         font-size:12px;
-        color:#64748b;
+        color:var(--ti-sub);
       }
 
       .ti-dashboard-v2 .ti-top-actions {
@@ -261,10 +261,10 @@ window.Dashboard = {
         position:relative;
         width:38px;
         height:38px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:12px;
         background:#fff;
-        color:#475569;
+        color:var(--ti-sub);
         display:flex;
         align-items:center;
         justify-content:center;
@@ -283,9 +283,9 @@ window.Dashboard = {
         overflow:hidden;
         padding:19px;
         margin-bottom:18px;
-        border:1px solid #dbeafe;
+        border:1px solid var(--ti-blue-soft);
         border-radius:20px;
-        background:linear-gradient(120deg,#eff6ff,#f8fafc);
+        background:linear-gradient(120deg,var(--ti-blue-soft),var(--ti-surface-soft));
       }
 
       .ti-dashboard-v2 .ti-hero-avatar {
@@ -320,7 +320,7 @@ window.Dashboard = {
 
       .ti-dashboard-v2 .ti-hero-meta {
         margin:4px 0 9px;
-        color:#64748b;
+        color:var(--ti-sub);
         font-size:12px;
         line-height:1.5;
       }
@@ -332,8 +332,8 @@ window.Dashboard = {
         padding:7px 11px;
         border:0;
         border-radius:30px;
-        background:#dbeafe;
-        color:#1d4ed8;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue-dark);
         font-size:12px;
         font-weight:650;
       }
@@ -369,7 +369,7 @@ window.Dashboard = {
         align-items:flex-start;
         justify-content:center;
         gap:7px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:17px;
         background:#fff;
         box-shadow:0 2px 7px rgba(15,23,42,.035);
@@ -391,23 +391,23 @@ window.Dashboard = {
       }
 
       .ti-dashboard-v2 .ti-stat-icon-v2.blue {
-        background:#eff6ff;
-        color:#2563eb;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-dashboard-v2 .ti-stat-icon-v2.green {
         background:#ecfdf5;
-        color:#059669;
+        color:var(--ti-success);
       }
 
       .ti-dashboard-v2 .ti-stat-icon-v2.orange {
         background:#fff7ed;
-        color:#ea580c;
+        color:var(--ti-orange);
       }
 
       .ti-dashboard-v2 .ti-stat-icon-v2.purple {
         background:#f5f3ff;
-        color:#7c3aed;
+        color:var(--ti-purple);
       }
 
       .ti-dashboard-v2 .ti-stat-card-v2 strong {
@@ -420,7 +420,7 @@ window.Dashboard = {
       .ti-dashboard-v2 .ti-stat-card-v2 small {
         font-size:12px;
         line-height:1.4;
-        color:#64748b;
+        color:var(--ti-sub);
         font-weight:550;
       }
 
@@ -428,7 +428,7 @@ window.Dashboard = {
         min-width:0;
         margin-bottom:16px;
         padding:17px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:18px;
         background:#fff;
         box-shadow:0 2px 8px rgba(15,23,42,.035);
@@ -454,7 +454,7 @@ window.Dashboard = {
         font-size:15px;
         line-height:1.4;
         font-weight:750;
-        color:#1e293b;
+        color:var(--ti-ink);
       }
 
       .ti-dashboard-v2 .ti-sec-badge {
@@ -474,13 +474,13 @@ window.Dashboard = {
 
       .ti-dashboard-v2 .ti-sec-badge.blue,
       .ti-dashboard-v2 .ti-sec-badge.indigo {
-        background:#eff6ff;
-        color:#2563eb;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-dashboard-v2 .ti-sec-badge.orange {
         background:#fff7ed;
-        color:#ea580c;
+        color:var(--ti-orange);
       }
 
       .ti-dashboard-v2 .ti-sec-badge.sky {
@@ -495,7 +495,7 @@ window.Dashboard = {
         padding:5px 0;
         border:0;
         background:transparent;
-        color:#2563eb;
+        color:var(--ti-blue);
         font-size:12px;
         font-weight:650;
         white-space:nowrap;
@@ -510,8 +510,8 @@ window.Dashboard = {
       .ti-dashboard-v2 .ti-filter-pill {
         padding:6px 9px;
         border-radius:30px;
-        background:#f1f5f9;
-        color:#64748b;
+        background:var(--ti-line-soft);
+        color:var(--ti-sub);
         font-size:11px;
         white-space:nowrap;
       }
@@ -542,10 +542,10 @@ window.Dashboard = {
         align-items:center;
         justify-content:center;
         gap:8px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:14px;
         background:#fff;
-        color:#334155;
+        color:var(--ti-sub);
       }
 
       .ti-dashboard-v2 .ti-quick-icon-circle {
@@ -571,18 +571,18 @@ window.Dashboard = {
       }
 
       .ti-dashboard-v2 .tint-blue .ti-quick-icon-circle {
-        background:#eff6ff;
-        color:#2563eb;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
       }
 
       .ti-dashboard-v2 .tint-green .ti-quick-icon-circle {
         background:#ecfdf5;
-        color:#059669;
+        color:var(--ti-success);
       }
 
       .ti-dashboard-v2 .tint-purple .ti-quick-icon-circle {
         background:#f5f3ff;
-        color:#7c3aed;
+        color:var(--ti-purple);
       }
 
       .ti-dashboard-v2 .tint-sky .ti-quick-icon-circle {
@@ -596,10 +596,10 @@ window.Dashboard = {
         gap:11px;
         padding:13px;
         margin-bottom:9px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:14px;
-        background:#f8fafc;
-        color:#334155;
+        background:var(--ti-surface-soft);
+        color:var(--ti-sub);
         font-size:13px;
         line-height:1.6;
       }
@@ -612,8 +612,8 @@ window.Dashboard = {
         align-items:center;
         justify-content:center;
         border-radius:9px;
-        background:#dbeafe;
-        color:#1d4ed8;
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue-dark);
         font-weight:750;
       }
 
@@ -626,20 +626,20 @@ window.Dashboard = {
 
       .ti-dashboard-v2 .ti-announce-text strong {
         font-size:13px;
-        color:#1e293b;
+        color:var(--ti-ink);
       }
 
       .ti-dashboard-v2 .ti-announce-text span {
-        color:#64748b;
+        color:var(--ti-sub);
         overflow-wrap:anywhere;
       }
 
       .ti-dashboard-v2 .ti-empty-state {
         margin:0;
         padding:15px 12px;
-        border:1px dashed #cbd5e1;
+        border:1px dashed var(--ti-line);
         border-radius:13px;
-        color:#94a3b8;
+        color:var(--ti-muted);
         font-size:12px;
         line-height:1.6;
         text-align:center;
@@ -651,7 +651,7 @@ window.Dashboard = {
         gap:10px;
         min-width:0;
         padding:12px 0;
-        border-bottom:1px solid #f1f5f9;
+        border-bottom:1px solid var(--ti-line-soft);
       }
 
       .ti-dashboard-v2 .ti-timeline-item:last-child {
@@ -667,7 +667,7 @@ window.Dashboard = {
         justify-content:center;
         border-radius:11px;
         background:#f5f3ff;
-        color:#7c3aed;
+        color:var(--ti-purple);
       }
 
       .ti-dashboard-v2 .ti-timeline-icon svg {
@@ -685,18 +685,18 @@ window.Dashboard = {
 
       .ti-dashboard-v2 .ti-timeline-content b {
         font-size:12px;
-        color:#334155;
+        color:var(--ti-sub);
       }
 
       .ti-dashboard-v2 .ti-timeline-content small {
         font-size:11px;
-        color:#94a3b8;
+        color:var(--ti-muted);
         overflow-wrap:anywhere;
       }
 
       .ti-dashboard-v2 .ti-timeline-date {
         font-size:10px;
-        color:#94a3b8;
+        color:var(--ti-muted);
         white-space:nowrap;
       }
 
@@ -710,7 +710,7 @@ window.Dashboard = {
         min-width:0;
         overflow:hidden;
         padding:9px;
-        border:1px solid #e2e8f0;
+        border:1px solid var(--ti-line);
         border-radius:14px;
         background:#fff;
       }
@@ -721,14 +721,14 @@ window.Dashboard = {
         overflow:hidden;
         margin-bottom:9px;
         border-radius:10px;
-        background:#f1f5f9;
+        background:var(--ti-line-soft);
       }
 
       .ti-dashboard-v2 .ti-gallery-card b {
         display:block;
         font-size:12px;
         line-height:1.5;
-        color:#334155;
+        color:var(--ti-sub);
       }
 
       .ti-dashboard-v2 .ti-gallery-card small {
@@ -736,7 +736,7 @@ window.Dashboard = {
         align-items:center;
         gap:4px;
         margin-top:6px;
-        color:#94a3b8;
+        color:var(--ti-muted);
         font-size:10px;
       }
 
@@ -747,7 +747,7 @@ window.Dashboard = {
 
       .ti-dashboard-v2 .ti-gallery-card p {
         margin:7px 0 0;
-        color:#64748b;
+        color:var(--ti-sub);
         font-size:11px;
         line-height:1.5;
       }
@@ -755,7 +755,7 @@ window.Dashboard = {
       .ti-dashboard-v2 .ti-dashboard-footer {
         padding:15px 5px 5px;
         text-align:center;
-        color:#94a3b8;
+        color:var(--ti-muted);
         font-size:11px;
       }
 
@@ -770,7 +770,7 @@ window.Dashboard = {
       }
 
       .ti-dashboard-v2 .ti-stat-clickable:focus-visible {
-        outline:2px solid #2563eb;
+        outline:2px solid var(--ti-blue);
         outline-offset:3px;
       }
 
@@ -1454,8 +1454,8 @@ window.Dashboard = {
             align-items:center;
             justify-content:center;
             border-radius:11px;
-            background:#eff6ff;
-            color:#2563eb;
+            background:var(--ti-blue-soft);
+            color:var(--ti-blue);
           ">
             <i data-lucide="calendar-days"></i>
           </span>
@@ -1464,7 +1464,7 @@ window.Dashboard = {
             font-size:15px;
             font-weight:750;
             line-height:1.4;
-            color:#1e293b;
+            color:var(--ti-ink);
           ">Agenda Akademik</strong>
         </div>
 
@@ -1480,9 +1480,9 @@ window.Dashboard = {
             return `
               <div style="
                 padding:14px;
-                border:1px solid #e2e8f0;
+                border:1px solid var(--ti-line);
                 border-radius:14px;
-                background:#f8fafc;
+                background:var(--ti-surface-soft);
               ">
                 <div style="
                   display:flex;
@@ -1494,13 +1494,13 @@ window.Dashboard = {
                   <span style="
                     padding:5px 9px;
                     border-radius:30px;
-                    background:#dbeafe;
-                    color:#1d4ed8;
+                    background:var(--ti-blue-soft);
+                    color:var(--ti-blue-dark);
                     font-size:11px;
                     font-weight:700;
                   ">${this.escapeHTML(categoryLabel(item.category))}</span>
 
-                  <span style="color:#64748b;font-size:11px;">
+                  <span style="color:var(--ti-sub);font-size:11px;">
                     ${start}${end ? " – " + end : ""}
                   </span>
                 </div>
@@ -1508,13 +1508,13 @@ window.Dashboard = {
                 <strong style="
                   display:block;
                   margin-top:10px;
-                  color:#1e293b;
+                  color:var(--ti-ink);
                   font-size:14px;
                   line-height:1.5;
                 ">${this.escapeHTML(item.title || "Agenda Akademik")}</strong>
 
                 ${item.location ? `
-                  <div style="margin-top:7px;color:#64748b;font-size:12px;">
+                  <div style="margin-top:7px;color:var(--ti-sub);font-size:12px;">
                     <i data-lucide="map-pin" style="
                       width:14px;height:14px;vertical-align:middle;
                     "></i>
@@ -1525,7 +1525,7 @@ window.Dashboard = {
                 ${item.description ? `
                   <p style="
                     margin:8px 0 0;
-                    color:#64748b;
+                    color:var(--ti-sub);
                     font-size:12px;
                     line-height:1.6;
                     white-space:pre-wrap;
@@ -1540,9 +1540,9 @@ window.Dashboard = {
         <div style="
           margin-top:17px;
           padding:13px;
-          border:1px dashed #cbd5e1;
+          border:1px dashed var(--ti-line);
           border-radius:13px;
-          color:#94a3b8;
+          color:var(--ti-muted);
           font-size:12px;
           text-align:center;
         ">Belum ada agenda akademik mendatang.</div>

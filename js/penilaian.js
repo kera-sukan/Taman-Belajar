@@ -424,7 +424,7 @@ window.Penilaian = {
              style="width:28px;height:28px;">
           </i>
 
-          <p style="color:#8491a7;font-size:13px;">
+          <p style="color:var(--ti-muted);font-size:13px;">
             Memuat data santri...
           </p>
 
@@ -504,7 +504,7 @@ window.Penilaian = {
               padding:12px 18px;
               border:0;
               border-radius:10px;
-              background:#246bfd;
+              background:var(--ti-blue);
               color:white;
               font-weight:700;
               cursor:pointer;
@@ -557,14 +557,14 @@ window.Penilaian = {
             margin:0;
             font-size:23px;
             font-weight:800;
-            color:#1c2b43;
+            color:var(--ti-ink);
           ">
             Penilaian ${this.escapeHTML(this.materialName)}
           </h2>
 
           <p style="
             margin-top:6px;
-            color:#8793a5;
+            color:var(--ti-muted);
             font-size:12px;
           ">
             Catat perkembangan belajar dan hasil bacaan santri.
@@ -581,11 +581,11 @@ window.Penilaian = {
 
           <div style="
             padding:15px;
-            border:1px solid #e8edf5;
+            border:1px solid var(--ti-line);
             border-radius:13px;
             background:white;
           ">
-            <div style="color:#8491a7;font-size:11px;">
+            <div style="color:var(--ti-muted);font-size:11px;">
               Total Santri
             </div>
 
@@ -593,7 +593,7 @@ window.Penilaian = {
               display:block;
               margin-top:5px;
               font-size:22px;
-              color:#263650;
+              color:var(--ti-ink);
             ">
               ${this.students.length}
             </strong>
@@ -601,11 +601,11 @@ window.Penilaian = {
 
           <div style="
             padding:15px;
-            border:1px solid #e8edf5;
+            border:1px solid var(--ti-line);
             border-radius:13px;
             background:white;
           ">
-            <div style="color:#8491a7;font-size:11px;">
+            <div style="color:var(--ti-muted);font-size:11px;">
               Siap Dinilai
             </div>
 
@@ -613,7 +613,7 @@ window.Penilaian = {
               display:block;
               margin-top:5px;
               font-size:22px;
-              color:#246bfd;
+              color:var(--ti-blue);
             ">
               ${activeCount}
             </strong>
@@ -627,7 +627,7 @@ window.Penilaian = {
             style="
               display:block;
               margin-bottom:9px;
-              color:#53627a;
+              color:var(--ti-sub);
               font-size:12px;
               font-weight:700;
             ">
@@ -641,10 +641,10 @@ window.Penilaian = {
               min-height:48px;
               box-sizing:border-box;
               padding:12px;
-              border:1px solid #dfe5ed;
+              border:1px solid var(--ti-line);
               border-radius:11px;
               background:white;
-              color:#263650;
+              color:var(--ti-ink);
               font-family:inherit;
               font-size:13px;
             ">
@@ -736,7 +736,7 @@ window.Penilaian = {
         ">
 
         <strong style="
-          color:#53627a;
+          color:var(--ti-sub);
           font-size:12px;
           font-weight:700;
         ">
@@ -826,10 +826,10 @@ window.Penilaian = {
       workspace.innerHTML = `
         <div style="
           padding:25px 15px;
-          border:1px dashed #dfe5ed;
+          border:1px dashed var(--ti-line);
           border-radius:13px;
           text-align:center;
-          color:#8995a8;
+          color:var(--ti-muted);
           font-size:12px;
         ">
           Pilih santri untuk melihat posisi belajar
@@ -865,7 +865,7 @@ window.Penilaian = {
     workspace.innerHTML = `
       <section style="
         padding:17px;
-        border:1px solid #e8edf5;
+        border:1px solid var(--ti-line);
         border-radius:15px;
         background:white;
       ">
@@ -881,7 +881,7 @@ window.Penilaian = {
 
             <h3 style="
               margin:0;
-              color:#263650;
+              color:var(--ti-ink);
               font-size:15px;
               font-weight:800;
               overflow-wrap:anywhere;
@@ -891,7 +891,7 @@ window.Penilaian = {
 
             <p style="
               margin:5px 0 0;
-              color:#8491a7;
+              color:var(--ti-muted);
               font-size:11px;
             ">
               ${this.escapeHTML(student.student_number || "-")}
@@ -925,14 +925,14 @@ window.Penilaian = {
             border-radius:10px;
             background:#f6f8fc;
           ">
-            <div style="color:#8995a8;font-size:10px;">
+            <div style="color:var(--ti-muted);font-size:10px;">
               Jilid / Tingkat
             </div>
 
             <strong style="
               display:block;
               margin-top:5px;
-              color:#263650;
+              color:var(--ti-ink);
               font-size:13px;
             ">
               ${this.escapeHTML(student.level_name || "-")}
@@ -944,14 +944,14 @@ window.Penilaian = {
             border-radius:10px;
             background:#f6f8fc;
           ">
-            <div style="color:#8995a8;font-size:10px;">
+            <div style="color:var(--ti-muted);font-size:10px;">
               Halaman
             </div>
 
             <strong style="
               display:block;
               margin-top:5px;
-              color:#263650;
+              color:var(--ti-ink);
               font-size:13px;
             ">
               ${student.current_page
@@ -971,14 +971,14 @@ window.Penilaian = {
         <h3 style="
           margin:0 0 12px;
           font-size:15px;
-          color:#263650;
+          color:var(--ti-ink);
         ">
           Riwayat Penilaian
         </h3>
 
         <div id="assessment-history">
           <p style="
-            color:#8995a8;
+            color:var(--ti-muted);
             font-size:12px;
           ">
             Memuat riwayat...
@@ -1039,14 +1039,14 @@ window.Penilaian = {
           gap:15px;
           margin-top:20px;
           padding-top:18px;
-          border-top:1px solid #edf0f4;
+          border-top:1px solid var(--ti-line-soft);
         ">
 
         <div>
 
           <h4 style="
             margin:0 0 10px;
-            color:#263650;
+            color:var(--ti-ink);
             font-size:13px;
           ">
             Hasil Penilaian
@@ -1072,7 +1072,7 @@ window.Penilaian = {
             style="
               display:block;
               margin-bottom:8px;
-              color:#53627a;
+              color:var(--ti-sub);
               font-size:11px;
               font-weight:700;
             ">
@@ -1090,7 +1090,7 @@ window.Penilaian = {
               min-height:45px;
               box-sizing:border-box;
               padding:11px;
-              border:1px solid #dfe5ed;
+              border:1px solid var(--ti-line);
               border-radius:10px;
               background:white;
               font-family:inherit;
@@ -1105,7 +1105,7 @@ window.Penilaian = {
             style="
               display:block;
               margin-bottom:8px;
-              color:#53627a;
+              color:var(--ti-sub);
               font-size:11px;
               font-weight:700;
             ">
@@ -1121,7 +1121,7 @@ window.Penilaian = {
               width:100%;
               box-sizing:border-box;
               padding:11px;
-              border:1px solid #dfe5ed;
+              border:1px solid var(--ti-line);
               border-radius:10px;
               font-family:inherit;
               font-size:12px;
@@ -1143,7 +1143,7 @@ window.Penilaian = {
             padding:12px;
             border:0;
             border-radius:11px;
-            background:#246bfd;
+            background:var(--ti-blue);
             color:white;
             font-family:inherit;
             font-size:12px;
@@ -1425,7 +1425,7 @@ window.Penilaian = {
     if (!container) return;
 
     container.innerHTML = `
-      <p style="color:#8995a8;font-size:12px;">
+      <p style="color:var(--ti-muted);font-size:12px;">
         Memuat riwayat...
       </p>
     `;
@@ -1500,7 +1500,7 @@ window.Penilaian = {
 
     if (stars < 1 || stars > 4) {
       return `
-        <span style="color:#8995a8;font-size:12px;">-</span>
+        <span style="color:var(--ti-muted);font-size:12px;">-</span>
       `;
     }
 
@@ -1534,10 +1534,10 @@ window.Penilaian = {
       container.innerHTML = `
         <div style="
           padding:20px;
-          border:1px dashed #dfe5ed;
+          border:1px dashed var(--ti-line);
           border-radius:12px;
           text-align:center;
-          color:#8995a8;
+          color:var(--ti-muted);
           font-size:11px;
         ">
           Belum ada riwayat penilaian untuk santri ini.
@@ -1561,7 +1561,7 @@ window.Penilaian = {
           return `
             <article style="
               padding:14px;
-              border:1px solid #e8edf5;
+              border:1px solid var(--ti-line);
               border-radius:12px;
               background:white;
             ">
@@ -1574,14 +1574,14 @@ window.Penilaian = {
               ">
 
                 <strong style="
-                  color:#263650;
+                  color:var(--ti-ink);
                   font-size:12px;
                 ">
                   Halaman ${item.page_number}
                 </strong>
 
                 <span style="
-                  color:#8995a8;
+                  color:var(--ti-muted);
                   font-size:10px;
                 ">
                   ${this.formatDate(item.session_date)}
@@ -1602,7 +1602,7 @@ window.Penilaian = {
                   justify-content:space-between;
                   gap:10px;
                 ">
-                  <span style="font-size:11px;color:#53627a;">
+                  <span style="font-size:11px;color:var(--ti-sub);">
                     Kelancaran
                   </span>
 
@@ -1615,7 +1615,7 @@ window.Penilaian = {
                   justify-content:space-between;
                   gap:10px;
                 ">
-                  <span style="font-size:11px;color:#53627a;">
+                  <span style="font-size:11px;color:var(--ti-sub);">
                     Makhraj
                   </span>
 
@@ -1628,7 +1628,7 @@ window.Penilaian = {
                   justify-content:space-between;
                   gap:10px;
                 ">
-                  <span style="font-size:11px;color:#53627a;">
+                  <span style="font-size:11px;color:var(--ti-sub);">
                     Tajwid
                   </span>
 
@@ -1640,7 +1640,7 @@ window.Penilaian = {
               ${item.general_notes ? `
                 <div style="
                   margin-top:10px;
-                  color:#53627a;
+                  color:var(--ti-sub);
                   font-size:11px;
                   line-height:1.6;
                 ">

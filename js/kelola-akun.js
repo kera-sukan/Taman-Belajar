@@ -123,7 +123,7 @@ window.KelolaAkun = {
 
         <div style="margin-bottom:20px;">
           <button id="ka-back"
-            style="border:0;background:none;color:#2563eb;
+            style="border:0;background:none;color:var(--ti-blue);
             padding:8px 0;font-size:14px;font-weight:700;
             cursor:pointer;">
             ← Kembali
@@ -133,7 +133,7 @@ window.KelolaAkun = {
             Kelola Akun
           </h2>
 
-          <p style="margin:0;color:#64748b;font-size:13px;">
+          <p style="margin:0;color:var(--ti-sub);font-size:13px;">
             Kelola akun Guru dan Wali santri.
           </p>
         </div>
@@ -146,7 +146,7 @@ window.KelolaAkun = {
 
         <!-- FORM TAMBAH AKUN -->
 
-        <div style="background:white;border:1px solid #e5eaf2;
+        <div style="background:white;border:1px solid var(--ti-line);
           border-radius:16px;padding:18px;margin-bottom:20px;">
 
           <h3 style="font-size:16px;margin:0 0 15px;">
@@ -161,7 +161,7 @@ window.KelolaAkun = {
             </label>
 
             <select id="ka-role" required
-              style="width:100%;padding:12px;border:1px solid #dbe2ea;
+              style="width:100%;padding:12px;border:1px solid var(--ti-line);
               border-radius:10px;margin-bottom:14px;background:white;">
               <option value="guru">Guru</option>
               <option value="wali">Wali Santri</option>
@@ -175,7 +175,7 @@ window.KelolaAkun = {
             <input id="ka-name" type="text" required
               maxlength="100" placeholder="Masukkan nama lengkap"
               style="width:100%;box-sizing:border-box;padding:12px;
-              border:1px solid #dbe2ea;border-radius:10px;
+              border:1px solid var(--ti-line);border-radius:10px;
               margin-bottom:14px;">
 
             <label style="display:block;font-size:13px;
@@ -189,10 +189,10 @@ window.KelolaAkun = {
               placeholder="username"
               autocomplete="off"
               style="width:100%;box-sizing:border-box;padding:12px;
-              border:1px solid #dbe2ea;border-radius:10px;
+              border:1px solid var(--ti-line);border-radius:10px;
               margin-bottom:6px;">
 
-            <p style="font-size:11px;color:#94a3b8;margin:0 0 14px;">
+            <p style="font-size:11px;color:var(--ti-muted);margin:0 0 14px;">
               Bisa diedit. Gunakan huruf, angka, titik, garis bawah,
               atau tanda hubung.
             </p>
@@ -207,16 +207,16 @@ window.KelolaAkun = {
               pattern="[0-9]{6}" placeholder="6 digit PIN"
               autocomplete="new-password"
               style="width:100%;box-sizing:border-box;padding:12px;
-              border:1px solid #dbe2ea;border-radius:10px;
+              border:1px solid var(--ti-line);border-radius:10px;
               margin-bottom:8px;">
 
-            <p style="font-size:11px;color:#94a3b8;margin:0 0 17px;">
+            <p style="font-size:11px;color:var(--ti-muted);margin:0 0 17px;">
               PIN digunakan untuk login dan tidak dapat dilihat kembali.
             </p>
 
             <button id="ka-submit" type="submit"
               style="width:100%;padding:13px;border:0;
-              border-radius:11px;background:#2563eb;color:white;
+              border-radius:11px;background:var(--ti-blue);color:white;
               font-weight:700;font-size:14px;cursor:pointer;">
               Buat Akun
             </button>
@@ -226,7 +226,7 @@ window.KelolaAkun = {
 
         <!-- DAFTAR AKUN -->
 
-        <div style="background:white;border:1px solid #e5eaf2;
+        <div style="background:white;border:1px solid var(--ti-line);
           border-radius:16px;padding:18px;">
 
           <div style="display:flex;justify-content:space-between;
@@ -237,7 +237,7 @@ window.KelolaAkun = {
             </h3>
 
             <button id="ka-refresh"
-              style="border:0;background:#eff6ff;color:#2563eb;
+              style="border:0;background:var(--ti-blue-soft);color:var(--ti-blue);
               padding:8px 12px;border-radius:9px;
               font-size:12px;font-weight:700;cursor:pointer;">
               Muat Ulang
@@ -248,11 +248,11 @@ window.KelolaAkun = {
           <input id="ka-search" type="search"
             placeholder="Cari nama atau username..."
             style="width:100%;box-sizing:border-box;padding:11px;
-            border:1px solid #dbe2ea;border-radius:10px;
+            border:1px solid var(--ti-line);border-radius:10px;
             margin-bottom:14px;">
 
           <div id="ka-list">
-            <p style="text-align:center;color:#94a3b8;font-size:13px;">
+            <p style="text-align:center;color:var(--ti-muted);font-size:13px;">
               Memuat daftar akun...
             </p>
           </div>
@@ -391,7 +391,7 @@ window.KelolaAkun = {
     if (!list) return;
 
     list.innerHTML = `
-      <p style="text-align:center;color:#94a3b8;font-size:13px;">
+      <p style="text-align:center;color:var(--ti-muted);font-size:13px;">
         Memuat data...
       </p>
     `;
@@ -412,7 +412,7 @@ window.KelolaAkun = {
       console.error("Gagal memuat akun:", error);
 
       list.innerHTML = `
-        <p style="color:#b91c1c;font-size:13px;">
+        <p style="color:var(--ti-danger);font-size:13px;">
           Gagal memuat daftar akun: ${this.escapeHTML(error.message)}
         </p>
       `;
@@ -429,7 +429,7 @@ window.KelolaAkun = {
 
     if (!accounts.length) {
       list.innerHTML = `
-        <p style="text-align:center;color:#94a3b8;
+        <p style="text-align:center;color:var(--ti-muted);
           font-size:13px;padding:20px 0;">
           Belum ada akun Guru atau Wali.
         </p>
@@ -456,18 +456,18 @@ window.KelolaAkun = {
           : "#a16207";
 
       return `
-        <div style="padding:14px 0;border-bottom:1px solid #edf0f5;">
+        <div style="padding:14px 0;border-bottom:1px solid var(--ti-line-soft);">
 
           <div style="display:flex;justify-content:space-between;
             align-items:flex-start;gap:10px;">
 
             <div style="min-width:0;">
               <div style="font-size:14px;font-weight:700;
-                color:#1e293b;overflow-wrap:anywhere;">
+                color:var(--ti-ink);overflow-wrap:anywhere;">
                 ${name}
               </div>
 
-              <div style="font-size:12px;color:#64748b;margin-top:4px;">
+              <div style="font-size:12px;color:var(--ti-sub);margin-top:4px;">
                 ${role} · @${username}
               </div>
             </div>
@@ -483,8 +483,8 @@ window.KelolaAkun = {
             data-reset-id="${this.escapeHTML(account.id)}"
             data-name="${name}"
             style="margin-top:10px;padding:8px 11px;
-            border:1px solid #dbe2ea;border-radius:8px;
-            background:white;color:#475569;font-size:11px;
+            border:1px solid var(--ti-line);border-radius:8px;
+            background:white;color:var(--ti-sub);font-size:11px;
             font-weight:700;cursor:pointer;">
             Atur Ulang PIN
           </button>

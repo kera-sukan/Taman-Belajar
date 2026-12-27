@@ -7,7 +7,7 @@
 
 .ti-group-page {
   padding: 8px 0 30px;
-  color: #1c2b43;
+  color: var(--ti-ink);
 }
 
 /* ===================================
@@ -30,14 +30,14 @@
 
 .ti-group-heading p {
   margin: 6px 0 0;
-  color: #8995a8;
+  color: var(--ti-muted);
   font-size: 12px;
 }
 
 .ti-group-total {
   padding: 8px 11px;
-  background: #edf3ff;
-  color: #246bfd;
+  background: var(--ti-blue-soft);
+  color: var(--ti-blue);
   border-radius: 9px;
   font-size: 10px;
   font-weight: 800;
@@ -58,16 +58,16 @@
 .ti-group-card {
   padding: 15px;
   text-align: left;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--ti-line);
   border-radius: 15px;
   background: white;
-  color: #263650;
+  color: var(--ti-ink);
   cursor: pointer;
 }
 
 .ti-group-card.active {
-  border-color: #246bfd;
-  background: #f4f7ff;
+  border-color: var(--ti-blue);
+  background: var(--ti-surface-soft);
 }
 
 .ti-group-card-icon {
@@ -76,8 +76,8 @@
   display: grid;
   place-items: center;
   border-radius: 11px;
-  background: #edf3ff;
-  color: #246bfd;
+  background: var(--ti-blue-soft);
+  color: var(--ti-blue);
   margin-bottom: 12px;
 }
 
@@ -89,7 +89,7 @@
 
 .ti-group-card-count {
   margin-top: 5px;
-  color: #8995a8;
+  color: var(--ti-muted);
   font-size: 10px;
 }
 
@@ -99,7 +99,7 @@
 
 .ti-group-section {
   padding: 18px;
-  border: 1px solid #e8edf5;
+  border: 1px solid var(--ti-line);
   border-radius: 17px;
   background: white;
 }
@@ -120,7 +120,7 @@
 
 .ti-group-section-heading p {
   margin: 5px 0 0;
-  color: #8995a8;
+  color: var(--ti-muted);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -128,8 +128,8 @@
 .ti-group-count {
   padding: 6px 9px;
   border-radius: 8px;
-  background: #f0f4fa;
-  color: #64738a;
+  background: var(--ti-line-soft);
+  color: var(--ti-sub);
   font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
@@ -142,7 +142,7 @@
 .ti-group-add {
   padding: 15px;
   border-radius: 13px;
-  background: #f7f9fc;
+  background: var(--ti-surface-soft);
 }
 
 .ti-group-add label {
@@ -156,10 +156,10 @@
   width: 100%;
   min-height: 45px;
   padding: 10px 12px;
-  border: 1px solid #dfe5ed;
+  border: 1px solid var(--ti-line);
   border-radius: 10px;
   background: white;
-  color: #263650;
+  color: var(--ti-ink);
   font-family: inherit;
   font-size: 12px;
   box-sizing: border-box;
@@ -175,7 +175,7 @@
   gap: 8px;
   border: 0;
   border-radius: 10px;
-  background: #246bfd;
+  background: var(--ti-blue);
   color: white;
   font-family: inherit;
   font-size: 11px;
@@ -190,7 +190,7 @@
 
 .ti-group-help {
   margin: 9px 0 0;
-  color: #929daf;
+  color: var(--ti-muted);
   font-size: 10px;
   line-height: 1.6;
 }
@@ -210,7 +210,7 @@
   align-items: center;
   gap: 11px;
   padding: 12px 0;
-  border-bottom: 1px solid #edf0f4;
+  border-bottom: 1px solid var(--ti-line-soft);
 }
 
 .ti-group-member:last-child {
@@ -224,8 +224,8 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: #edf3ff;
-  color: #246bfd;
+  background: var(--ti-blue-soft);
+  color: var(--ti-blue);
   font-size: 12px;
   font-weight: 800;
 }
@@ -244,7 +244,7 @@
 }
 
 .ti-group-member-info span {
-  color: #929daf;
+  color: var(--ti-muted);
   font-size: 10px;
 }
 
@@ -256,8 +256,8 @@
   place-items: center;
   border: 0;
   border-radius: 10px;
-  background: #fff1f1;
-  color: #d94b52;
+  background: var(--ti-danger-soft);
+  color: var(--ti-danger);
   cursor: pointer;
 }
 
@@ -271,7 +271,7 @@
   align-items: center;
   gap: 9px;
   padding: 28px 15px;
-  color: #929daf;
+  color: var(--ti-muted);
   text-align: center;
   font-size: 11px;
 }
@@ -279,11 +279,11 @@
 .ti-group-empty i {
   width: 30px;
   height: 30px;
-  color: #aab6c8;
+  color: var(--ti-muted);
 }
 
 .ti-group-empty strong {
-  color: #53627a;
+  color: var(--ti-sub);
   font-size: 12px;
 }
 

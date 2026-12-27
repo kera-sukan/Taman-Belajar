@@ -231,8 +231,8 @@ window.KalenderAkademik = {
         <div style="
           margin-top:20px;
           padding:16px;
-          background:#fee2e2;
-          color:#991b1b;
+          background:var(--ti-danger-soft);
+          color:var(--ti-danger);
           border-radius:14px;
         ">
           ${this.escapeHTML(message)}
@@ -246,7 +246,7 @@ window.KalenderAkademik = {
             padding:13px 22px;
             border:0;
             border-radius:12px;
-            background:#e5e7eb;
+            background:var(--ti-line);
             font-weight:700;
           "
         >
@@ -280,7 +280,7 @@ window.KalenderAkademik = {
       box-sizing:border-box;
       padding:24px 18px 110px;
       font-family:inherit;
-      color:#1e293b;
+      color:var(--ti-ink);
     `;
 
     this.root.innerHTML = `
@@ -290,27 +290,28 @@ window.KalenderAkademik = {
         }
 
         #kalender-akademik-root .ka-heading {
-          margin-bottom:24px;
+          margin-bottom:18px;
         }
 
         #kalender-akademik-root .ka-heading h2 {
           margin:0;
-          font-size:30px;
+          font-size:22px;
           font-weight:800;
-          color:#17233c;
+          letter-spacing:-0.4px;
+          color:var(--ti-ink);
         }
 
         #kalender-akademik-root .ka-heading p {
-          margin:8px 0 0;
-          color:#8993a4;
-          font-size:16px;
+          margin:5px 0 0;
+          color:var(--ti-muted);
+          font-size:12px;
         }
 
         #kalender-akademik-root .ka-actions {
           display:flex;
           flex-wrap:wrap;
-          gap:12px;
-          margin-bottom:28px;
+          gap:10px;
+          margin-bottom:20px;
         }
 
         #kalender-akademik-root button {
@@ -320,153 +321,159 @@ window.KalenderAkademik = {
 
         #kalender-akademik-root .ka-btn {
           border:0;
-          border-radius:14px;
-          padding:14px 20px;
-          font-size:16px;
+          border-radius:var(--ti-radius-button);
+          padding:11px 16px;
+          font-size:13px;
           font-weight:700;
         }
 
         #kalender-akademik-root .ka-btn-back {
-          background:#e5e7eb;
-          color:#1f2937;
+          background:var(--ti-surface-soft);
+          border:1px solid var(--ti-line);
+          color:var(--ti-sub);
         }
 
         #kalender-akademik-root .ka-btn-primary {
-          background:#2563eb;
+          background:var(--ti-blue);
           color:white;
+          box-shadow:var(--ti-btn-shadow);
         }
 
         #kalender-akademik-root .ka-list {
           display:flex;
           flex-direction:column;
-          gap:14px;
+          gap:12px;
         }
 
         #kalender-akademik-root .ka-card {
-          padding:20px;
-          background:white;
-          border:1px solid #e7ebf2;
-          border-radius:20px;
-          box-shadow:0 5px 18px rgba(15,23,42,.04);
+          padding:16px;
+          background:var(--ti-surface);
+          border:1px solid var(--ti-line);
+          border-radius:var(--ti-radius-card);
+          box-shadow:var(--ti-card-shadow);
         }
 
         #kalender-akademik-root .ka-card h3 {
-          margin:12px 0 8px;
-          font-size:19px;
-          color:#1e293b;
+          margin:10px 0 6px;
+          font-size:16px;
+          color:var(--ti-ink);
         }
 
         #kalender-akademik-root .ka-meta {
-          color:#64748b;
-          font-size:14px;
-          line-height:1.7;
+          color:var(--ti-sub);
+          font-size:12.5px;
+          line-height:1.6;
         }
 
         #kalender-akademik-root .ka-description {
-          margin-top:12px;
-          color:#475569;
-          font-size:14px;
-          line-height:1.7;
+          margin-top:10px;
+          color:var(--ti-sub);
+          font-size:13px;
+          line-height:1.65;
           white-space:pre-wrap;
         }
 
         #kalender-akademik-root .ka-badge {
           display:inline-block;
-          padding:6px 11px;
-          border-radius:30px;
-          background:#eff6ff;
-          color:#2563eb;
-          font-size:12px;
+          padding:5px 10px;
+          border-radius:var(--ti-radius-pill);
+          background:var(--ti-blue-soft);
+          color:var(--ti-blue);
+          font-size:11px;
           font-weight:700;
         }
 
         #kalender-akademik-root .ka-card-actions {
           display:flex;
-          gap:9px;
-          margin-top:17px;
+          gap:8px;
+          margin-top:14px;
         }
 
         #kalender-akademik-root .ka-small-btn {
           border:0;
           border-radius:10px;
-          padding:10px 15px;
+          padding:8px 13px;
+          font-size:12px;
           font-weight:700;
         }
 
         #kalender-akademik-root .ka-edit {
-          background:#dbeafe;
-          color:#1d4ed8;
+          background:var(--ti-blue-soft);
+          color:var(--ti-blue-dark);
         }
 
         #kalender-akademik-root .ka-delete {
-          background:#fee2e2;
-          color:#b91c1c;
+          background:var(--ti-danger-soft);
+          color:var(--ti-danger);
         }
 
         #kalender-akademik-root .ka-empty {
-          padding:35px 20px;
+          padding:28px 18px;
           text-align:center;
-          color:#94a3b8;
-          background:white;
-          border:1px dashed #cbd5e1;
-          border-radius:20px;
+          color:var(--ti-muted);
+          background:var(--ti-surface);
+          border:1px dashed var(--ti-line);
+          border-radius:var(--ti-radius-card);
+          font-size:13px;
         }
 
         #kalender-akademik-root .ka-form {
-          margin-top:24px;
-          padding:20px;
-          background:white;
-          border:1px solid #e2e8f0;
-          border-radius:20px;
-          box-shadow:0 5px 20px rgba(15,23,42,.05);
+          margin-top:18px;
+          padding:18px;
+          background:var(--ti-surface);
+          border:1px solid var(--ti-line);
+          border-radius:var(--ti-radius-card);
+          box-shadow:var(--ti-card-shadow);
         }
 
         #kalender-akademik-root .ka-form h3 {
-          margin:0 0 20px;
-          font-size:21px;
+          margin:0 0 16px;
+          font-size:17px;
+          color:var(--ti-ink);
         }
 
         #kalender-akademik-root .ka-field {
-          margin-bottom:16px;
+          margin-bottom:14px;
         }
 
         #kalender-akademik-root .ka-field label {
           display:block;
-          margin-bottom:7px;
-          font-size:14px;
+          margin-bottom:6px;
+          font-size:12.5px;
           font-weight:700;
+          color:var(--ti-ink);
         }
 
         #kalender-akademik-root .ka-field input,
         #kalender-akademik-root .ka-field select,
         #kalender-akademik-root .ka-field textarea {
           width:100%;
-          min-height:46px;
-          padding:12px;
-          border:1px solid #cbd5e1;
-          border-radius:11px;
-          background:white;
-          color:#1e293b;
+          min-height:44px;
+          padding:10px 12px;
+          border:1px solid var(--ti-line);
+          border-radius:var(--ti-radius-input);
+          background:var(--ti-surface);
+          color:var(--ti-ink);
           font-family:inherit;
-          font-size:15px;
+          font-size:13.5px;
         }
 
         #kalender-akademik-root .ka-field textarea {
-          min-height:100px;
+          min-height:96px;
           resize:vertical;
         }
 
         #kalender-akademik-root .ka-date-grid {
           display:grid;
           grid-template-columns:1fr 1fr;
-          gap:12px;
+          gap:10px;
         }
 
         #kalender-akademik-root .ka-form-actions {
           display:flex;
           flex-wrap:wrap;
           gap:10px;
-          margin-top:20px;
+          margin-top:18px;
         }
 
         #kalender-akademik-root .ka-hidden {

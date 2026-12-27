@@ -1,32 +1,57 @@
 /* =========================================
    THOLABUL ILMI V2
    GLOBAL DESIGN SYSTEM
-   FOUNDATION
+   SINGLE SOURCE OF TRUTH
 ========================================= */
 
 :root {
-  /* PRIMARY COLORS */
+  /* PRIMARY BRAND BLUE */
   --ti-blue: #1D63ED;
   --ti-blue-mid: #287DFF;
   --ti-blue-dark: #1451CE;
+  --ti-blue-soft: #EAF2FF;
+  --ti-blue-border: #C9DAFF;
+  --ti-blue-gradient: linear-gradient(150deg, var(--ti-blue-mid) 0%, var(--ti-blue) 55%, var(--ti-blue-dark) 100%);
 
   /* BACKGROUND & SURFACE */
   --ti-bg: #F3F7FF;
+  --ti-bg-gradient: linear-gradient(180deg, #EAF2FF 0%, #F4F8FF 320px, #F3F7FF 100%);
   --ti-surface: #FFFFFF;
+  --ti-surface-soft: #F7FAFF;
 
-  /* TEXT */
+  /* TEXT HIERARCHY */
   --ti-ink: #172744;
   --ti-sub: #5E6E87;
   --ti-muted: #8290A7;
 
   /* BORDER & SHADOW */
-  --ti-line: #E7EEF9;
-  --ti-card-shadow: 0 6px 20px rgba(32, 68, 132, 0.055);
+  --ti-line: #E2EAF6;
+  --ti-line-soft: #EDF2FA;
+  --ti-card-shadow: 0 6px 20px rgba(23, 39, 68, 0.055);
+  --ti-pop-shadow: 0 18px 50px rgba(23, 39, 68, 0.16);
+  --ti-btn-shadow: 0 5px 14px rgba(29, 99, 237, 0.18);
+
+  /* SEMANTIC STATUS */
+  --ti-success: #16A36A;
+  --ti-success-soft: #E8F8F1;
+  --ti-success-border: #C3EBDA;
+  --ti-warning: #D98A1C;
+  --ti-warning-soft: #FFF5E6;
+  --ti-warning-border: #F5DEB3;
+  --ti-danger: #DC4B55;
+  --ti-danger-soft: #FFF0F1;
+  --ti-danger-border: #F7CFD2;
+  --ti-purple: #7C3AED;
+  --ti-purple-soft: #F3EDFF;
+  --ti-orange: #EA6A1A;
+  --ti-orange-soft: #FFF1E6;
 
   /* RADIUS */
   --ti-radius-card: 18px;
+  --ti-radius-panel: 14px;
   --ti-radius-button: 13px;
   --ti-radius-input: 13px;
+  --ti-radius-pill: 999px;
 
   /* LEGACY COMPATIBILITY */
   --primary: var(--ti-blue);
@@ -36,8 +61,8 @@
   --text: var(--ti-ink);
   --muted: var(--ti-muted);
   --border: var(--ti-line);
-  --success: #16A36A;
-  --radius: 20px;
+  --success: var(--ti-success);
+  --radius: var(--ti-radius-card);
   --shadow: var(--ti-card-shadow);
 }
 
@@ -62,7 +87,7 @@ html {
 body {
   min-height: 100vh;
   color: var(--ti-ink);
-  background: var(--ti-bg);
+  background: var(--ti-bg-gradient);
   overflow-x: hidden;
   font-family: "Plus Jakarta Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -110,7 +135,7 @@ textarea:focus-visible {
   max-width: 560px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 18px 18px 36px;
+  padding: 16px 16px 36px;
 }
 
 /* =========================================

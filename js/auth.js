@@ -37,7 +37,7 @@ window.Auth = {
             height: 72px;
             margin: 0 auto 15px;
             border-radius: 24px;
-            background: linear-gradient(145deg,#3985FF,#1558E8);
+            background: linear-gradient(145deg,var(--ti-blue-mid),var(--ti-blue-dark));
             color: white;
             display: flex;
             align-items: center;
@@ -51,12 +51,12 @@ window.Auth = {
           <h1 style="
             font-size: 22px;
             font-weight: 800;
-            color: #172B50;
+            color: var(--ti-ink);
           ">THOLABUL ILMI</h1>
 
           <p style="
             font-size: 11px;
-            color: #8995A8;
+            color: var(--ti-muted);
             margin-top: 7px;
           ">Pusat Pendidikan & Pembelajaran</p>
         </div>
@@ -65,20 +65,20 @@ window.Auth = {
           background: white;
           padding: 23px 19px;
           border-radius: 24px;
-          border: 1px solid #E8EDF5;
+          border: 1px solid var(--ti-line);
           box-shadow: 0 10px 30px rgba(30,65,130,.07);
         ">
 
           <h2 style="
             font-size: 17px;
             font-weight: 800;
-            color: #172B50;
+            color: var(--ti-ink);
             margin-bottom: 6px;
           ">Selamat Datang</h2>
 
           <p style="
             font-size: 11px;
-            color: #8995A8;
+            color: var(--ti-muted);
             margin-bottom: 22px;
           ">Silakan masuk ke akun Anda.</p>
 
@@ -99,7 +99,7 @@ window.Auth = {
                 padding: 11px 5px;
                 border: 0;
                 border-radius: 10px;
-                background: #246BFD;
+                background: var(--ti-blue);
                 color: white;
                 font-size: 11px;
                 font-weight: 800;
@@ -115,7 +115,7 @@ window.Auth = {
                 border: 0;
                 border-radius: 10px;
                 background: transparent;
-                color: #8995A8;
+                color: var(--ti-muted);
                 font-size: 11px;
                 font-weight: 800;
               ">
@@ -131,7 +131,7 @@ window.Auth = {
                 display: block;
                 font-size: 11px;
                 font-weight: 700;
-                color: #53627A;
+                color: var(--ti-sub);
                 margin-bottom: 8px;
               ">Email Admin</label>
 
@@ -144,7 +144,7 @@ window.Auth = {
                 width: 100%;
                 height: 49px;
                 padding: 0 14px;
-                border: 1px solid #E3EAF3;
+                border: 1px solid var(--ti-line);
                 border-radius: 13px;
                 background: #FAFBFD;
                 font-size: 12px;
@@ -157,7 +157,7 @@ window.Auth = {
                 display: block;
                 font-size: 11px;
                 font-weight: 700;
-                color: #53627A;
+                color: var(--ti-sub);
                 margin-bottom: 8px;
               ">Password</label>
 
@@ -170,7 +170,7 @@ window.Auth = {
                 width: 100%;
                 height: 49px;
                 padding: 0 14px;
-                border: 1px solid #E3EAF3;
+                border: 1px solid var(--ti-line);
                 border-radius: 13px;
                 background: #FAFBFD;
                 font-size: 12px;
@@ -185,7 +185,7 @@ window.Auth = {
                 padding: 11px;
                 margin-bottom: 15px;
                 border-radius: 10px;
-                background: #FFF0F0;
+                background: var(--ti-danger-soft);
                 color: #D93645;
                 font-size: 11px;
                 line-height: 1.6;
@@ -198,7 +198,7 @@ window.Auth = {
                 height: 50px;
                 border: 0;
                 border-radius: 14px;
-                background: linear-gradient(120deg,#3985FF,#1558E8);
+                background: linear-gradient(120deg,var(--ti-blue-mid),var(--ti-blue-dark));
                 color: white;
                 font-size: 12px;
                 font-weight: 800;
