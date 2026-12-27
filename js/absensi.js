@@ -21,6 +21,7 @@ window.Absensi = {
   summaryPeriod: "30",
   summaryGroupId: "all",
   summaryRows: [],
+  recordedScheduleIds: new Set(),
 
   statuses: [
     { value: "hadir", label: "Hadir", color: "#dcfce7", text: "#15803d" },
@@ -34,6 +35,127 @@ window.Absensi = {
     const offset = d.getTimezoneOffset();
     return new Date(d.getTime() - offset * 60000)
       .toISOString().slice(0, 10);
+  },
+
+  formatLongDate(dateStr) {
+    const d = new Date((dateStr || this.today()) + "T12:00:00");
+    if (Number.isNaN(d.getTime())) return dateStr || "";
+    return new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(d);
+  },
+
+  formatTimeShort(timeStr) {
+    if (!timeStr) return "--.--";
+    const parts = String(timeStr).split(":");
+    if (parts.length < 2) return String(timeStr);
+    return `${parts[0].padStart(2, "0")}.${parts[1].padStart(2, "0")}`;
+  },
+
+  timeToMinutes(timeStr) {
+    if (!timeStr) return null;
+    const parts = String(timeStr).split(":");
+    if (parts.length < 2) return null;
+    const h = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (Number.isNaN(h) || Number.isNaN(m)) return null;
+    return h * 60 + m;
+  },
+
+  getWeekDates(centerDate) {
+    const base = new Date((centerDate || this.today()) + "T12:00:00");
+    if (Number.isNaN(base.getTime())) return [];
+    const daysShort = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const result = [];
+    for (let offset = -3; offset <= 3; offset++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + offset);
+      const iso = [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0")
+      ].join("-");
+      result.push({
+        iso,
+        dayName: daysShort[d.getDay()],
+        dayNum: d.getDate()
+      });
+    }
+    return result;
+  },
+
+  getOverlappingScheduleIds() {
+    const ids = new Set();
+    const list = this.schedules || [];
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      const aStart = this.timeToMinutes(a.start_time);
+      const aEnd = this.timeToMinutes(a.end_time);
+      if (aStart === null || aEnd === null || aEnd <= aStart) continue;
+      for (let j = i + 1; j < list.length; j++) {
+        const b = list[j];
+        const bStart = this.timeToMinutes(b.start_time);
+        const bEnd = this.timeToMinutes(b.end_time);
+        if (bStart === null || bEnd === null || bEnd <= bStart) continue;
+        if (aStart < bEnd && bStart < aEnd) {
+          ids.add(a.id);
+          ids.add(b.id);
+        }
+      }
+    }
+    return ids;
+  },
+
+  getScheduleStatus(schedule) {
+    if (this.recordedScheduleIds.has(schedule.id)) {
+      return { label: "Sudah diabsen", cls: "done" };
+    }
+    const todayStr = this.today();
+    if (this.selectedDate < todayStr) {
+      return { label: "Selesai", cls: "neutral" };
+    }
+    if (this.selectedDate > todayStr) {
+      return { label: "Belum mulai", cls: "neutral" };
+    }
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const startMin = this.timeToMinutes(schedule.start_time);
+    const endMin = this.timeToMinutes(schedule.end_time);
+    if (startMin !== null && nowMin < startMin) {
+      return { label: "Belum mulai", cls: "neutral" };
+    }
+    if (endMin !== null && nowMin > endMin) {
+      return { label: "Selesai", cls: "neutral" };
+    }
+    return { label: "Berlangsung", cls: "live" };
+  },
+
+  openDatePicker() {
+    const input = document.getElementById("ti-att-date-picker");
+    if (!input) return;
+    if (typeof input.showPicker === "function") {
+      try {
+        input.showPicker();
+        return;
+      } catch (_) {
+        // Fallback click
+      }
+    }
+    input.click();
+  },
+
+  updateHeaderMeta() {
+    const sub = document.getElementById("ti-attendance-subtitle");
+    if (sub && !this.isParent()) {
+      sub.textContent = this.formatLongDate(this.selectedDate);
+    }
+    const picker = document.getElementById("ti-att-date-picker");
+    if (picker && picker.value !== this.selectedDate) {
+      picker.value = this.selectedDate;
+    }
   },
 
   escape(value) {
@@ -62,17 +184,39 @@ window.Absensi = {
     this.manualMode = false;
     this.students = [];
     this.records = [];
+    this.recordedScheduleIds = new Set();
+
+    const isWali = this.isParent();
 
     container.innerHTML = `
       <div class="ti-attendance">
         <div class="ti-attendance-heading">
-          <div>
+          <div class="ti-att-title-wrap">
             <h2>Absensi</h2>
-            <p>Catat dan pantau kehadiran santri.</p>
+            <p id="ti-attendance-subtitle">${
+              isWali
+                ? "Pantau riwayat kehadiran anak Anda."
+                : this.escape(this.formatLongDate(this.selectedDate))
+            }</p>
           </div>
-          <div class="ti-attendance-heading-icon">
-            <i data-lucide="calendar-check"></i>
-          </div>
+          ${
+            isWali
+              ? `<div class="ti-attendance-heading-icon">
+                  <i data-lucide="calendar-check"></i>
+                </div>`
+              : `<div class="ti-att-picker-wrap">
+                  <button type="button" class="ti-att-date-btn" onclick="Absensi.openDatePicker()">
+                    Pilih tanggal
+                  </button>
+                  <input
+                    id="ti-att-date-picker"
+                    class="ti-att-date-hidden"
+                    type="date"
+                    aria-label="Pilih tanggal absensi"
+                    value="${this.escape(this.selectedDate)}"
+                    onchange="Absensi.changeDate(this.value)">
+                </div>`
+          }
         </div>
         <div id="ti-attendance-content">
           <div class="ti-attendance-loading">
@@ -91,7 +235,7 @@ window.Absensi = {
       return;
     }
 
-    if (this.isParent()) {
+    if (isWali) {
       await this.loadParentHistory();
       return;
     }
@@ -125,39 +269,309 @@ window.Absensi = {
         display:flex;
         align-items:center;
         justify-content:space-between;
-        margin-bottom:22px;
+        gap:12px;
+        margin-bottom:14px;
+      }
+
+      .ti-att-title-wrap {
+        min-width:0;
       }
 
       .ti-attendance-heading h2 {
         margin:0;
-        font-size:23px;
+        font-size:26px;
         font-weight:800;
-        letter-spacing:-.5px;
+        letter-spacing:-.6px;
+        line-height:1.15;
+        color:var(--ti-ink);
       }
 
       .ti-attendance-heading p {
-        margin:6px 0 0;
-        color:var(--ti-muted);
-        font-size:12px;
+        margin:4px 0 0;
+        color:var(--ti-sub);
+        font-size:12.5px;
+        font-weight:500;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      }
+
+      .ti-att-picker-wrap {
+        position:relative;
+        flex-shrink:0;
+      }
+
+      .ti-att-date-btn {
+        min-height:38px;
+        padding:0 14px;
+        border:1px solid var(--ti-line);
+        border-radius:12px;
+        background:var(--ti-surface);
+        color:var(--ti-blue);
+        font-family:inherit;
+        font-size:12.5px;
+        font-weight:700;
+        box-shadow:var(--ti-card-shadow);
+        cursor:pointer;
+        white-space:nowrap;
+      }
+
+      .ti-att-date-hidden {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        opacity:0;
+        pointer-events:none;
+        border:0;
       }
 
       .ti-attendance-heading-icon {
-        width:45px;
-        height:45px;
+        width:44px;
+        height:44px;
+        flex-shrink:0;
         display:grid;
         place-items:center;
-        border-radius:15px;
+        border-radius:14px;
         background:var(--ti-blue-soft);
         color:var(--ti-blue);
+      }
+
+      /* 7-DAY HORIZONTAL STRIP */
+      .ti-att-week {
+        display:grid;
+        grid-template-columns:repeat(7, minmax(0, 1fr));
+        gap:7px;
+        margin:12px 0 18px;
+      }
+
+      .ti-att-day {
+        position:relative;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:3px;
+        min-height:60px;
+        padding:8px 2px;
+        border:1px solid var(--ti-line);
+        border-radius:14px;
+        background:var(--ti-surface);
+        color:var(--ti-ink);
+        font-family:inherit;
+        box-shadow:0 3px 10px rgba(23,39,68,.035);
+        cursor:pointer;
+      }
+
+      .ti-att-day span {
+        font-size:10.5px;
+        font-weight:600;
+        color:var(--ti-muted);
+      }
+
+      .ti-att-day strong {
+        font-size:16px;
+        font-weight:800;
+        line-height:1.1;
+        color:var(--ti-ink);
+      }
+
+      .ti-att-day.is-today:not(.active)::after {
+        content:"";
+        position:absolute;
+        bottom:5px;
+        width:4px;
+        height:4px;
+        border-radius:50%;
+        background:var(--ti-blue);
+      }
+
+      .ti-att-day.active {
+        border-color:var(--ti-blue);
+        background:var(--ti-blue);
+        color:#fff;
+        box-shadow:0 6px 16px rgba(29,99,237,.28);
+      }
+
+      .ti-att-day.active span,
+      .ti-att-day.active strong {
+        color:#fff;
+      }
+
+      /* SECTION SUMMARY ROW */
+      .ti-att-section-row {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:10px;
+        margin:0 2px 10px;
+      }
+
+      .ti-att-section-row strong {
+        font-size:13.5px;
+        font-weight:800;
+        color:var(--ti-ink);
+      }
+
+      .ti-att-section-row span {
+        font-size:12px;
+        font-weight:500;
+        color:var(--ti-sub);
+      }
+
+      /* MINIMALIST SESSION LIST (FLAT ON CANVAS) */
+      .ti-att-session-list {
+        display:flex;
+        flex-direction:column;
+        gap:11px;
+        margin-bottom:14px;
+      }
+
+      .ti-att-session-card {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        padding:15px 15px 15px 16px;
+        border:1px solid var(--ti-line);
+        border-radius:var(--ti-radius-card);
+        background:var(--ti-surface);
+        box-shadow:var(--ti-card-shadow);
+      }
+
+      .ti-att-session-info {
+        min-width:0;
+        flex:1;
+      }
+
+      .ti-att-session-info strong {
+        display:block;
+        font-size:15px;
+        font-weight:800;
+        letter-spacing:-.2px;
+        color:var(--ti-ink);
+        overflow-wrap:anywhere;
+      }
+
+      .ti-att-session-meta {
+        margin-top:3px;
+        font-size:12.5px;
+        font-weight:500;
+        color:var(--ti-sub);
+      }
+
+      .ti-att-chips {
+        display:flex;
+        flex-wrap:wrap;
+        gap:6px;
+        margin-top:8px;
+      }
+
+      .ti-att-chip {
+        display:inline-flex;
+        align-items:center;
+        padding:3px 9px;
+        border-radius:var(--ti-radius-pill);
+        font-size:10.5px;
+        font-weight:700;
+        line-height:1.35;
+      }
+
+      .ti-att-chip.neutral {
+        background:var(--ti-line-soft);
+        color:var(--ti-sub);
+      }
+
+      .ti-att-chip.live {
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
+      }
+
+      .ti-att-chip.done {
+        background:var(--ti-success-soft);
+        color:var(--ti-success);
+      }
+
+      .ti-att-chip.warn {
+        background:var(--ti-warning-soft);
+        color:var(--ti-warning);
+      }
+
+      .ti-att-action-btn {
+        min-width:82px;
+        min-height:42px;
+        flex-shrink:0;
+        padding:0 16px;
+        border:0;
+        border-radius:12px;
+        background:var(--ti-blue);
+        color:#fff;
+        font-family:inherit;
+        font-size:13px;
+        font-weight:700;
+        box-shadow:var(--ti-btn-shadow);
+        cursor:pointer;
+      }
+
+      .ti-att-action-btn.is-done {
+        background:var(--ti-blue-soft);
+        color:var(--ti-blue);
+        box-shadow:none;
+      }
+
+      /* DASHED MANUAL BUTTON */
+      .ti-att-manual-btn {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:7px;
+        width:100%;
+        min-height:48px;
+        padding:12px 16px;
+        border:1.5px dashed #B9C8DF;
+        border-radius:15px;
+        background:rgba(255,255,255,.55);
+        color:var(--ti-ink);
+        font-family:inherit;
+        font-size:13px;
+        font-weight:700;
+        cursor:pointer;
+      }
+
+      /* COMPACT ADMIN SWITCH BAR */
+      .ti-att-admin-bar {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        margin-top:12px;
+        padding:11px 14px;
+        border:1px solid var(--ti-line);
+        border-radius:14px;
+        background:rgba(255,255,255,.78);
+      }
+
+      .ti-att-admin-bar strong {
+        display:block;
+        font-size:12px;
+        font-weight:700;
+        color:var(--ti-ink);
+      }
+
+      .ti-att-admin-bar small {
+        display:block;
+        margin-top:2px;
+        font-size:10.5px;
+        color:var(--ti-muted);
       }
 
       .ti-attendance-card {
         margin-bottom:14px;
         padding:17px;
-        border:1px solid #e9edf4;
-        border-radius:17px;
-        background:#fff;
-        box-shadow:0 5px 18px rgba(31,55,90,.035);
+        border:1px solid var(--ti-line);
+        border-radius:var(--ti-radius-card);
+        background:var(--ti-surface);
+        box-shadow:var(--ti-card-shadow);
       }
 
       .ti-attendance-card h3 {
@@ -168,8 +582,8 @@ window.Absensi = {
 
       .ti-attendance-muted {
         color:var(--ti-muted);
-        font-size:11px;
-        line-height:1.7;
+        font-size:11.5px;
+        line-height:1.65;
       }
 
       .ti-attendance-label {
@@ -185,18 +599,18 @@ window.Absensi = {
         min-height:44px;
         box-sizing:border-box;
         padding:10px 12px;
-        border:1px solid #dfe6ef;
-        border-radius:11px;
-        background:#fff;
+        border:1px solid var(--ti-line);
+        border-radius:var(--ti-radius-input);
+        background:var(--ti-surface);
         color:var(--ti-ink);
         font-family:inherit;
-        font-size:12px;
+        font-size:12.5px;
         outline:none;
       }
 
       .ti-attendance-input:focus {
         border-color:var(--ti-blue);
-        box-shadow:0 0 0 3px rgba(36,107,253,.08);
+        box-shadow:0 0 0 3px rgba(29,99,237,.12);
       }
 
       .ti-attendance-field {
@@ -246,12 +660,13 @@ window.Absensi = {
         min-height:45px;
         padding:11px 15px;
         border:0;
-        border-radius:11px;
+        border-radius:var(--ti-radius-button);
         background:var(--ti-blue);
         color:#fff;
         font-family:inherit;
-        font-size:12px;
-        font-weight:800;
+        font-size:12.5px;
+        font-weight:700;
+        box-shadow:var(--ti-btn-shadow);
         cursor:pointer;
       }
 
@@ -262,9 +677,10 @@ window.Absensi = {
 
       .ti-attendance-button.secondary {
         margin-top:10px;
-        border:1px solid #e3e9f2;
+        border:1px solid var(--ti-line);
         background:var(--ti-surface-soft);
         color:var(--ti-sub);
+        box-shadow:none;
       }
 
       .ti-attendance-student {
@@ -303,15 +719,15 @@ window.Absensi = {
 
       .ti-attendance-student-info strong {
         display:block;
-        font-size:12px;
+        font-size:12.5px;
         overflow-wrap:anywhere;
       }
 
       .ti-attendance-student-info small {
         display:block;
         margin-top:4px;
-        color:#94a0b0;
-        font-size:10px;
+        color:var(--ti-muted);
+        font-size:10.5px;
       }
 
       .ti-attendance-statuses {
@@ -321,14 +737,14 @@ window.Absensi = {
       }
 
       .ti-attendance-status {
-        min-height:34px;
+        min-height:36px;
         padding:7px 3px;
-        border:1px solid #e5eaf1;
-        border-radius:8px;
+        border:1px solid var(--ti-line);
+        border-radius:10px;
         background:#fff;
-        color:#758297;
+        color:var(--ti-sub);
         font-family:inherit;
-        font-size:10px;
+        font-size:11px;
         font-weight:700;
         cursor:pointer;
       }
@@ -343,11 +759,11 @@ window.Absensi = {
         width:100%;
         box-sizing:border-box;
         margin-top:9px;
-        padding:9px 10px;
-        border:1px solid #e8edf3;
-        border-radius:9px;
+        padding:9px 11px;
+        border:1px solid var(--ti-line);
+        border-radius:10px;
         font-family:inherit;
-        font-size:11px;
+        font-size:11.5px;
         outline:none;
       }
 
@@ -356,18 +772,14 @@ window.Absensi = {
       }
 
       .ti-attendance-empty {
-        padding:22px 12px;
+        padding:24px 14px;
         text-align:center;
-        color:#929eb0;
-        font-size:11px;
-        line-height:1.8;
-      }
-
-      .ti-attendance-setting {
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:12px;
+        color:var(--ti-muted);
+        font-size:12px;
+        line-height:1.7;
+        border:1px dashed var(--ti-line);
+        border-radius:var(--ti-radius-card);
+        background:rgba(255,255,255,.55);
       }
 
       .ti-attendance-switch {
@@ -403,12 +815,12 @@ window.Absensi = {
 
       .ti-attendance-badge {
         display:inline-block;
-        padding:5px 8px;
+        padding:4px 8px;
         border-radius:7px;
         background:var(--ti-blue-soft);
         color:var(--ti-blue);
         font-size:10px;
-        font-weight:800;
+        font-weight:700;
       }
 
       .ti-attendance-history-row {
@@ -430,33 +842,40 @@ window.Absensi = {
         justify-content:center;
         gap:9px;
         padding:30px 10px;
-        color:#8b97a9;
+        color:var(--ti-muted);
         font-size:12px;
       }
 
+      /* UNIFIED SEGMENTED CONTROL TABS */
       .ti-attendance-tabs {
         display:grid;
         grid-template-columns:1fr 1fr;
-        gap:7px;
+        gap:4px;
+        padding:4px;
         margin-bottom:14px;
+        border-radius:14px;
+        background:rgba(216,227,246,.72);
       }
+
       .ti-attendance-tab {
-        min-height:40px;
-        padding:9px 10px;
-        border:1px solid #e3e9f2;
-        border-radius:10px;
-        background:#fff;
+        min-height:38px;
+        padding:8px 10px;
+        border:0;
+        border-radius:11px;
+        background:transparent;
         color:var(--ti-sub);
         font-family:inherit;
-        font-size:11px;
-        font-weight:800;
+        font-size:12.5px;
+        font-weight:700;
         cursor:pointer;
       }
+
       .ti-attendance-tab.active {
-        border-color:var(--ti-blue);
-        background:var(--ti-blue-soft);
+        background:var(--ti-surface);
         color:var(--ti-blue);
+        box-shadow:0 2px 8px rgba(23,39,68,.08);
       }
+
       .ti-summary-overview {
         margin-bottom:12px;
         padding:14px;
@@ -488,7 +907,7 @@ window.Absensi = {
       }
       .ti-summary-table th {
         padding:10px 6px;
-        background:#f6f8fb;
+        background:var(--ti-surface-soft);
         color:var(--ti-muted);
         font-size:10px;
         font-weight:800;
@@ -497,7 +916,7 @@ window.Absensi = {
       .ti-summary-table td {
         padding:11px 6px;
         border-bottom:1px solid var(--ti-line-soft);
-        color:#43516a;
+        color:var(--ti-sub);
         white-space:nowrap;
       }
       .ti-summary-table th:first-child,
@@ -513,7 +932,30 @@ window.Absensi = {
         font-weight:800;
       }
 
+      #ti-attendance-editor {
+        margin-top:16px;
+      }
+
       @media(max-width:380px) {
+        .ti-att-week {
+          gap:5px;
+        }
+        .ti-att-day {
+          min-height:54px;
+          border-radius:12px;
+        }
+        .ti-att-day strong {
+          font-size:14.5px;
+        }
+        .ti-att-session-card {
+          padding:13px 12px;
+        }
+        .ti-att-action-btn {
+          min-width:74px;
+          min-height:38px;
+          padding:0 12px;
+          font-size:12px;
+        }
         .ti-attendance-card {
           padding:14px;
         }
@@ -521,7 +963,7 @@ window.Absensi = {
           gap:4px;
         }
         .ti-attendance-status {
-          font-size:9px;
+          font-size:9.5px;
         }
       }
     `;
@@ -619,6 +1061,29 @@ window.Absensi = {
       schedule.learning_groups?.is_active === true &&
       this.isScheduleOnDate(schedule, this.selectedDate)
     );
+
+    await this.loadRecordedSchedules();
+  },
+
+  async loadRecordedSchedules() {
+    this.recordedScheduleIds = new Set();
+    const ids = (this.schedules || []).map(item => item.id).filter(Boolean);
+    if (!ids.length || !window.db) return;
+
+    const { data, error } = await window.db
+      .from("attendance_records")
+      .select("schedule_id")
+      .eq("attendance_date", this.selectedDate)
+      .in("schedule_id", ids);
+
+    if (error) {
+      console.error("Gagal memeriksa sesi yang sudah diabsen:", error);
+      return;
+    }
+
+    (data || []).forEach(row => {
+      if (row.schedule_id) this.recordedScheduleIds.add(row.schedule_id);
+    });
   },
 
   async checkGroupActive(groupId) {
@@ -695,6 +1160,7 @@ window.Absensi = {
     this.manualMode = false;
     this.students = [];
     this.records = [];
+    this.updateHeaderMeta();
 
     await this.loadSchedules();
     this.renderMain();
@@ -704,71 +1170,115 @@ window.Absensi = {
     const el = this.content();
     if (!el) return;
 
-    const scheduleCards = this.schedules.map(schedule => `
-      <button type="button"
-        class="ti-attendance-schedule"
-        onclick="Absensi.openSchedule('${schedule.id}')">
-        <div>
-          <strong>${this.escape(schedule.title || "Jadwal Kegiatan")}</strong>
-          <small>
-            ${this.escape(schedule.learning_groups?.group_name || "Kelompok")}
-            · ${this.escape(schedule.start_time || "--:--")}
-            ${schedule.end_time ? "– " + this.escape(schedule.end_time) : ""}
-          </small>
+    this.updateHeaderMeta();
+
+    const todayStr = this.today();
+    const weekDays = this.getWeekDates(this.selectedDate);
+    const weekStrip = weekDays.map(day => {
+      const classes = ["ti-att-day"];
+      if (day.iso === this.selectedDate) classes.push("active");
+      if (day.iso === todayStr) classes.push("is-today");
+      return `
+        <button type="button"
+          class="${classes.join(" ")}"
+          aria-label="${this.escape(this.formatLongDate(day.iso))}"
+          aria-pressed="${day.iso === this.selectedDate}"
+          onclick="Absensi.changeDate('${day.iso}')">
+          <span>${day.dayName}</span>
+          <strong>${day.dayNum}</strong>
+        </button>
+      `;
+    }).join("");
+
+    const overlaps = this.getOverlappingScheduleIds();
+    const totalSessions = this.schedules.length;
+    const doneSessions = this.schedules.filter(s =>
+      this.recordedScheduleIds.has(s.id)
+    ).length;
+
+    const scheduleCards = this.schedules.map(schedule => {
+      const title = schedule.title || "Jadwal Kegiatan";
+      const groupName = schedule.learning_groups?.group_name || "";
+      const showGroup =
+        groupName &&
+        groupName.trim().toLowerCase() !== title.trim().toLowerCase();
+
+      const timeRange = `${this.formatTimeShort(schedule.start_time)}${
+        schedule.end_time ? " – " + this.formatTimeShort(schedule.end_time) : ""
+      }`;
+
+      const status = this.getScheduleStatus(schedule);
+      const isDone = status.cls === "done";
+      const isOverlap = overlaps.has(schedule.id);
+
+      return `
+        <div class="ti-att-session-card">
+          <div class="ti-att-session-info">
+            <strong>${this.escape(title)}</strong>
+            <div class="ti-att-session-meta">
+              ${this.escape(timeRange)}${
+                showGroup ? " · " + this.escape(groupName) : ""
+              }
+            </div>
+            <div class="ti-att-chips">
+              <span class="ti-att-chip ${status.cls}">${status.label}</span>
+              ${
+                isOverlap
+                  ? `<span class="ti-att-chip warn">Jam bentrok</span>`
+                  : ""
+              }
+            </div>
+          </div>
+          <button type="button"
+            class="ti-att-action-btn ${isDone ? "is-done" : ""}"
+            onclick="Absensi.openSchedule('${schedule.id}')">
+            ${isDone ? "Ubah" : "Absen"}
+          </button>
         </div>
-        <i data-lucide="chevron-right" size="17"></i>
-      </button>
-    `).join("");
+      `;
+    }).join("");
 
     const manualAllowed = this.isAdmin() || this.manualEnabled;
+    const isToday = this.selectedDate === todayStr;
 
     el.innerHTML = `
       <div class="ti-attendance-tabs">
         <button type="button" class="ti-attendance-tab active"
           onclick="Absensi.renderMain()">Absensi</button>
         <button type="button" class="ti-attendance-tab"
-          onclick="Absensi.openSummary()">Ringkasan Kehadiran</button>
+          onclick="Absensi.openSummary()">Ringkasan</button>
       </div>
 
-      ${this.isAdmin() ? this.renderAdminSetting() : ""}
-
-      <div class="ti-attendance-card">
-        <h3>Tanggal Absensi</h3>
-        <div class="ti-attendance-field">
-          <input class="ti-attendance-input" type="date"
-            value="${this.escape(this.selectedDate)}"
-            onchange="Absensi.changeDate(this.value)">
-        </div>
-        <p class="ti-attendance-muted">
-          Pilih tanggal untuk melihat jadwal kegiatan yang berlangsung.
-        </p>
+      <div class="ti-att-week" role="group" aria-label="Pilih hari">
+        ${weekStrip}
       </div>
 
-      <div class="ti-attendance-card">
-        <h3>Jadwal Kegiatan</h3>
+      <div class="ti-att-section-row">
+        <strong>${totalSessions} sesi${isToday ? " hari ini" : ""}</strong>
+        <span>${doneSessions} dari ${totalSessions} sudah diabsen</span>
+      </div>
+
+      <div class="ti-att-session-list">
         ${
           scheduleCards ||
           `<div class="ti-attendance-empty">
             Belum ada jadwal aktif pada tanggal ini.
           </div>`
         }
-        ${
-          manualAllowed
-            ? `<button type="button" class="ti-attendance-button secondary"
-                onclick="Absensi.openManual()">
-                <i data-lucide="plus-circle" size="16"></i>
-                Buat Absensi Tanpa Jadwal
-              </button>`
-            : ""
-        }
-        ${
-          !this.isAdmin() && !this.manualEnabled
-            ? `<p class="ti-attendance-muted" style="margin-top:12px;">
-                Absensi tanpa jadwal belum diizinkan oleh Admin.
-              </p>`
-            : ""
-        }
       </div>
+
+      ${
+        manualAllowed
+          ? `<button type="button" class="ti-att-manual-btn"
+              onclick="Absensi.openManual()">
+              + Absensi tanpa jadwal
+            </button>`
+          : `<p class="ti-attendance-muted" style="text-align:center;margin-top:8px;">
+              Absensi tanpa jadwal belum diizinkan oleh Admin.
+            </p>`
+      }
+
+      ${this.isAdmin() ? this.renderAdminSetting() : ""}
 
       <div id="ti-attendance-editor"></div>
     `;
@@ -792,7 +1302,7 @@ window.Absensi = {
           ${this.isParent() ? "Riwayat Anak" : "Absensi"}
         </button>
         <button type="button" class="ti-attendance-tab active">
-          Ringkasan Kehadiran
+          Ringkasan
         </button>
       </div>
       <div class="ti-attendance-card">
@@ -896,7 +1406,7 @@ window.Absensi = {
           ${this.isParent() ? "Riwayat Anak" : "Absensi"}
         </button>
         <button type="button" class="ti-attendance-tab active">
-          Ringkasan Kehadiran
+          Ringkasan
         </button>
       </div>
 
@@ -1009,25 +1519,19 @@ window.Absensi = {
 
   renderAdminSetting() {
     return `
-      <div class="ti-attendance-card">
-        <div class="ti-attendance-setting">
-          <div>
-            <h3 style="margin-bottom:5px;">Izin Absensi Manual</h3>
-            <p class="ti-attendance-muted">
-              Izinkan Guru membuat absensi tanpa jadwal.
-            </p>
-            <span class="ti-attendance-badge">
-              ${this.manualEnabled ? "Aktif" : "Nonaktif"}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            class="ti-attendance-switch ${this.manualEnabled ? "on" : ""}"
-            aria-label="Ubah izin absensi manual"
-            onclick="Absensi.toggleManualSetting()">
-                      </button>
+      <div class="ti-att-admin-bar">
+        <div>
+          <strong>Izin Absensi Manual</strong>
+          <small>Guru ${this.manualEnabled ? "diizinkan" : "tidak diizinkan"} membuat tanpa jadwal</small>
         </div>
+
+        <button
+          type="button"
+          class="ti-attendance-switch ${this.manualEnabled ? "on" : ""}"
+          aria-label="Ubah izin absensi manual"
+          aria-pressed="${this.manualEnabled}"
+          onclick="Absensi.toggleManualSetting()">
+        </button>
       </div>
     `;
   },
@@ -1600,6 +2104,10 @@ window.Absensi = {
 
       window.App.showNotice("Absensi berhasil disimpan.");
 
+      if (this.selectedSchedule?.id) {
+        this.recordedScheduleIds.add(this.selectedSchedule.id);
+      }
+
       await this.loadRecords();
       this.renderEditor();
 
@@ -1646,7 +2154,7 @@ window.Absensi = {
       <div class="ti-attendance-tabs">
         <button type="button" class="ti-attendance-tab active">Riwayat Anak</button>
         <button type="button" class="ti-attendance-tab"
-          onclick="Absensi.openSummary()">Ringkasan Kehadiran</button>
+          onclick="Absensi.openSummary()">Ringkasan</button>
       </div>
       <div class="ti-attendance-card">
         <h3>Riwayat Kehadiran Anak</h3>
