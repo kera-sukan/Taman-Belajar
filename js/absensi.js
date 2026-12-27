@@ -892,48 +892,232 @@ window.Absensi = {
         display:block;
         margin-top:4px;
         color:var(--ti-sub);
-        font-size:10px;
+        font-size:10.5px;
       }
       .ti-summary-table-wrap {
         width:100%;
-        overflow-x:auto;
+        border:1px solid var(--ti-line);
+        border-radius:14px;
+        overflow:hidden;
+        background:var(--ti-surface);
       }
       .ti-summary-table {
         width:100%;
-        min-width:420px;
+        table-layout:fixed;
         border-collapse:collapse;
-        font-size:11px;
+        font-size:11.5px;
         text-align:center;
       }
       .ti-summary-table th {
-        padding:10px 6px;
-        background:var(--ti-surface-soft);
-        color:var(--ti-muted);
-        font-size:10px;
+        padding:10px 3px;
+        background:#edf3ff;
+        color:var(--ti-sub);
+        font-size:10.5px;
         font-weight:800;
-        white-space:nowrap;
+        border-bottom:1px solid var(--ti-line);
+      }
+      .ti-summary-table th.is-h { color:#15803d; }
+      .ti-summary-table th.is-i { color:#1d4ed8; }
+      .ti-summary-table th.is-s { color:#b45309; }
+      .ti-summary-table th.is-a { color:#b91c1c; }
+
+      .ti-summary-table tbody tr {
+        background:#ffffff;
+      }
+      .ti-summary-table tbody tr:nth-child(even) {
+        background:#f4f8ff;
       }
       .ti-summary-table td {
-        padding:11px 6px;
+        padding:10px 3px;
         border-bottom:1px solid var(--ti-line-soft);
         color:var(--ti-sub);
-        white-space:nowrap;
+        vertical-align:middle;
+      }
+      .ti-summary-table tbody tr:last-child td {
+        border-bottom:0;
       }
       .ti-summary-table th:first-child,
       .ti-summary-table td:first-child {
+        width:auto;
         text-align:left;
-        padding-left:9px;
+        padding:10px 6px 10px 10px;
+        white-space:normal;
+        word-break:break-word;
+        line-height:1.35;
+      }
+      .ti-summary-table th:nth-child(2),
+      .ti-summary-table td:nth-child(2),
+      .ti-summary-table th:nth-child(3),
+      .ti-summary-table td:nth-child(3),
+      .ti-summary-table th:nth-child(4),
+      .ti-summary-table td:nth-child(4),
+      .ti-summary-table th:nth-child(5),
+      .ti-summary-table td:nth-child(5) {
+        width:29px;
+      }
+      .ti-summary-table th:nth-child(6),
+      .ti-summary-table td:nth-child(6) {
+        width:44px;
+        padding-right:10px;
+        text-align:right;
       }
       .ti-summary-table td:first-child strong {
+        display:block;
         color:var(--ti-ink);
+        font-size:11.5px;
+        font-weight:700;
       }
-      .ti-summary-percent {
-        color:var(--ti-blue-dark) !important;
+      .ti-sum-badge {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        min-width:22px;
+        height:22px;
+        padding:0 4px;
+        border-radius:7px;
+        font-size:11px;
         font-weight:800;
       }
+      .ti-sum-badge.hadir { background:#dcfce7; color:#15803d; }
+      .ti-sum-badge.izin  { background:#dbeafe; color:#1d4ed8; }
+      .ti-sum-badge.sakit { background:#fef3c7; color:#b45309; }
+      .ti-sum-badge.alpa  { background:#fee2e2; color:#b91c1c; }
+      .ti-sum-zero {
+        color:#cbd5e1;
+        font-size:11px;
+        font-weight:600;
+      }
+      .ti-summary-percent {
+        font-weight:800;
+        font-size:11.5px;
+      }
+      .ti-summary-percent.high { color:#15803d; }
+      .ti-summary-percent.mid  { color:#1d4ed8; }
+      .ti-summary-percent.low  { color:#b91c1c; }
 
-      #ti-attendance-editor {
-        margin-top:16px;
+      .ti-summary-legend {
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px 12px;
+        margin-top:11px;
+        font-size:10.5px;
+        color:var(--ti-sub);
+        font-weight:600;
+      }
+      .ti-summary-legend-item {
+        display:inline-flex;
+        align-items:center;
+        gap:5px;
+      }
+      .ti-summary-dot {
+        width:9px;
+        height:9px;
+        border-radius:3px;
+        display:inline-block;
+      }
+
+      /* ATTENDANCE POPUP MODAL */
+      .ti-att-modal-backdrop {
+        position:fixed;
+        inset:0;
+        z-index:1300;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:14px;
+        background:rgba(15,32,65,.46);
+        backdrop-filter:blur(3px);
+        animation:tiAttFadeIn .18s ease-out;
+      }
+      .ti-att-modal-dialog {
+        width:min(520px, 100%);
+        max-height:88vh;
+        max-height:88dvh;
+        display:flex;
+        flex-direction:column;
+        border:1px solid var(--ti-line);
+        border-radius:22px;
+        background:var(--ti-surface);
+        box-shadow:0 22px 50px rgba(15,32,65,.26);
+        overflow:hidden;
+        animation:tiAttSlideUp .22s cubic-bezier(.2,.8,.2,1);
+      }
+      .ti-att-modal-head {
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:12px;
+        padding:16px 16px 14px;
+        border-bottom:1px solid var(--ti-line-soft);
+        background:var(--ti-surface);
+        flex-shrink:0;
+      }
+      .ti-att-modal-head h3 {
+        margin:0;
+        font-size:16px;
+        font-weight:800;
+        color:var(--ti-ink);
+        line-height:1.25;
+      }
+      .ti-att-modal-head p {
+        margin:4px 0 0;
+        font-size:11.5px;
+        color:var(--ti-sub);
+        font-weight:500;
+      }
+      .ti-att-modal-close {
+        width:34px;
+        height:34px;
+        flex-shrink:0;
+        display:grid;
+        place-items:center;
+        border:1px solid var(--ti-line);
+        border-radius:10px;
+        background:var(--ti-surface-soft);
+        color:var(--ti-sub);
+        cursor:pointer;
+      }
+      .ti-att-modal-body {
+        flex:1;
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        padding:14px 16px;
+      }
+      .ti-att-modal-foot {
+        padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        border-top:1px solid var(--ti-line-soft);
+        background:var(--ti-surface);
+        flex-shrink:0;
+      }
+
+      .ti-attendance-status.selected[data-status="hadir"] {
+        border-color:#86efac;
+        background:#dcfce7;
+        color:#15803d;
+      }
+      .ti-attendance-status.selected[data-status="izin"] {
+        border-color:#93c5fd;
+        background:#dbeafe;
+        color:#1d4ed8;
+      }
+      .ti-attendance-status.selected[data-status="sakit"] {
+        border-color:#fcd34d;
+        background:#fef3c7;
+        color:#b45309;
+      }
+      .ti-attendance-status.selected[data-status="alpa"] {
+        border-color:#fca5a5;
+        background:#fee2e2;
+        color:#b91c1c;
+      }
+
+      @keyframes tiAttFadeIn {
+        from { opacity:0; }
+        to { opacity:1; }
+      }
+      @keyframes tiAttSlideUp {
+        from { opacity:0; transform:translateY(16px) scale(.98); }
+        to { opacity:1; transform:translateY(0) scale(1); }
       }
 
       @media(max-width:380px) {
@@ -963,7 +1147,26 @@ window.Absensi = {
           gap:4px;
         }
         .ti-attendance-status {
-          font-size:9.5px;
+          font-size:10px;
+        }
+        .ti-summary-table th:nth-child(2),
+        .ti-summary-table td:nth-child(2),
+        .ti-summary-table th:nth-child(3),
+        .ti-summary-table td:nth-child(3),
+        .ti-summary-table th:nth-child(4),
+        .ti-summary-table td:nth-child(4),
+        .ti-summary-table th:nth-child(5),
+        .ti-summary-table td:nth-child(5) {
+          width:25px;
+        }
+        .ti-summary-table th:nth-child(6),
+        .ti-summary-table td:nth-child(6) {
+          width:40px;
+          padding-right:8px;
+        }
+        .ti-summary-table th:first-child,
+        .ti-summary-table td:first-child {
+          padding-left:8px;
         }
       }
     `;
@@ -1154,6 +1357,7 @@ window.Absensi = {
   async changeDate(value) {
     if (!value) return;
 
+    this.closeModal();
     this.selectedDate = value;
     this.selectedSchedule = null;
     this.selectedGroupId = null;
@@ -1279,8 +1483,6 @@ window.Absensi = {
       }
 
       ${this.isAdmin() ? this.renderAdminSetting() : ""}
-
-      <div id="ti-attendance-editor"></div>
     `;
 
     App.refreshIcons();
@@ -1388,16 +1590,27 @@ window.Absensi = {
       ? Math.round(summaries.reduce((sum, item) => sum + item.percent, 0) / summaries.length)
       : 0;
 
-    const tableRows = summaries.map(item => `
-      <tr>
-        <td><strong>${this.escape(item.name)}</strong></td>
-        <td>${item.hadir}</td>
-        <td>${item.izin}</td>
-        <td>${item.sakit}</td>
-        <td>${item.alpa}</td>
-        <td class="ti-summary-percent">${item.percent}%</td>
-      </tr>
-    `).join("");
+    const formatCount = (count, cls) => count > 0
+      ? `<span class="ti-sum-badge ${cls}">${count}</span>`
+      : `<span class="ti-sum-zero">0</span>`;
+
+    const tableRows = summaries.map(item => {
+      const pctCls = item.percent >= 80
+        ? "high"
+        : item.percent >= 60
+          ? "mid"
+          : "low";
+      return `
+        <tr>
+          <td><strong>${this.escape(item.name)}</strong></td>
+          <td>${formatCount(item.hadir, "hadir")}</td>
+          <td>${formatCount(item.izin, "izin")}</td>
+          <td>${formatCount(item.sakit, "sakit")}</td>
+          <td>${formatCount(item.alpa, "alpa")}</td>
+          <td class="ti-summary-percent ${pctCls}">${item.percent}%</td>
+        </tr>
+      `;
+    }).join("");
 
     el.innerHTML = `
       <div class="ti-attendance-tabs">
@@ -1443,10 +1656,10 @@ window.Absensi = {
             <thead>
               <tr>
                 <th>Nama</th>
-                <th>H</th>
-                <th>I</th>
-                <th>S</th>
-                <th>A</th>
+                <th class="is-h" title="Hadir">H</th>
+                <th class="is-i" title="Izin">I</th>
+                <th class="is-s" title="Sakit">S</th>
+                <th class="is-a" title="Alpa">A</th>
                 <th>%</th>
               </tr>
             </thead>
@@ -1460,9 +1673,12 @@ window.Absensi = {
             </tbody>
           </table>
         </div>
-        <p class="ti-attendance-muted" style="margin-top:10px;">
-          H = Hadir · I = Izin · S = Sakit · A = Alpa.
-        </p>
+        <div class="ti-summary-legend">
+          <span class="ti-summary-legend-item"><span class="ti-summary-dot" style="background:#15803d;"></span>H = Hadir</span>
+          <span class="ti-summary-legend-item"><span class="ti-summary-dot" style="background:#1d4ed8;"></span>I = Izin</span>
+          <span class="ti-summary-legend-item"><span class="ti-summary-dot" style="background:#b45309;"></span>S = Sakit</span>
+          <span class="ti-summary-legend-item"><span class="ti-summary-dot" style="background:#b91c1c;"></span>A = Alpa</span>
+        </div>
       </div>
     `;
 
@@ -1592,20 +1808,80 @@ window.Absensi = {
     await this.loadScheduleStudents(schedule);
   },
 
-  async loadScheduleStudents(schedule) {
-    const editor = document.getElementById("ti-attendance-editor");
-    if (!editor) return;
+  openModal({ title, subtitle, bodyHtml, footHtml = "" }) {
+    let backdrop = document.getElementById("ti-attendance-modal");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "ti-attendance-modal";
+      backdrop.className = "ti-att-modal-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) this.closeModal();
+      });
+      document.body.appendChild(backdrop);
+    }
 
-    editor.innerHTML = `
-      <div class="ti-attendance-card">
-        <div class="ti-attendance-loading">
-          <i data-lucide="loader-circle"></i>
-          Memuat daftar santri...
+    if (!this._escHandler) {
+      this._escHandler = (e) => {
+        if (e.key === "Escape") this.closeModal();
+      };
+      document.addEventListener("keydown", this._escHandler);
+    }
+
+    document.body.style.overflow = "hidden";
+
+    backdrop.innerHTML = `
+      <div class="ti-att-modal-dialog">
+        <div class="ti-att-modal-head">
+          <div>
+            <h3>${this.escape(title)}</h3>
+            ${subtitle ? `<p>${this.escape(subtitle)}</p>` : ""}
+          </div>
+          <button type="button"
+            class="ti-att-modal-close"
+            aria-label="Tutup absensi"
+            onclick="Absensi.closeModal()">
+            <i data-lucide="x" size="18"></i>
+          </button>
         </div>
+        <div class="ti-att-modal-body" id="ti-attendance-modal-body">
+          ${bodyHtml}
+        </div>
+        ${footHtml ? `<div class="ti-att-modal-foot">${footHtml}</div>` : ""}
       </div>
     `;
 
     App.refreshIcons();
+  },
+
+  closeModal() {
+    if (this.saving) return;
+    const backdrop = document.getElementById("ti-attendance-modal");
+    if (backdrop) {
+      backdrop.remove();
+    }
+    document.body.style.overflow = "";
+    if (this._escHandler) {
+      document.removeEventListener("keydown", this._escHandler);
+      this._escHandler = null;
+    }
+  },
+
+  async loadScheduleStudents(schedule) {
+    const groupName = schedule?.learning_groups?.group_name || "Kelompok";
+    const title = schedule?.title || "Absensi Jadwal";
+
+    this.openModal({
+      title,
+      subtitle: `${groupName} · ${this.formatLongDate(this.selectedDate)}`,
+      bodyHtml: `
+        <div class="ti-attendance-loading">
+          <i data-lucide="loader-circle"></i>
+          Memuat daftar santri...
+        </div>
+      `
+    });
 
     let studentRows = [];
 
@@ -1693,16 +1969,21 @@ window.Absensi = {
   },
 
   showEditorError(message) {
-    const editor = document.getElementById("ti-attendance-editor");
-    if (!editor) return;
-
-    editor.innerHTML = `
-      <div class="ti-attendance-card">
-        <p class="ti-attendance-muted">
+    this.openModal({
+      title: "Gagal Memuat",
+      subtitle: this.formatLongDate(this.selectedDate),
+      bodyHtml: `
+        <div class="ti-attendance-empty">
           Gagal memuat daftar santri: ${this.escape(message)}
-        </p>
-      </div>
-    `;
+        </div>
+      `,
+      footHtml: `
+        <button type="button" class="ti-attendance-button secondary" style="margin-top:0;"
+          onclick="Absensi.closeModal()">
+          Tutup
+        </button>
+      `
+    });
   },
 
   async openManual() {
@@ -1713,6 +1994,26 @@ window.Absensi = {
     this.records = [];
 
     this.renderManualEditor();
+  },
+
+  getManualGroupSelectHtml() {
+    const options = this.groups.map(group => `
+      <option value="${group.id}"
+        ${this.selectedGroupId === group.id ? "selected" : ""}>
+        ${this.escape(group.group_name)}
+      </option>
+    `).join("");
+
+    return `
+      <div class="ti-attendance-field">
+        <label class="ti-attendance-label">Kelompok</label>
+        <select class="ti-attendance-input"
+          onchange="Absensi.selectManualGroup(this.value)">
+          <option value="">Pilih kelompok</option>
+          ${options}
+        </select>
+      </div>
+    `;
   },
 
   async selectManualGroup(groupId) {
@@ -1750,19 +2051,17 @@ window.Absensi = {
 
     this.selectedGroupId = groupId;
 
-    const editor = document.getElementById("ti-attendance-editor");
-    if (!editor) return;
-
-    editor.innerHTML = `
-      <div class="ti-attendance-card">
+    this.openModal({
+      title: "Absensi Tanpa Jadwal",
+      subtitle: this.formatLongDate(this.selectedDate),
+      bodyHtml: `
+        ${this.getManualGroupSelectHtml()}
         <div class="ti-attendance-loading">
           <i data-lucide="loader-circle"></i>
           Memuat santri...
         </div>
-      </div>
-    `;
-
-    App.refreshIcons();
+      `
+    });
 
     const { data, error } = await window.db
       .from("student_group_history")
@@ -1784,59 +2083,30 @@ window.Absensi = {
   },
 
   renderManualEditor() {
-    const editor = document.getElementById("ti-attendance-editor");
-    if (!editor) return;
-
-    const options = this.groups.map(group => `
-      <option value="${group.id}"
-        ${this.selectedGroupId === group.id ? "selected" : ""}>
-        ${this.escape(group.group_name)}
-      </option>
-    `).join("");
-
-    editor.innerHTML = `
-      <div class="ti-attendance-card">
-        <h3>Absensi Tanpa Jadwal</h3>
-
-        <p class="ti-attendance-muted" style="margin-bottom:14px;">
-          Pilih kelompok untuk menampilkan daftar santri.
-        </p>
-
-        <div class="ti-attendance-field">
-          <label class="ti-attendance-label">Kelompok</label>
-
-          <select class="ti-attendance-input"
-            onchange="Absensi.selectManualGroup(this.value)">
-            <option value="">Pilih kelompok</option>
-            ${options}
-          </select>
-        </div>
-
-        <p class="ti-attendance-muted">
-          Tanggal: ${this.escape(this.selectedDate)}
-        </p>
-      </div>
-
-      <div id="ti-attendance-student-editor"></div>
-    `;
-
     if (this.selectedGroupId) {
       this.renderEditor();
+      return;
     }
 
-    App.refreshIcons();
+    this.openModal({
+      title: "Absensi Tanpa Jadwal",
+      subtitle: this.formatLongDate(this.selectedDate),
+      bodyHtml: `
+        <p class="ti-attendance-muted" style="margin-bottom:12px;">
+          Pilih kelompok untuk menampilkan daftar santri.
+        </p>
+        ${this.getManualGroupSelectHtml()}
+      `
+    });
   },
 
   renderEditor() {
-    const editor = document.getElementById("ti-attendance-editor");
-    if (!editor) return;
-
     const groupName = this.manualMode
       ? this.groups.find(g => g.id === this.selectedGroupId)?.group_name
       : this.selectedSchedule?.learning_groups?.group_name;
 
     const title = this.manualMode
-      ? "Absensi Manual"
+      ? "Absensi Tanpa Jadwal"
       : this.selectedSchedule?.title || "Absensi Jadwal";
 
     const studentCards = this.students.map(student => {
@@ -1881,43 +2151,38 @@ window.Absensi = {
       `;
     }).join("");
 
-    editor.innerHTML = `
-      <div class="ti-attendance-card">
-        <h3>${this.escape(title)}</h3>
-
-        <p class="ti-attendance-muted">
-          ${this.escape(groupName || "Kelompok")}
-          · ${this.escape(this.selectedDate)}
-        </p>
-
-        <div style="margin-top:15px;">
-          ${
-            studentCards ||
-            `<div class="ti-attendance-empty">
-              Belum ada santri dalam kelompok ini.
-            </div>`
-          }
-        </div>
-
+    const bodyHtml = `
+      ${this.manualMode ? this.getManualGroupSelectHtml() : ""}
+      <div>
         ${
-          this.students.length
-            ? `<button type="button"
-                class="ti-attendance-button"
-                style="margin-top:17px;"
-                onclick="Absensi.saveAttendance()">
-                <i data-lucide="save" size="16"></i>
-                Simpan Absensi
-              </button>`
-            : ""
+          studentCards ||
+          `<div class="ti-attendance-empty">
+            Belum ada santri dalam kelompok ini.
+          </div>`
         }
       </div>
     `;
 
-    App.refreshIcons();
+    const footHtml = this.students.length
+      ? `<button type="button"
+          class="ti-attendance-button"
+          onclick="Absensi.saveAttendance()">
+          <i data-lucide="save" size="16"></i>
+          Simpan Absensi
+        </button>`
+      : "";
+
+    this.openModal({
+      title,
+      subtitle: `${groupName || "Kelompok"} · ${this.formatLongDate(this.selectedDate)}`,
+      bodyHtml,
+      footHtml
+    });
   },
 
   chooseStatus(studentId, status) {
-    const studentEl = document.querySelector(
+    const modal = document.getElementById("ti-attendance-modal") || document;
+    const studentEl = modal.querySelector(
       '.ti-attendance-student[data-student="' + studentId + '"]'
     );
 
@@ -1959,6 +2224,7 @@ window.Absensi = {
       this.students = [];
       this.records = [];
 
+      this.closeModal();
       await this.loadGroups();
       await this.loadSchedules();
       this.renderMain();
@@ -2011,7 +2277,7 @@ window.Absensi = {
       return;
     }
 
-    const editor = document.getElementById("ti-attendance-editor");
+    const editor = document.getElementById("ti-attendance-modal");
     if (!editor) return;
 
     const payload = [];
@@ -2054,7 +2320,7 @@ window.Absensi = {
 
     this.saving = true;
 
-    const button = editor.querySelector(".ti-attendance-button");
+    const button = editor.querySelector(".ti-att-modal-foot .ti-attendance-button");
     if (button) {
       button.disabled = true;
       button.textContent = "Menyimpan...";
@@ -2102,17 +2368,23 @@ window.Absensi = {
         }
       }
 
-      window.App.showNotice("Absensi berhasil disimpan.");
-
       if (this.selectedSchedule?.id) {
         this.recordedScheduleIds.add(this.selectedSchedule.id);
       }
 
-      await this.loadRecords();
-      this.renderEditor();
+      this.saving = false;
+      this.closeModal();
+      this.renderMain();
+      window.App.showNotice("Absensi berhasil disimpan.");
 
     } catch (error) {
       console.error("Gagal menyimpan absensi:", error);
+
+      if (button) {
+        button.disabled = false;
+        button.innerHTML = `<i data-lucide="save" size="16"></i> Simpan Absensi`;
+        App.refreshIcons();
+      }
 
       window.App.showNotice(
         "Absensi belum berhasil disimpan.\n\n" +
