@@ -1,0 +1,352 @@
+/* =========================================
+   THOLABUL ILMI V2
+   GLOBAL TACTILE & ACTIVE INTERACTIONS
+   BUTTONS, MENUS, TABS, DOCK, CARDS & RIPPLE
+========================================= */
+
+:root {
+  --ti-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ti-ease-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* =========================================
+   1. TRANSISI DASAR ELEMEN INTERAKTIF
+========================================= */
+
+button:not(:disabled),
+a[href],
+[role="button"],
+.dock-item,
+.dock-main button,
+.ti-sheet-item,
+.ti-top-icon,
+.ti-hero-pill,
+.ti-stat-clickable,
+.ti-quick-card-v2,
+.ti-menu-card,
+.ti-settings-row,
+.ds-primary,
+.ds-save,
+.ds-refresh,
+.ds-filter,
+.ds-student-card,
+.ti-group-card,
+.ti-group-button,
+.ti-group-remove,
+.ti-ui-button,
+.ka-btn,
+.ka-small-btn {
+  transition:
+    transform 0.18s var(--ti-ease-spring),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.2s var(--ti-ease-spring),
+    color 0.18s ease,
+    opacity 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. RESPON TEKAN AKTIF (:active & .ti-pressed)
+   Bekerja mulus di sentuhan mobile & klik mouse
+========================================= */
+
+/* Tombol biasa, ikon, tab & pill */
+button:not(:disabled):active,
+button:not(:disabled).ti-pressed,
+[role="button"]:active,
+[role="button"].ti-pressed,
+a[href]:active,
+a[href].ti-pressed,
+.ds-filter:active,
+.ds-filter.ti-pressed,
+.ti-hero-pill:active,
+.ti-hero-pill.ti-pressed,
+.ti-top-icon:active,
+.ti-top-icon.ti-pressed,
+.ti-ui-button:active,
+.ti-ui-button.ti-pressed,
+.ka-btn:active,
+.ka-btn.ti-pressed,
+.ka-small-btn:active,
+.ka-small-btn.ti-pressed {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+
+/* Kartu menu, kartu statistik, baris pengaturan & kartu daftar */
+.ti-stat-clickable:active,
+.ti-stat-clickable.ti-pressed,
+.ti-quick-card-v2:active,
+.ti-quick-card-v2.ti-pressed,
+.ti-menu-card:active,
+.ti-menu-card.ti-pressed,
+.ti-settings-row:active,
+.ti-settings-row.ti-pressed,
+.ti-sheet-item:active,
+.ti-sheet-item.ti-pressed,
+.ds-student-card:active,
+.ds-student-card.ti-pressed,
+.ti-group-card:active,
+.ti-group-card.ti-pressed {
+  transform: scale(0.972);
+  transition-duration: 0.08s;
+}
+
+.ti-settings-row:active,
+.ti-settings-row.ti-pressed,
+.ti-menu-card:active,
+.ti-menu-card.ti-pressed,
+.ti-quick-card-v2:active,
+.ti-quick-card-v2.ti-pressed,
+.ti-sheet-item:active,
+.ti-sheet-item.ti-pressed {
+  border-color: var(--ti-blue-border);
+  box-shadow: 0 2px 10px rgba(29, 99, 237, 0.10);
+}
+
+/* Item bottom dock */
+.dock-item:active,
+.dock-item.ti-pressed {
+  transform: scale(0.9);
+  transition-duration: 0.08s;
+}
+
+/* Tombol FAB (+) tengah bottom dock — jaga rotasi saat terbuka */
+.dock-main button:active,
+.dock-main button.ti-pressed {
+  transform: scale(0.9);
+  transition-duration: 0.08s;
+}
+
+.dock-main button.is-open:active,
+.dock-main button.is-open.ti-pressed {
+  transform: rotate(45deg) scale(0.9);
+  transition-duration: 0.08s;
+}
+
+/* =========================================
+   3. EFEK HOVER HALUS (KHUSUS PERANGKAT MOUSE)
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .ti-top-icon:hover,
+  .ti-hero-pill:hover,
+  .ds-refresh:hover {
+    background-color: var(--ti-blue-soft);
+    border-color: var(--ti-blue-border);
+    color: var(--ti-blue);
+  }
+
+  .ti-stat-clickable:hover,
+  .ti-menu-card:hover,
+  .ti-quick-card-v2:hover,
+  .ti-settings-row:hover,
+  .ti-sheet-item:hover,
+  .ds-student-card:hover,
+  .ti-group-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--ti-blue-border);
+    box-shadow: 0 10px 24px rgba(29, 99, 237, 0.10);
+  }
+
+  .ds-primary:hover,
+  .ds-save:hover,
+  .ti-group-button:hover,
+  .ti-ui-button.primary:hover,
+  .ka-btn-primary:hover,
+  .dock-main button:not(.is-open):hover {
+    filter: brightness(1.06);
+    box-shadow: 0 8px 20px rgba(29, 99, 237, 0.28);
+  }
+
+  .dock-item:not(.active):hover {
+    color: var(--ti-ink);
+    background: var(--ti-surface-soft);
+  }
+}
+
+/* =========================================
+   4. EFEK RIPPLE SENTUHAN / KLIK
+========================================= */
+
+.ti-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ti-ripple-overflow {
+  overflow: hidden;
+}
+
+.ti-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.9;
+  will-change: transform, opacity;
+  z-index: 2;
+  animation: ti-ripple-expand 520ms var(--ti-ease-spring) forwards;
+}
+
+.ti-ripple.is-light {
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.ti-ripple.is-dark {
+  background: rgba(29, 99, 237, 0.14);
+}
+
+@keyframes ti-ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.92;
+  }
+  70% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   5. ANIMASI TAB AKTIF, BOTTOM DOCK & SUBMENU
+========================================= */
+
+.dock-item.active svg,
+.dock-item.active i {
+  animation: ti-icon-pop 340ms var(--ti-ease-spring);
+}
+
+.dock-item.active::after {
+  transform-origin: center;
+  animation: ti-indicator-in 260ms var(--ti-ease-spring);
+}
+
+@keyframes ti-icon-pop {
+  0% {
+    transform: scale(0.84) translateY(2px);
+  }
+  55% {
+    transform: scale(1.14) translateY(-1px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes ti-indicator-in {
+  0% {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Submenu bottom sheet membuka dengan slide + fade lembut */
+.ti-sheet-sub:not([hidden]) {
+  animation: ti-submenu-in 260ms var(--ti-ease-spring);
+}
+
+.ti-sheet-item[aria-expanded="true"] {
+  background: var(--ti-blue-soft);
+  border-color: var(--ti-blue-border);
+  color: var(--ti-blue);
+}
+
+.ti-sheet-item[aria-expanded="true"] svg,
+.ti-sheet-item[aria-expanded="true"] i {
+  color: var(--ti-blue);
+  transform: scale(1.08);
+}
+
+@keyframes ti-submenu-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Transisi tab & filter aktif */
+.ds-filter.active,
+.ti-group-card.active {
+  animation: ti-tab-pop 240ms var(--ti-ease-spring);
+}
+
+@keyframes ti-tab-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  65% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   6. TRANSISI HALAMAN SAAT BERPINDAH MENU/TAB
+========================================= */
+
+#app-content.ti-page-enter {
+  animation: ti-page-fade-up 240ms var(--ti-ease-spring);
+}
+
+@keyframes ti-page-fade-up {
+  0% {
+    opacity: 0.45;
+    transform: translateY(9px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   7. AKSESIBILITAS (REDUCED MOTION)
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ti-ripple {
+    display: none !important;
+  }
+
+  #app-content.ti-page-enter,
+  .dock-item.active svg,
+  .dock-item.active i,
+  .dock-item.active::after,
+  .ti-sheet-sub:not([hidden]),
+  .ds-filter.active,
+  .ti-group-card.active {
+    animation: none !important;
+  }
+
+  button,
+  a[href],
+  [role="button"],
+  .dock-item,
+  .dock-main button,
+  .ti-sheet-item,
+  .ti-top-icon,
+  .ti-hero-pill,
+  .ti-stat-clickable,
+  .ti-quick-card-v2,
+  .ti-menu-card,
+  .ti-settings-row,
+  .ds-student-card,
+  .ti-group-card {
+    transition: none !important;
+  }
+}
